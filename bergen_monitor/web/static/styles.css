@@ -819,8 +819,89 @@ body {
   gap: 10px;
 }
 
+.subsection-head {
+  margin: 28px 0 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.subsection-head h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.subsection-head p {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.info-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.info-card strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+
+.info-card a,
+.info-note a {
+  color: var(--fjord);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.info-card a:hover,
+.info-note a:hover {
+  text-decoration: underline;
+}
+
+.info-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--fjord);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.info-note strong {
+  color: var(--ink);
+}
+
+.data-table tbody tr.row-highlight {
+  background: var(--fjord-soft);
+}
+
+.data-table tbody tr.row-highlight td {
+  font-weight: 600;
+  color: var(--ink);
+}
+
 @media (max-width: 960px) {
-  .grid-two {
+  .grid-two,
+  .info-grid {
     grid-template-columns: 1fr;
   }
   .topbar-inner {

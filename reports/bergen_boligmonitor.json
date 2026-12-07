@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:47:14.383998+00:00",
+  "generated_at": "2026-12-07T11:44:16.657098+00:00",
   "market": {
     "active_listings": 451,
     "whole_listings": 276,
@@ -211,8 +211,8 @@
   ],
   "deals": {
     "days_on_market": {
-      "avg_active_days": 0.0,
-      "median_active_days": 0.0,
+      "avg_active_days": 0.1,
+      "median_active_days": 0.1,
       "avg_removed_days": 0.0,
       "median_removed_days": 0.0,
       "removed_count": 5
@@ -232,7 +232,7 @@
         "district_median_ppsqm": 354.8,
         "discount_pct": 83.9,
         "bedrooms": 4,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 381,
@@ -247,7 +247,7 @@
         "district_median_ppsqm": 360.0,
         "discount_pct": 79.7,
         "bedrooms": null,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 258,
@@ -262,7 +262,7 @@
         "district_median_ppsqm": 354.8,
         "discount_pct": 79.1,
         "bedrooms": null,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 130,
@@ -277,7 +277,7 @@
         "district_median_ppsqm": 360.0,
         "discount_pct": 68.7,
         "bedrooms": 3,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 361,
@@ -292,7 +292,7 @@
         "district_median_ppsqm": 363.6,
         "discount_pct": 60.0,
         "bedrooms": null,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 148,
@@ -307,7 +307,7 @@
         "district_median_ppsqm": 312.5,
         "discount_pct": 51.2,
         "bedrooms": 2,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 241,
@@ -322,7 +322,7 @@
         "district_median_ppsqm": 338.5,
         "discount_pct": 50.8,
         "bedrooms": 1,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 364,
@@ -337,7 +337,7 @@
         "district_median_ppsqm": 354.8,
         "discount_pct": 50.5,
         "bedrooms": 4,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 324,
@@ -352,7 +352,7 @@
         "district_median_ppsqm": 360.0,
         "discount_pct": 48.6,
         "bedrooms": 6,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 340,
@@ -367,7 +367,7 @@
         "district_median_ppsqm": 341.4,
         "discount_pct": 45.4,
         "bedrooms": 3,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 326,
@@ -382,7 +382,7 @@
         "district_median_ppsqm": 328.6,
         "discount_pct": 44.2,
         "bedrooms": 4,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 224,
@@ -397,7 +397,7 @@
         "district_median_ppsqm": 354.8,
         "discount_pct": 43.6,
         "bedrooms": 2,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 293,
@@ -412,7 +412,7 @@
         "district_median_ppsqm": 363.6,
         "discount_pct": 42.7,
         "bedrooms": 3,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 124,
@@ -427,7 +427,7 @@
         "district_median_ppsqm": 328.6,
         "discount_pct": 40.6,
         "bedrooms": 4,
-        "days_listed": 0.0
+        "days_listed": 0.1
       },
       {
         "id": 450,
@@ -442,7 +442,7 @@
         "district_median_ppsqm": 250.0,
         "discount_pct": 40.0,
         "bedrooms": 4,
-        "days_listed": 0.0
+        "days_listed": 0.1
       }
     ]
   },
@@ -496,11 +496,65 @@
         "prev_year": 2024,
         "delta": 88.0
       },
+      "midlertidig_over_3mnd_pct": {
+        "year": 2025,
+        "value": 52.0,
+        "prev_year": 2024,
+        "delta": -1.0
+      },
+      "midlertidig_under_14d": {
+        "year": 2025,
+        "value": 131.0,
+        "prev_year": 2024,
+        "delta": 15.0
+      },
+      "midlertidig_under_14d_pct": {
+        "year": 2025,
+        "value": 19.0,
+        "prev_year": 2024,
+        "delta": -4.0
+      },
       "midlertidig_med_barn": {
         "year": 2025,
         "value": 75.0,
         "prev_year": 2024,
         "delta": 27.0
+      },
+      "midlertidig_barn_over_3mnd": {
+        "year": 2025,
+        "value": 41.0,
+        "prev_year": 2024,
+        "delta": 15.0
+      },
+      "midlertidig_barn_over_3mnd_pct": {
+        "year": 2025,
+        "value": 55.0,
+        "prev_year": 2024,
+        "delta": 1.0
+      },
+      "midlertidig_unge": {
+        "year": 2025,
+        "value": 87.0,
+        "prev_year": 2024,
+        "delta": 35.0
+      },
+      "midlertidig_unge_over_3mnd": {
+        "year": 2025,
+        "value": 37.0,
+        "prev_year": 2024,
+        "delta": 17.0
+      },
+      "midlertidig_unge_over_3mnd_pct": {
+        "year": 2025,
+        "value": 43.0,
+        "prev_year": 2024,
+        "delta": 5.0
+      },
+      "natthjem": {
+        "year": 2025,
+        "value": 194.0,
+        "prev_year": 2024,
+        "delta": 194.0
       },
       "bostotte_husstander": {
         "year": 2025,
@@ -830,6 +884,45 @@
         270.0,
         358.0
       ],
+      "midlertidig_over_3mnd_pct": [
+        51.0,
+        51.0,
+        41.0,
+        38.0,
+        45.0,
+        46.0,
+        47.0,
+        41.0,
+        49.0,
+        53.0,
+        52.0
+      ],
+      "midlertidig_under_14d": [
+        null,
+        null,
+        null,
+        null,
+        132.0,
+        140.0,
+        129.0,
+        114.0,
+        126.0,
+        116.0,
+        131.0
+      ],
+      "midlertidig_under_14d_pct": [
+        null,
+        null,
+        null,
+        null,
+        31.0,
+        39.0,
+        37.0,
+        25.0,
+        26.0,
+        23.0,
+        19.0
+      ],
       "midlertidig_barn": [
         0.0,
         0.0,
@@ -842,6 +935,45 @@
         16.0,
         48.0,
         75.0
+      ],
+      "midlertidig_barn_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        9.0,
+        11.0
+      ],
+      "midlertidig_barn_over_3mnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        26.0,
+        41.0
+      ],
+      "midlertidig_barn_over_3mnd_pct": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0.0,
+        54.0,
+        55.0
       ],
       "midlertidig_unge": [
         0.0,
@@ -856,6 +988,45 @@
         52.0,
         87.0
       ],
+      "midlertidig_unge_pct": [
+        0.0,
+        0.0,
+        12.0,
+        11.0,
+        14.0,
+        11.0,
+        13.0,
+        13.0,
+        11.0,
+        10.0,
+        13.0
+      ],
+      "midlertidig_unge_over_3mnd": [
+        0.0,
+        0.0,
+        11.0,
+        13.0,
+        23.0,
+        18.0,
+        18.0,
+        17.0,
+        18.0,
+        20.0,
+        37.0
+      ],
+      "midlertidig_unge_over_3mnd_pct": [
+        null,
+        null,
+        22.0,
+        29.0,
+        38.0,
+        45.0,
+        41.0,
+        29.0,
+        33.0,
+        38.0,
+        43.0
+      ],
       "natthjem": [
         0.0,
         0.0,
@@ -869,6 +1040,169 @@
         0.0,
         194.0
       ]
+    },
+    "midlertidig_storby": [
+      {
+        "region_code": "4601",
+        "city": "Bergen",
+        "year": 2025,
+        "population": 294860,
+        "totalt": 689,
+        "per_1000": 2.34,
+        "over_3mnd": 358,
+        "over_3mnd_pct": 52.0,
+        "under_14d": 131,
+        "under_14d_pct": 19.0,
+        "barn": 75,
+        "barn_over_3mnd": 41,
+        "barn_over_3mnd_pct": 55.0,
+        "unge": 87,
+        "unge_over_3mnd": 37,
+        "natthjem": 194
+      },
+      {
+        "region_code": "0301",
+        "city": "Oslo",
+        "year": 2025,
+        "population": 728714,
+        "totalt": 2216,
+        "per_1000": 3.04,
+        "over_3mnd": 379,
+        "over_3mnd_pct": 17.0,
+        "under_14d": 796,
+        "under_14d_pct": 36.0,
+        "barn": 241,
+        "barn_over_3mnd": 25,
+        "barn_over_3mnd_pct": 10.0,
+        "unge": 319,
+        "unge_over_3mnd": 35,
+        "natthjem": 72
+      },
+      {
+        "region_code": "5001",
+        "city": "Trondheim",
+        "year": 2025,
+        "population": 218460,
+        "totalt": 418,
+        "per_1000": 1.91,
+        "over_3mnd": 90,
+        "over_3mnd_pct": 22.0,
+        "under_14d": 189,
+        "under_14d_pct": 45.0,
+        "barn": 36,
+        "barn_over_3mnd": 2,
+        "barn_over_3mnd_pct": 6.0,
+        "unge": 54,
+        "unge_over_3mnd": 6,
+        "natthjem": 0
+      },
+      {
+        "region_code": "1103",
+        "city": "Stavanger",
+        "year": 2025,
+        "population": 151669,
+        "totalt": 332,
+        "per_1000": 2.19,
+        "over_3mnd": 43,
+        "over_3mnd_pct": 13.0,
+        "under_14d": 0,
+        "under_14d_pct": 0.0,
+        "barn": 19,
+        "barn_over_3mnd": 12,
+        "barn_over_3mnd_pct": 63.0,
+        "unge": 0,
+        "unge_over_3mnd": 0,
+        "natthjem": 0
+      }
+    ],
+    "bostedslose": {
+      "source": "By- og regionforskningsinstituttet NIBR (OsloMet) & Husbanken · Kartlegging uke 48 (2025-rapport publisert 2026) + Bergen kommune",
+      "latest_year": 2025,
+      "bergen_latest": 640,
+      "bergen_prev_2020": 402,
+      "bergen_change_abs": 238,
+      "bergen_change_pct": 59.2,
+      "bergen_per_1000": 2.17,
+      "norway_latest": 4197,
+      "norway_prev_2020": 3325,
+      "norway_change_pct": 26.2,
+      "norway_per_1000": 0.75,
+      "norway_children_2025": 499,
+      "norway_children_2020": 142,
+      "norway_adults_with_children_2025": 244,
+      "norway_under_25_pct_2025": 11,
+      "norway_men_pct": 70,
+      "norway_women_pct": 30,
+      "timeline": [
+        {
+          "year": 1996,
+          "bergen": 754,
+          "norway": 6200
+        },
+        {
+          "year": 2016,
+          "bergen": 486,
+          "norway": 3909
+        },
+        {
+          "year": 2020,
+          "bergen": 402,
+          "norway": 3325
+        },
+        {
+          "year": 2025,
+          "bergen": 640,
+          "norway": 4197
+        }
+      ],
+      "storbyer": [
+        {
+          "region_code": "4601",
+          "city": "Bergen",
+          "count_2020": 402,
+          "count_2025": 640,
+          "change_abs": 238,
+          "change_pct": 59.2,
+          "per_1000_2025": 2.17,
+          "population": 294860
+        },
+        {
+          "region_code": "0301",
+          "city": "Oslo",
+          "count_2020": 821,
+          "count_2025": 1099,
+          "change_abs": 278,
+          "change_pct": 33.9,
+          "per_1000_2025": 1.51,
+          "population": 728714
+        },
+        {
+          "region_code": "1103",
+          "city": "Stavanger",
+          "count_2020": 104,
+          "count_2025": 185,
+          "change_abs": 81,
+          "change_pct": 77.9,
+          "per_1000_2025": 1.22,
+          "population": 151669
+        },
+        {
+          "region_code": "5001",
+          "city": "Trondheim",
+          "count_2020": 113,
+          "count_2025": 114,
+          "change_abs": 1,
+          "change_pct": 0.9,
+          "per_1000_2025": 0.52,
+          "population": 218460
+        }
+      ],
+      "links": {
+        "bergen_kommune_bostedslose": "https://www.bergen.kommune.no/omkommunen/bergen-i-tall/barnevern-sosial-og-mangfold/bostedslose-i-bergen",
+        "bergen_kommune_midlertidig": "https://www.bergen.kommune.no/innbyggerhjelpen/bolig-og-sosiale-tjenester/botilbud/midlertidig-botilbud/midlertidig-botilbud",
+        "bergen_kommune_akutt": "https://www.bergen.kommune.no/innbyggerhjelpen/bolig-og-sosiale-tjenester/botilbud/akuttovernatting/akuttovernatting-for-bostedslose-rusavhengige",
+        "oslomet_nibr": "https://www.oslomet.no/forskning/forskningsnyheter/dobling-barn-bostedslose/"
+      }
     },
     "husbanken": {
       "years": [

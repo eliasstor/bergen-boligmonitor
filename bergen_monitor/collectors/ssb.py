@@ -73,8 +73,16 @@ KOSTRA_QUERIES: list[dict[str, Any]] = [
             ("KOStotmidlbo0000", "antall"),
             ("KOSmidlbo3m0000", "antall"),
             ("KOSandmidlbo3m0000", "prosent"),
+            ("KOSmidlbo14d0000", "antall"),
+            ("KOSandmidlbo14d0000", "prosent"),
             ("KOSmidlbobarn0000", "antall"),
+            ("KOSandmidlbobarn0000", "prosent"),
+            ("KOSbarn3m0000", "antall"),
+            ("KOSandbarn3m0000", "prosent"),
             ("KOSmidlbounge0000", "antall"),
+            ("KOSandmidlbounge0001", "prosent"),
+            ("KOSmidlbounge3m0000", "antall"),
+            ("KOSandmidlbounge0000", "prosent"),
             ("KOStotnatt0000", "antall"),
         ],
     },
@@ -413,6 +421,87 @@ def collect_ssb_bergen(delay_sec: float = 0.35) -> tuple[list[SSBObservation], d
         tables_ok.append("06944")
     except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
         errors.append(f"SSB 06944: {exc}")
+
+    if delay_sec > 0:
+        time.sleep(delay_sec)
+
+    # 7. SSB 12015 & 06913 — Storby-sammenligning for midlertidige botilbud (Oslo, Trondheim, Stavanger)
+    storby_labels = {"0301": "Oslo", "5001": "Trondheim", "1103": "Stavanger"}
+    storby_codes = list(storby_labels.keys())
+    storby_12015_units = {
+        "KOStotmidlbo0000": "antall",
+        "KOSmidlbo3m0000": "antall",
+        "KOSandmidlbo3m0000": "prosent",
+        "KOSmidlbo14d0000": "antall",
+        "KOSandmidlbo14d0000": "prosent",
+        "KOSmidlbobarn0000": "antall",
+        "KOSbarn3m0000": "antall",
+        "KOSandbarn3m0000": "prosent",
+        "KOSmidlbounge0000": "antall",
+        "KOSmidlbounge3m0000": "antall",
+        "KOStotnatt0000": "antall",
+    }
+    try:
+        payload_storby_12015 = {
+            "query": [
+                {"code": "KOKkommuneregion0000", "selection": {"filter": "item", "values": storby_codes}},
+                {"code": "ContentsCode", "selection": {"filter": "item", "values": list(storby_12015_units.keys())}},
+                {"code": "Tid", "selection": {"filter": "top", "values": ["3"]}},
+            ],
+            "response": {"format": "json-stat2"},
+        }
+        data = _post_ssb_query("12015", payload_storby_12015)
+        for row in parse_jsonstat2_flat(data):
+            reg = row["KOKkommuneregion0000"]
+            mc = row["ContentsCode"]
+            observations.append(
+                SSBObservation(
+                    table_id="12015",
+                    category="midlertidig_storby",
+                    metric_code=mc,
+                    metric_label=row["ContentsCode_label"],
+                    region_code=reg,
+                    region_label=storby_labels.get(reg, row["KOKkommuneregion0000_label"]),
+                    year=int(row["Tid"]),
+                    value=float(row["value"]),
+                    unit=storby_12015_units.get(mc, ""),
+                )
+            )
+        tables_ok.append("12015_storby")
+    except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
+        errors.append(f"SSB 12015 storby: {exc}")
+
+    if delay_sec > 0:
+        time.sleep(delay_sec)
+
+    try:
+        payload_storby_pop = {
+            "query": [
+                {"code": "Region", "selection": {"filter": "item", "values": storby_codes}},
+                {"code": "ContentsCode", "selection": {"filter": "item", "values": ["Folkemengde"]}},
+                {"code": "Tid", "selection": {"filter": "top", "values": ["3"]}},
+            ],
+            "response": {"format": "json-stat2"},
+        }
+        data = _post_ssb_query("06913", payload_storby_pop)
+        for row in parse_jsonstat2_flat(data):
+            reg = row["Region"]
+            observations.append(
+                SSBObservation(
+                    table_id="06913",
+                    category="befolkning_storby",
+                    metric_code="Folkemengde",
+                    metric_label=row["ContentsCode_label"],
+                    region_code=reg,
+                    region_label=storby_labels.get(reg, row["Region_label"]),
+                    year=int(row["Tid"]),
+                    value=float(row["value"]),
+                    unit="personer",
+                )
+            )
+        tables_ok.append("06913_storby")
+    except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
+        errors.append(f"SSB 06913 storby: {exc}")
 
     meta = {
         "source": "ssb",

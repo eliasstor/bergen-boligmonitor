@@ -25,7 +25,7 @@
       <nav class="tabs" role="tablist" aria-label="Hovednavigasjon">
         <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview" id="tab-overview">Oversikt</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="listings" id="tab-listings">Annonser &amp; marked</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="municipal" id="tab-municipal">Boligkø &amp; kommune</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="municipal" id="tab-municipal">Boligkø &amp; bostedsløse</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="official-rent" id="tab-official-rent">Bygging, inntekt &amp; SSB</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="news" id="tab-news">Nyheter</button>
       </nav>
@@ -367,16 +367,173 @@
       </article>
     </section>
 
-    <!-- FANE 3: BOLIGKØ & KOMMUNALE TJENESTER -->
+    <!-- FANE 3: BOLIGKØ, BOSTEDSLØSE & KOMMUNALE TJENESTER -->
     <section id="panel-municipal" class="tab-panel" role="tabpanel">
       <div class="section-intro">
         <div>
-          <h2>Boligkø og kommunale boligtjenester i Bergen</h2>
-          <p class="muted">Offentlig KOSTRA-statistikk fra Statistisk sentralbyrå for Bergen kommune (kommunenummer 4601, sammenkoblet med 1201 for 2015–2019). Oppdateres direkte mot SSBs åpne API.</p>
+          <h2>Boligkø, bostedsløse og midlertidige botilbud i Bergen</h2>
+          <p class="muted">Offentlig KOSTRA-statistikk fra Statistisk sentralbyrå for Bergen kommune (4601 / 1201) kombinert med nasjonale kartlegginger av bostedsløse fra NIBR (OsloMet) &amp; Husbanken og informasjon fra Bergen kommune.</p>
         </div>
       </div>
 
       <div class="kpi-grid" id="municipal-kpis"></div>
+
+      <!-- BOSTEDSLØSE I BERGEN -->
+      <div class="subsection-head">
+        <h3>Bostedsløse i Bergen</h3>
+        <p class="muted">Nasjonale kartlegginger i uke 48 gjennomført av NIBR (OsloMet) på oppdrag fra Husbanken (1996–2025) og Bergen kommunes årlige uke 48-kartlegging.</p>
+      </div>
+
+      <div class="kpi-grid" id="homeless-kpis"></div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Utvikling i antall bostedsløse: Bergen vs. Norge</h3>
+              <p class="card-sub">Registrerte voksne bostedsløse i uke 48 · NIBR / OsloMet &amp; Husbanken (1996–2025)</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-homeless-trend"></canvas></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Storby-sammenligning: Bostedsløse per 1 000 innbyggere (2025)</h3>
+              <p class="card-sub">Bergen har høyest andel bostedsløse per 1 000 innbyggere i Norge · NIBR 2025 &amp; SSB 06913</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-homeless-cities"></canvas></div>
+        </article>
+      </div>
+
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3>Storbyoversikt: Bostedsløse i 2020 vs. 2025</h3>
+            <p class="card-sub">NIBR-kartleggingene i uke 48 (voksne over 18 år). Nasjonalt økte antall bostedsløse barn fra 142 i 2020 til 499 i 2025.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-homeless-cities">
+            <thead>
+              <tr>
+                <th>Kommune</th>
+                <th class="num">2020</th>
+                <th class="num">2025</th>
+                <th class="num">Endring</th>
+                <th class="num">Endring %</th>
+                <th class="num">Per 1 000 innb. (2025)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="info-grid" id="homeless-facts"></div>
+      </article>
+
+      <!-- MIDLERTIDIGE BOTILBUD OG NATTHJEM -->
+      <div class="subsection-head">
+        <h3>Midlertidige botilbud og natthjem i Bergen</h3>
+        <p class="muted">Detaljert KOSTRA-statistikk fra SSB tabell 12015 (2015–siste år) om antall husstander, oppholdslengde, barnefamilier, unge, natthjem og sammenligning med Oslo, Trondheim og Stavanger.</p>
+      </div>
+
+      <div class="kpi-grid" id="temp-housing-kpis"></div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Midlertidige botilbud og natthjem over tid</h3>
+              <p class="card-sub">Antall husstander i Bergen (totalt, over 3 mnd, ≤ 14 dager, barn, unge og natthjem) · SSB 12015</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-temp-housing"></canvas></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Varighet i midlertidig botilbud (% andeler)</h3>
+              <p class="card-sub">Andel med langvarig opphold (&gt; 3 mnd) for alle, barnefamilier og unge, mot korttidsopphold (≤ 14 dager) · SSB 12015</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-temp-duration"></canvas></div>
+        </article>
+      </div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3 id="temp-cities-chart-title">Storby-sammenligning: Andel med opphold over 3 måneder</h3>
+              <p class="card-sub">Midlertidig botilbud per 1 000 innb. og andel langvarige opphold (&gt; 3 mnd) · SSB 12015</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-temp-cities"></canvas></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3 id="temp-cities-table-title">Storbyene: Midlertidige botilbud og natthjem</h3>
+              <p class="card-sub">Sammenligning av Bergen, Oslo, Trondheim og Stavanger · SSB tabell 12015</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="table-temp-cities">
+              <thead>
+                <tr>
+                  <th>Kommune</th>
+                  <th class="num">Totalt</th>
+                  <th class="num">Per 1 000</th>
+                  <th class="num">&gt;3 mnd</th>
+                  <th class="num">&gt;3 mnd %</th>
+                  <th class="num">Med barn</th>
+                  <th class="num">Natthjem</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="info-note" id="temp-housing-info"></div>
+        </article>
+      </div>
+
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3>Årstabell: Midlertidige botilbud og natthjem i Bergen (2015–siste år)</h3>
+            <p class="card-sub">Alle indikatorer fra SSB KOSTRA tabell 12015 for Bergen kommune</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-temp-years">
+            <thead>
+              <tr>
+                <th>År</th>
+                <th class="num">I alt</th>
+                <th class="num">≤ 14 dager</th>
+                <th class="num">&gt; 3 mnd</th>
+                <th class="num">Andel &gt; 3 mnd</th>
+                <th class="num">Med barn</th>
+                <th class="num">Barn &gt; 3 mnd</th>
+                <th class="num">Med unge</th>
+                <th class="num">Unge &gt; 3 mnd</th>
+                <th class="num">Natthjem</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- KOMMUNAL BOLIGKØ, TILDELINGER OG BOSTØTTE -->
+      <div class="subsection-head">
+        <h3>Kommunal boligkø, tildelinger og bostøtte</h3>
+        <p class="muted">Venteliste, søknader, avslagsprosent, kommunal boligmasse og Husbankens virkemidler i Bergen.</p>
+      </div>
 
       <div class="grid-two">
         <article class="panel-card">
@@ -400,27 +557,15 @@
         </article>
       </div>
 
-      <div class="grid-two">
-        <article class="panel-card">
-          <div class="card-head">
-            <div>
-              <h3>Midlertidige botilbud og natthjem</h3>
-              <p class="card-sub">Husstander i midlertidige botilbud (totalt, over 3 mnd, med barn og unge) · SSB tabell 12015</p>
-            </div>
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3>Kommunale boliger &amp; statlig bostøtte (Husbanken)</h3>
+            <p class="card-sub">Kommunalt disponerte boliger (tabell 12008) og husstander med bostøtte (tabell 13277)</p>
           </div>
-          <div class="chart-wrap"><canvas id="chart-temp-housing"></canvas></div>
-        </article>
-
-        <article class="panel-card">
-          <div class="card-head">
-            <div>
-              <h3>Kommunale boliger &amp; statlig bostøtte (Husbanken)</h3>
-              <p class="card-sub">Kommunalt disponerte boliger (tabell 12008) og husstander med bostøtte (tabell 13277)</p>
-            </div>
-          </div>
-          <div class="chart-wrap"><canvas id="chart-stock-husbanken"></canvas></div>
-        </article>
-      </div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-stock-husbanken"></canvas></div>
+      </article>
 
       <article class="panel-card">
         <div class="card-head">
@@ -598,7 +743,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Bergen Boligmonitor · Datakilder: Finn.no, Hybel.no og Statistisk sentralbyrå (CC BY 4.0)</span>
+      <span>Bergen Boligmonitor · Datakilder: Finn.no, Hybel.no, SSB (CC BY 4.0), NIBR/OsloMet, Husbanken og Bergen kommune</span>
       <span id="footer-mode-note"></span>
     </div>
   </footer>

@@ -37,6 +37,10 @@ HOUSING_KEYWORDS = (
     "boligbygging",
     "utleier",
     "leietaker",
+    "bostedsløs",
+    "hospits",
+    "akuttovernatting",
+    "natthjem",
 )
 
 
@@ -73,7 +77,7 @@ def _categorize(title: str, default_category: str) -> str:
     if default_category == "politikk":
         return "politikk"
     lower = title.lower()
-    if any(kw in lower for kw in ("kommunal", "boligkø", "bostøtte", "midlertidig", "startlån", "husbanken", "vanskeligstilte", "småhus", "natthjem")):
+    if any(kw in lower for kw in ("kommunal", "boligkø", "bostøtte", "midlertidig", "startlån", "husbanken", "vanskeligstilte", "småhus", "natthjem", "bostedsløs", "hospits", "akuttovernatting")):
         return "kommunal_bolig"
     if any(kw in lower for kw in ("leiemarked", "leiebolig", "leiepris", "husleie", "utleie", "hybel", "leietaker", "studentbolig")):
         return "leiemarked"

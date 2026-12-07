@@ -457,8 +457,28 @@ function renderMunicipal(data) {
   const kpi = data.ssb.latest_kpis;
   const k = data.ssb.kostra;
   const h = data.ssb.husbanken;
+  const b = data.ssb.bostedslose || null;
+  const storbyMidl = data.ssb.midlertidig_storby || [];
 
   const cards = [
+    {
+      label: "Bostedsløse i Bergen",
+      value: b ? fmtNum(b.bergen_latest) : "–",
+      delta: b ? b.bergen_change_abs : null,
+      deltaGoodWhenDown: true,
+      sub: b
+        ? `${fmtNum(b.bergen_per_1000, 2)} per 1 000 innb. (${b.latest_year}, +${fmtNum(b.bergen_change_pct, 1)} % fra 2020)`
+        : "",
+    },
+    {
+      label: "Midlertidig botilbud",
+      value: kpi.midlertidig_botilbud ? fmtNum(kpi.midlertidig_botilbud.value) : "–",
+      delta: kpi.midlertidig_botilbud?.delta,
+      deltaGoodWhenDown: true,
+      sub: kpi.midlertidig_over_3mnd_pct
+        ? `${fmtNum(kpi.midlertidig_over_3mnd_pct.value, 0)} % over 3 mnd · ${fmtNum(kpi.midlertidig_med_barn?.value)} med barn (${kpi.midlertidig_botilbud.year})`
+        : "",
+    },
     {
       label: "Venteliste (nye i kø)",
       value: kpi.venteliste_nye ? fmtNum(kpi.venteliste_nye.value) : "–",
@@ -474,28 +494,12 @@ function renderMunicipal(data) {
       sub: kpi.avslagsprosent ? `Avslagsandel: ${fmtNum(kpi.avslagsprosent.value, 1)} %` : "",
     },
     {
-      label: "Tildelte boliger",
-      value: kpi.tildelinger ? fmtNum(kpi.tildelinger.value) : "–",
-      delta: kpi.tildelinger?.delta,
-      deltaGoodWhenDown: false,
-      sub: kpi.tildelinger ? `husstander tildelt i ${kpi.tildelinger.year} (SSB 13140)` : "",
-    },
-    {
       label: "Kommunale boliger i alt",
       value: kpi.kommunale_boliger_totalt ? fmtNum(kpi.kommunale_boliger_totalt.value) : "–",
       delta: kpi.kommunale_boliger_totalt?.delta,
       deltaGoodWhenDown: false,
       sub: kpi.kommunale_boliger_per_1000
-        ? `${fmtNum(kpi.kommunale_boliger_per_1000.value, 1)} per 1 000 innb.`
-        : "",
-    },
-    {
-      label: "Midlertidig botilbud",
-      value: kpi.midlertidig_botilbud ? fmtNum(kpi.midlertidig_botilbud.value) : "–",
-      delta: kpi.midlertidig_botilbud?.delta,
-      deltaGoodWhenDown: true,
-      sub: kpi.midlertidig_med_barn
-        ? `${fmtNum(kpi.midlertidig_med_barn.value)} med barn · ${fmtNum(kpi.midlertidig_over_3mnd?.value)} >3 mnd`
+        ? `${fmtNum(kpi.kommunale_boliger_per_1000.value, 1)} per 1 000 innb. · ${fmtNum(kpi.tildelinger?.value)} tildelt`
         : "",
     },
     {
@@ -509,6 +513,408 @@ function renderMunicipal(data) {
     },
   ];
   document.getElementById("municipal-kpis").innerHTML = cards.map(kpiCardHtml).join("");
+
+  // --- BOSTEDSLØSE I BERGEN (NIBR / OsloMet & Husbanken) ---
+  if (b) {
+    const homelessKpis = [
+      {
+        label: "Registrerte bostedsløse (Bergen)",
+        value: fmtNum(b.bergen_latest),
+        delta: b.bergen_change_abs,
+        deltaGoodWhenDown: true,
+        sub: `voksne i uke 48 (${b.latest_year}), opp fra ${fmtNum(b.bergen_prev_2020)} i 2020`,
+      },
+      {
+        label: "Andel per 1 000 innb. (Bergen)",
+        value: fmtNum(b.bergen_per_1000, 2),
+        sub: `Høyest i Norge · landssnitt er ${fmtNum(b.norway_per_1000, 2)} per 1 000`,
+      },
+      {
+        label: "Bostedsløse i Norge totalt",
+        value: fmtNum(b.norway_latest),
+        delta: b.norway_latest - b.norway_prev_2020,
+        deltaGoodWhenDown: true,
+        sub: `+${fmtNum(b.norway_change_pct, 1)} % siden 2020 (${b.norway_men_pct} % menn, ${b.norway_women_pct} % kvinner)`,
+      },
+      {
+        label: "Bostedsløse barn (nasjonalt)",
+        value: fmtNum(b.norway_children_2025),
+        delta: b.norway_children_2025 - b.norway_children_2020,
+        deltaGoodWhenDown: true,
+        sub: `${fmtNum(b.norway_adults_with_children_2025)} voksne med barn · opp fra ${fmtNum(b.norway_children_2020)} i 2020`,
+      },
+    ];
+    const hkEl = document.getElementById("homeless-kpis");
+    if (hkEl) hkEl.innerHTML = homelessKpis.map(kpiCardHtml).join("");
+
+    // Graf: Utvikling bostedsløse Bergen vs. Norge (1996–2025)
+    makeChart("chart-homeless-trend", {
+      type: "bar",
+      data: {
+        labels: (b.timeline || []).map((t) => String(t.year)),
+        datasets: [
+          {
+            label: "Bergen (antall voksne)",
+            data: (b.timeline || []).map((t) => t.bergen),
+            backgroundColor: PALETTE.terracotta,
+            borderRadius: 5,
+            yAxisID: "y",
+          },
+          {
+            type: "line",
+            label: "Norge totalt (høyre akse)",
+            data: (b.timeline || []).map((t) => t.norway),
+            borderColor: PALETTE.fjord,
+            backgroundColor: PALETTE.fjordLight,
+            borderWidth: 2.5,
+            tension: 0.2,
+            pointRadius: 4,
+            yAxisID: "y1",
+          },
+        ],
+      },
+      options: {
+        ...baseChartOptions(),
+        scales: {
+          x: { grid: { display: false }, ticks: { color: "#6c7d87" } },
+          y: {
+            position: "left",
+            beginAtZero: true,
+            grid: { color: PALETTE.grid },
+            ticks: { color: PALETTE.terracotta },
+          },
+          y1: {
+            position: "right",
+            beginAtZero: true,
+            grid: { display: false },
+            ticks: { color: PALETTE.fjord },
+          },
+        },
+      },
+    });
+
+    // Graf: Storby-sammenligning per 1 000 innbyggere (2025)
+    const hCities = b.storbyer || [];
+    makeChart("chart-homeless-cities", {
+      type: "bar",
+      data: {
+        labels: hCities.map((c) => c.city),
+        datasets: [
+          {
+            label: "Bostedsløse per 1 000 innbyggere (2025)",
+            data: hCities.map((c) => c.per_1000_2025),
+            backgroundColor: hCities.map((c) =>
+              c.region_code === "4601" ? PALETTE.terracotta : PALETTE.fjord
+            ),
+            borderRadius: 5,
+          },
+        ],
+      },
+      options: {
+        ...baseChartOptions((v) => fmtNum(v, 2)),
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...baseChartOptions().plugins.tooltip,
+            callbacks: {
+              label: (ctx) => {
+                const c = hCities[ctx.dataIndex];
+                return `${fmtNum(c.per_1000_2025, 2)} per 1 000 innb. (${fmtNum(c.count_2025)} personer)`;
+              },
+            },
+          },
+        },
+      },
+    });
+
+    // Tabell: Storbyer 2020 vs 2025
+    const hcBody = document.querySelector("#table-homeless-cities tbody");
+    if (hcBody) {
+      hcBody.innerHTML = hCities
+        .map(
+          (c) => `
+          <tr class="${c.region_code === "4601" ? "row-highlight" : ""}">
+            <td><strong>${escapeHtml(c.city)}</strong></td>
+            <td class="num">${fmtNum(c.count_2020)}</td>
+            <td class="num">${fmtNum(c.count_2025)}</td>
+            <td class="num">${c.change_abs >= 0 ? "+" : ""}${fmtNum(c.change_abs)}</td>
+            <td class="num">${c.change_pct >= 0 ? "+" : ""}${fmtNum(c.change_pct, 1)} %</td>
+            <td class="num">${fmtNum(c.per_1000_2025, 2)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    // Faktakort om bostedsløshet i Bergen
+    const hfEl = document.getElementById("homeless-facts");
+    if (hfEl) {
+      const links = b.links || {};
+      hfEl.innerHTML = `
+        <div class="info-card">
+          <strong>Hvem regnes som bostedsløs?</strong>
+          Personer uten egen eid eller leid bolig som sover ute, bor i midlertidige botilbud/hospits/natthjem, bor midlertidig hos venner/familie, eller skal løslates fra fengsel/institusjon innen 2 måneder uten bolig.
+        </div>
+        <div class="info-card">
+          <strong>Situasjonen i Bergen (uke 48)</strong>
+          Bergen kommune kartlegger årlig i uke 48 (Boligkontoret, NAV, psykisk helse og MO-senteret Gyldenpris). Antallet har økt siden 2021, og Bergen skiller seg også ut med mange eldre langtidsbostedsløse.
+          <a href="${escapeHtml(links.bergen_kommune_bostedslose || "#")}" target="_blank" rel="noopener">Se Bergen i tall →</a>
+        </div>
+        <div class="info-card">
+          <strong>Aldersskifte og barnefamilier</strong>
+          Nasjonalt er bare ${fmtNum(b.norway_under_25_pct_2025)} % av bostedsløse under 25 år (ned fra 25 % i 2008), og for første gang er flere over 54 år enn under 25. Samtidig økte antall bostedsløse barn kraftig til ${fmtNum(b.norway_children_2025)}.
+          <a href="${escapeHtml(links.oslomet_nibr || "#")}" target="_blank" rel="noopener">Les NIBR/OsloMet →</a>
+        </div>
+      `;
+    }
+  }
+
+  // --- MIDLERTIDIGE BOTILBUD OG NATTHJEM (SSB 12015) ---
+  const tempKpis = [
+    {
+      label: "Midlertidige botilbud (i alt)",
+      value: kpi.midlertidig_botilbud ? fmtNum(kpi.midlertidig_botilbud.value) : "–",
+      delta: kpi.midlertidig_botilbud?.delta,
+      deltaGoodWhenDown: true,
+      sub: kpi.midlertidig_under_14d
+        ? `Herav ${fmtNum(kpi.midlertidig_under_14d.value)} (${fmtNum(kpi.midlertidig_under_14d_pct?.value, 0)} %) ≤ 14 dager`
+        : "",
+    },
+    {
+      label: "Langvarig opphold (> 3 mnd)",
+      value: kpi.midlertidig_over_3mnd ? fmtNum(kpi.midlertidig_over_3mnd.value) : "–",
+      delta: kpi.midlertidig_over_3mnd?.delta,
+      deltaGoodWhenDown: true,
+      sub: kpi.midlertidig_over_3mnd_pct
+        ? `${fmtNum(kpi.midlertidig_over_3mnd_pct.value, 0)} % av alle i Bergen (mot 17 % i Oslo)`
+        : "",
+    },
+    {
+      label: "Barnefamilier i midl. botilbud",
+      value: kpi.midlertidig_med_barn ? fmtNum(kpi.midlertidig_med_barn.value) : "–",
+      delta: kpi.midlertidig_med_barn?.delta,
+      deltaGoodWhenDown: true,
+      sub: kpi.midlertidig_barn_over_3mnd
+        ? `${fmtNum(kpi.midlertidig_barn_over_3mnd.value)} (${fmtNum(kpi.midlertidig_barn_over_3mnd_pct?.value, 0)} %) bodde der > 3 mnd`
+        : "",
+    },
+    {
+      label: "Husstander i natthjem",
+      value: kpi.natthjem ? fmtNum(kpi.natthjem.value) : "–",
+      delta: kpi.natthjem?.delta,
+      deltaGoodWhenDown: true,
+      sub: kpi.midlertidig_unge
+        ? `Unge i midl. botilbud: ${fmtNum(kpi.midlertidig_unge.value)} (${fmtNum(kpi.midlertidig_unge_over_3mnd?.value)} > 3 mnd)`
+        : "",
+    },
+  ];
+  const tkEl = document.getElementById("temp-housing-kpis");
+  if (tkEl) tkEl.innerHTML = tempKpis.map(kpiCardHtml).join("");
+
+  // Midlertidige botilbud over tid (antall)
+  makeChart("chart-temp-housing", {
+    type: "line",
+    data: {
+      labels: k.years,
+      datasets: [
+        {
+          label: "Midlertidige botilbud i alt",
+          data: k.midlertidig_totalt,
+          borderColor: PALETTE.terracotta,
+          backgroundColor: PALETTE.terracottaLight,
+          fill: true,
+          tension: 0.25,
+          borderWidth: 2.4,
+        },
+        {
+          label: "Opphold over 3 måneder",
+          data: k.midlertidig_over_3mnd,
+          borderColor: PALETTE.fjord,
+          tension: 0.25,
+          borderWidth: 2.2,
+        },
+        {
+          label: "Natthjem",
+          data: k.natthjem,
+          borderColor: "#13232e",
+          borderDash: [4, 3],
+          tension: 0.25,
+          borderWidth: 2,
+        },
+        {
+          label: "Korttidsopphold (≤ 14 dager)",
+          data: k.midlertidig_under_14d,
+          borderColor: PALETTE.spruce,
+          tension: 0.25,
+          borderWidth: 1.9,
+        },
+        {
+          label: "Husstander med unge",
+          data: k.midlertidig_unge,
+          borderColor: PALETTE.ochre,
+          tension: 0.25,
+          borderWidth: 1.9,
+        },
+        {
+          label: "Husstander med barn",
+          data: k.midlertidig_barn,
+          borderColor: PALETTE.plum,
+          tension: 0.25,
+          borderWidth: 1.9,
+        },
+      ],
+    },
+    options: baseChartOptions(),
+  });
+
+  // Varighet i midlertidige botilbud (% andeler)
+  makeChart("chart-temp-duration", {
+    type: "line",
+    data: {
+      labels: k.years,
+      datasets: [
+        {
+          label: "Alle: over 3 mnd (%)",
+          data: k.midlertidig_over_3mnd_pct,
+          borderColor: PALETTE.terracotta,
+          backgroundColor: PALETTE.terracottaLight,
+          fill: true,
+          tension: 0.25,
+          borderWidth: 2.4,
+        },
+        {
+          label: "Barnefamilier: over 3 mnd (%)",
+          data: k.midlertidig_barn_over_3mnd_pct,
+          borderColor: PALETTE.plum,
+          tension: 0.25,
+          borderWidth: 2.1,
+        },
+        {
+          label: "Unge: over 3 mnd (%)",
+          data: k.midlertidig_unge_over_3mnd_pct,
+          borderColor: PALETTE.ochre,
+          tension: 0.25,
+          borderWidth: 2,
+        },
+        {
+          label: "Alle: ≤ 14 dager (%)",
+          data: k.midlertidig_under_14d_pct,
+          borderColor: PALETTE.spruce,
+          borderDash: [4, 3],
+          tension: 0.25,
+          borderWidth: 2,
+        },
+      ],
+    },
+    options: baseChartOptions((v) => `${v}%`),
+  });
+
+  // Storby-sammenligning: Midlertidige botilbud (SSB 12015)
+  if (storbyMidl.length) {
+    const yr = storbyMidl[0].year;
+    const tChartTitle = document.getElementById("temp-cities-chart-title");
+    const tTableTitle = document.getElementById("temp-cities-table-title");
+    if (tChartTitle) tChartTitle.textContent = `Storby-sammenligning (${yr}): Andel med opphold over 3 mnd`;
+    if (tTableTitle) tTableTitle.textContent = `Storbyene (${yr}): Midlertidige botilbud og natthjem`;
+
+    makeChart("chart-temp-cities", {
+      type: "bar",
+      data: {
+        labels: storbyMidl.map((c) => c.city),
+        datasets: [
+          {
+            label: "Andel opphold > 3 mnd (%)",
+            data: storbyMidl.map((c) => c.over_3mnd_pct),
+            backgroundColor: storbyMidl.map((c) =>
+              c.region_code === "4601" ? PALETTE.terracotta : PALETTE.fjord
+            ),
+            borderRadius: 5,
+            yAxisID: "y",
+          },
+          {
+            type: "line",
+            label: "Midlertidige botilbud per 1 000 innb.",
+            data: storbyMidl.map((c) => c.per_1000),
+            borderColor: "#13232e",
+            borderWidth: 2.3,
+            pointRadius: 4,
+            tension: 0.2,
+            yAxisID: "y1",
+          },
+        ],
+      },
+      options: {
+        ...baseChartOptions(),
+        scales: {
+          x: { grid: { display: false }, ticks: { color: "#6c7d87" } },
+          y: {
+            position: "left",
+            beginAtZero: true,
+            grid: { color: PALETTE.grid },
+            ticks: { color: PALETTE.terracotta, callback: (v) => `${v}%` },
+          },
+          y1: {
+            position: "right",
+            beginAtZero: true,
+            grid: { display: false },
+            ticks: { color: "#13232e" },
+          },
+        },
+      },
+    });
+
+    const tcBody = document.querySelector("#table-temp-cities tbody");
+    if (tcBody) {
+      tcBody.innerHTML = storbyMidl
+        .map(
+          (c) => `
+          <tr class="${c.region_code === "4601" ? "row-highlight" : ""}">
+            <td><strong>${escapeHtml(c.city)}</strong></td>
+            <td class="num">${fmtNum(c.totalt)}</td>
+            <td class="num">${c.per_1000 !== null ? fmtNum(c.per_1000, 2) : "–"}</td>
+            <td class="num">${fmtNum(c.over_3mnd)}</td>
+            <td class="num">${c.over_3mnd_pct !== null ? `${fmtNum(c.over_3mnd_pct, 0)} %` : "–"}</td>
+            <td class="num">${fmtNum(c.barn)}</td>
+            <td class="num">${fmtNum(c.natthjem)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+  }
+
+  const infoEl = document.getElementById("temp-housing-info");
+  if (infoEl) {
+    const links = b?.links || {};
+    infoEl.innerHTML = `
+      <strong>Rettigheter og tilbud i Bergen:</strong> Etter <em>sosialtjenesteloven § 27</em> har alle som mangler et sted å sove neste døgn rett på midlertidig botilbud via NAV Bergen (klagerett til Statsforvalteren i Vestland innen 3 uker). Kommunen driver bl.a. midlertidig botilbud i Nyhavnsveien 10 (frem til Møllendalsveien 19 står ferdig) samt døgnbemannede tilbud og akuttovernatting for bostedsløse rusavhengige ved Bakkegaten bo- og omsorgssenter (Frelsesarmeen).
+      <a href="${escapeHtml(links.bergen_kommune_midlertidig || "#")}" target="_blank" rel="noopener">Midlertidig botilbud (Bergen kommune) →</a> ·
+      <a href="${escapeHtml(links.bergen_kommune_akutt || "#")}" target="_blank" rel="noopener">Akuttovernatting →</a>
+    `;
+  }
+
+  // Årstabell for midlertidige botilbud i Bergen (SSB 12015)
+  const tempYearsBody = document.querySelector("#table-temp-years tbody");
+  if (tempYearsBody) {
+    tempYearsBody.innerHTML = [...k.years]
+      .reverse()
+      .map((yr) => {
+        const i = k.years.indexOf(yr);
+        return `
+          <tr>
+            <td><strong>${yr}</strong></td>
+            <td class="num">${fmtNum(k.midlertidig_totalt[i])}</td>
+            <td class="num">${fmtNum(k.midlertidig_under_14d?.[i])}</td>
+            <td class="num">${fmtNum(k.midlertidig_over_3mnd[i])}</td>
+            <td class="num">${k.midlertidig_over_3mnd_pct?.[i] != null ? `${fmtNum(k.midlertidig_over_3mnd_pct[i], 0)} %` : "–"}</td>
+            <td class="num">${fmtNum(k.midlertidig_barn[i])}</td>
+            <td class="num">${fmtNum(k.midlertidig_barn_over_3mnd?.[i])}</td>
+            <td class="num">${fmtNum(k.midlertidig_unge[i])}</td>
+            <td class="num">${fmtNum(k.midlertidig_unge_over_3mnd?.[i])}</td>
+            <td class="num">${fmtNum(k.natthjem[i])}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
 
   // Venteliste fordelt på målgruppe
   makeChart("chart-queue-breakdown", {
@@ -605,47 +1011,6 @@ function renderMunicipal(data) {
         },
       },
     },
-  });
-
-  // Midlertidige botilbud
-  makeChart("chart-temp-housing", {
-    type: "line",
-    data: {
-      labels: k.years,
-      datasets: [
-        {
-          label: "Midlertidige botilbud i alt",
-          data: k.midlertidig_totalt,
-          borderColor: PALETTE.terracotta,
-          backgroundColor: PALETTE.terracottaLight,
-          fill: true,
-          tension: 0.25,
-          borderWidth: 2.4,
-        },
-        {
-          label: "Opphold over 3 måneder",
-          data: k.midlertidig_over_3mnd,
-          borderColor: PALETTE.fjord,
-          tension: 0.25,
-          borderWidth: 2,
-        },
-        {
-          label: "Husstander med unge",
-          data: k.midlertidig_unge,
-          borderColor: PALETTE.ochre,
-          tension: 0.25,
-          borderWidth: 2,
-        },
-        {
-          label: "Husstander med barn",
-          data: k.midlertidig_barn,
-          borderColor: PALETTE.plum,
-          tension: 0.25,
-          borderWidth: 2,
-        },
-      ],
-    },
-    options: baseChartOptions(),
   });
 
   // Kommunal boligmasse & Husbanken bostøtte

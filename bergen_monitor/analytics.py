@@ -182,11 +182,19 @@ def get_ssb_structured(db: Database) -> dict[str, Any]:
             ).fetchall()
         ]
 
-    # Hjelpefunksjon for å hente årsserie per metric_code
-    def series_by_code(code: str, table_id: str | None = None) -> dict[int, float]:
+    # Hjelpefunksjon for å hente årsserie per metric_code (filtrert på Bergen 4601 som standard)
+    def series_by_code(
+        code: str,
+        table_id: str | None = None,
+        region_code: str | None = "4601",
+    ) -> dict[int, float]:
         out: dict[int, float] = {}
         for r in rows:
-            if r["metric_code"] == code and (table_id is None or r["table_id"] == table_id):
+            if (
+                r["metric_code"] == code
+                and (table_id is None or r["table_id"] == table_id)
+                and (region_code is None or r["region_code"] == region_code)
+            ):
                 if r["value"] is not None:
                     out[int(r["year"])] = float(r["value"])
         return out
@@ -202,7 +210,11 @@ def get_ssb_structured(db: Database) -> dict[str, Any]:
         return {"year": yr, "value": val, "prev_year": prev_yr if prev is not None else None, "delta": delta}
 
     kostra_years = sorted(
-        {int(r["year"]) for r in rows if r["category"] in ("boligko", "kommunale_boliger", "midlertidig")}
+        {
+            int(r["year"])
+            for r in rows
+            if r["category"] in ("boligko", "kommunale_boliger", "midlertidig") and r["region_code"] == "4601"
+        }
     )
     husbanken_years = sorted({int(r["year"]) for r in rows if r["category"] == "husbanken"})
 
@@ -313,7 +325,16 @@ def get_ssb_structured(db: Database) -> dict[str, Any]:
         "kommunale_boliger_per_1000": latest_point(series_by_code("KOSboligSper10000000", "12008")),
         "midlertidig_botilbud": latest_point(series_by_code("KOStotmidlbo0000", "12015")),
         "midlertidig_over_3mnd": latest_point(series_by_code("KOSmidlbo3m0000", "12015")),
+        "midlertidig_over_3mnd_pct": latest_point(series_by_code("KOSandmidlbo3m0000", "12015")),
+        "midlertidig_under_14d": latest_point(series_by_code("KOSmidlbo14d0000", "12015")),
+        "midlertidig_under_14d_pct": latest_point(series_by_code("KOSandmidlbo14d0000", "12015")),
         "midlertidig_med_barn": latest_point(series_by_code("KOSmidlbobarn0000", "12015")),
+        "midlertidig_barn_over_3mnd": latest_point(series_by_code("KOSbarn3m0000", "12015")),
+        "midlertidig_barn_over_3mnd_pct": latest_point(series_by_code("KOSandbarn3m0000", "12015")),
+        "midlertidig_unge": latest_point(series_by_code("KOSmidlbounge0000", "12015")),
+        "midlertidig_unge_over_3mnd": latest_point(series_by_code("KOSmidlbounge3m0000", "12015")),
+        "midlertidig_unge_over_3mnd_pct": latest_point(series_by_code("KOSandmidlbounge0000", "12015")),
+        "natthjem": latest_point(series_by_code("KOStotnatt0000", "12015")),
         "bostotte_husstander": latest_point(series_by_code("KOShustbosthusb0000", "13277")),
         "bostotte_kr_mnd": latest_point(series_by_code("KOSbeloppmbostpr0000", "13277")),
         "startlan_boliger": latest_point(series_by_code("KOSafinansiering0000", "13277")),
@@ -333,9 +354,123 @@ def get_ssb_structured(db: Database) -> dict[str, Any]:
         "median_inntekt_alle": latest_point(series_by_code("InntSkatt_0000", "06944")),
     }
 
+    # Storby-sammenligning for midlertidige botilbud (SSB 12015 + befolkning 06913)
+    storby_meta = [
+        ("4601", "Bergen"),
+        ("0301", "Oslo"),
+        ("5001", "Trondheim"),
+        ("1103", "Stavanger"),
+    ]
+    midl_years_all = sorted(
+        {int(r["year"]) for r in rows if r["table_id"] == "12015" and r["region_code"] == "4601"}
+    )
+    midl_latest_year = max(midl_years_all) if midl_years_all else None
+
+    def _latest_pop(reg_code: str) -> float | None:
+        s = series_by_code("Folkemengde", "06913", region_code=reg_code)
+        return s[max(s.keys())] if s else None
+
+    midlertidig_storby: list[dict[str, Any]] = []
+    if midl_latest_year is not None:
+        for reg_code, city_name in storby_meta:
+            def _v(mcode: str) -> float | None:
+                return series_by_code(mcode, "12015", region_code=reg_code).get(midl_latest_year)
+
+            tot = _v("KOStotmidlbo0000")
+            pop = _latest_pop(reg_code)
+            if tot is None:
+                continue
+            midlertidig_storby.append(
+                {
+                    "region_code": reg_code,
+                    "city": city_name,
+                    "year": midl_latest_year,
+                    "population": round(pop) if pop else None,
+                    "totalt": round(tot),
+                    "per_1000": round((tot / pop) * 1000.0, 2) if pop else None,
+                    "over_3mnd": round(_v("KOSmidlbo3m0000")) if _v("KOSmidlbo3m0000") is not None else None,
+                    "over_3mnd_pct": _v("KOSandmidlbo3m0000"),
+                    "under_14d": round(_v("KOSmidlbo14d0000")) if _v("KOSmidlbo14d0000") is not None else None,
+                    "under_14d_pct": _v("KOSandmidlbo14d0000"),
+                    "barn": round(_v("KOSmidlbobarn0000")) if _v("KOSmidlbobarn0000") is not None else None,
+                    "barn_over_3mnd": round(_v("KOSbarn3m0000")) if _v("KOSbarn3m0000") is not None else None,
+                    "barn_over_3mnd_pct": _v("KOSandbarn3m0000"),
+                    "unge": round(_v("KOSmidlbounge0000")) if _v("KOSmidlbounge0000") is not None else None,
+                    "unge_over_3mnd": round(_v("KOSmidlbounge3m0000")) if _v("KOSmidlbounge3m0000") is not None else None,
+                    "natthjem": round(_v("KOStotnatt0000")) if _v("KOStotnatt0000") is not None else None,
+                }
+            )
+
+    # Nasjonal bostedsløshetsstatistikk (NIBR / OsloMet på oppdrag fra Husbanken, uke 48)
+    # Kombinert med live SSB-befolkningstall for nøyaktig per 1 000 innbyggere
+    pop_fallbacks = {"4601": 293700, "0301": 724000, "1103": 150000, "5001": 216500}
+    homeless_cities_raw = [
+        ("4601", "Bergen", 402, 640, 59.2),
+        ("0301", "Oslo", 821, 1099, 33.9),
+        ("1103", "Stavanger", 104, 185, 77.9),
+        ("5001", "Trondheim", 113, 114, 0.9),
+    ]
+    homeless_storbyer: list[dict[str, Any]] = []
+    for reg_code, city_name, y2020, y2025, chg_pct in homeless_cities_raw:
+        pop = _latest_pop(reg_code) or pop_fallbacks[reg_code]
+        homeless_storbyer.append(
+            {
+                "region_code": reg_code,
+                "city": city_name,
+                "count_2020": y2020,
+                "count_2025": y2025,
+                "change_abs": y2025 - y2020,
+                "change_pct": chg_pct,
+                "per_1000_2025": round((y2025 / pop) * 1000.0, 2),
+                "population": round(pop),
+            }
+        )
+    homeless_storbyer.sort(key=lambda c: -c["per_1000_2025"])
+
+    bergen_homeless_per_1000 = next(
+        (c["per_1000_2025"] for c in homeless_storbyer if c["region_code"] == "4601"),
+        2.18,
+    )
+    bostedslose = {
+        "source": "By- og regionforskningsinstituttet NIBR (OsloMet) & Husbanken · Kartlegging uke 48 (2025-rapport publisert 2026) + Bergen kommune",
+        "latest_year": 2025,
+        "bergen_latest": 640,
+        "bergen_prev_2020": 402,
+        "bergen_change_abs": 238,
+        "bergen_change_pct": 59.2,
+        "bergen_per_1000": bergen_homeless_per_1000,
+        "norway_latest": 4197,
+        "norway_prev_2020": 3325,
+        "norway_change_pct": 26.2,
+        "norway_per_1000": 0.75,
+        "norway_children_2025": 499,
+        "norway_children_2020": 142,
+        "norway_adults_with_children_2025": 244,
+        "norway_under_25_pct_2025": 11,
+        "norway_men_pct": 70,
+        "norway_women_pct": 30,
+        "timeline": [
+            {"year": 1996, "bergen": 754, "norway": 6200},
+            {"year": 2016, "bergen": 486, "norway": 3909},
+            {"year": 2020, "bergen": 402, "norway": 3325},
+            {"year": 2025, "bergen": 640, "norway": 4197},
+        ],
+        "storbyer": homeless_storbyer,
+        "links": {
+            "bergen_kommune_bostedslose": "https://www.bergen.kommune.no/omkommunen/bergen-i-tall/barnevern-sosial-og-mangfold/bostedslose-i-bergen",
+            "bergen_kommune_midlertidig": "https://www.bergen.kommune.no/innbyggerhjelpen/bolig-og-sosiale-tjenester/botilbud/midlertidig-botilbud/midlertidig-botilbud",
+            "bergen_kommune_akutt": "https://www.bergen.kommune.no/innbyggerhjelpen/bolig-og-sosiale-tjenester/botilbud/akuttovernatting/akuttovernatting-for-bostedslose-rusavhengige",
+            "oslomet_nibr": "https://www.oslomet.no/forskning/forskningsnyheter/dobling-barn-bostedslose/",
+        },
+    }
+
     # Boligbygging vs. befolkningsvekst (2012–siste år)
     build_years = sorted(
-        {int(r["year"]) for r in rows if r["table_id"] in ("05940", "06913") and int(r["year"]) >= 2012}
+        {
+            int(r["year"])
+            for r in rows
+            if r["table_id"] in ("05940", "06913") and r["region_code"] == "4601" and int(r["year"]) >= 2012
+        }
     )
     boligbygging = {
         "years": build_years,
@@ -406,10 +541,21 @@ def get_ssb_structured(db: Database) -> dict[str, Any]:
             "rullestol_prosent": align(kostra_years, "KOSAndeltilgjeng0000", "12008"),
             "midlertidig_totalt": align(kostra_years, "KOStotmidlbo0000", "12015"),
             "midlertidig_over_3mnd": align(kostra_years, "KOSmidlbo3m0000", "12015"),
+            "midlertidig_over_3mnd_pct": align(kostra_years, "KOSandmidlbo3m0000", "12015"),
+            "midlertidig_under_14d": align(kostra_years, "KOSmidlbo14d0000", "12015"),
+            "midlertidig_under_14d_pct": align(kostra_years, "KOSandmidlbo14d0000", "12015"),
             "midlertidig_barn": align(kostra_years, "KOSmidlbobarn0000", "12015"),
+            "midlertidig_barn_pct": align(kostra_years, "KOSandmidlbobarn0000", "12015"),
+            "midlertidig_barn_over_3mnd": align(kostra_years, "KOSbarn3m0000", "12015"),
+            "midlertidig_barn_over_3mnd_pct": align(kostra_years, "KOSandbarn3m0000", "12015"),
             "midlertidig_unge": align(kostra_years, "KOSmidlbounge0000", "12015"),
+            "midlertidig_unge_pct": align(kostra_years, "KOSandmidlbounge0001", "12015"),
+            "midlertidig_unge_over_3mnd": align(kostra_years, "KOSmidlbounge3m0000", "12015"),
+            "midlertidig_unge_over_3mnd_pct": align(kostra_years, "KOSandmidlbounge0000", "12015"),
             "natthjem": align(kostra_years, "KOStotnatt0000", "12015"),
         },
+        "midlertidig_storby": midlertidig_storby,
+        "bostedslose": bostedslose,
         "husbanken": {
             "years": husbanken_years,
             "bostotte_husstander": align(husbanken_years, "KOShustbosthusb0000", "13277"),

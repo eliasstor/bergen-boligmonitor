@@ -28,6 +28,7 @@ def cmd_collect(args: argparse.Namespace) -> int:
         include_finn=not args.skip_finn,
         include_hybel=not args.skip_hybel,
         include_ssb=not args.skip_ssb,
+        include_news=not args.skip_news,
         notify=args.notify,
     )
     print(f"Status:            {result['status']}")
@@ -37,6 +38,7 @@ def cmd_collect(args: argparse.Namespace) -> int:
     print(f"Fjernede annonser: {result['removed_listings']}")
     print(f"Prisendringer:     {result['price_changes']}")
     print(f"SSB-observasjoner: {result['ssb_rows']}")
+    print(f"Nyhetssaker:       {result['news_count']}")
     if result["notes"]:
         print("Merknader:")
         for note in result["notes"]:
@@ -115,6 +117,26 @@ def cmd_serve(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_weekly_digest(args: argparse.Namespace) -> int:
+    from .digest import generate_weekly_digest, send_weekly_digest
+
+    cfg = MonitorConfig.load(Path(args.config) if args.config else None)
+    db = Database(cfg.db_path)
+    digest = generate_weekly_digest(db)
+    if args.output:
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(digest["markdown"], encoding="utf-8")
+        print(f"Skrev ukerapport til: {out}")
+    else:
+        print(digest["markdown"])
+
+    if args.notify:
+        res = send_weekly_digest(cfg, digest)
+        print(f"Varsling: {res}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="bergen-boligmonitor",
@@ -127,6 +149,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_col.add_argument("--skip-finn", action="store_true", help="Hopp over Finn.no")
     p_col.add_argument("--skip-hybel", action="store_true", help="Hopp over Hybel.no")
     p_col.add_argument("--skip-ssb", action="store_true", help="Hopp over SSB API")
+    p_col.add_argument("--skip-news", action="store_true", help="Hopp over nyhetsfeed (RSS)")
     p_col.add_argument("--notify", action="store_true", help="Send varsel på konfigurerte kanaler ved nye treff")
     p_col.add_argument("--export-dir", help="Eksporter samtidig CSV, JSON og frittstående HTML til denne mappen", default=None)
     p_col.set_defaults(func=cmd_collect)
@@ -137,6 +160,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp = sub.add_parser("export", help="Eksporter CSV, JSON og frittstående HTML-rapport")
     p_exp.add_argument("--output-dir", default=str(PROJECT_ROOT / "reports"), help="Mappe for eksportfiler")
     p_exp.set_defaults(func=cmd_export)
+
+    p_dig = sub.add_parser("weekly-digest", help="Generer (og send) ukentlig oppsummering i Markdown")
+    p_dig.add_argument("--output", default=None, help="Skriv Markdown-rapport til fil (f.eks. reports/ukerapport.md)")
+    p_dig.add_argument("--notify", action="store_true", help="Send ukerapporten til Discord/Telegram/e-post")
+    p_dig.set_defaults(func=cmd_weekly_digest)
 
     p_srv = sub.add_parser("serve", help="Start interaktivt web-dashboard (FastAPI)")
     p_srv.add_argument("--host", default="127.0.0.1", help="Vertsadresse (standard: 127.0.0.1)")

@@ -26,7 +26,8 @@
         <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview" id="tab-overview">Oversikt</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="listings" id="tab-listings">Annonser &amp; marked</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="municipal" id="tab-municipal">Boligkø &amp; kommune</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="official-rent" id="tab-official-rent">SSB leiepriser</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="official-rent" id="tab-official-rent">Bygging, inntekt &amp; SSB</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="news" id="tab-news">Nyheter</button>
       </nav>
 
       <div class="header-actions">
@@ -45,11 +46,88 @@
       <div class="section-intro">
         <div>
           <h2>Status i Bergens leiemarked og kommunale boligtjenester</h2>
-          <p class="muted">Kombinerer løpende leieannonser fra Finn.no og Hybel.no med offisielle tall fra Statistisk sentralbyrå (KOSTRA og Leiemarkedsundersøkelsen) for Bergen kommune.</p>
+          <p class="muted">Kombinerer løpende leieannonser fra Finn.no og Hybel.no med offisielle tall fra Statistisk sentralbyrå (KOSTRA, boligbygging, inntekt og Leiemarkedsundersøkelsen) for Bergen kommune.</p>
         </div>
       </div>
 
       <div class="kpi-grid" id="overview-kpis"></div>
+
+      <!-- INTERAKTIVT BYDELSKART -->
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3>Interaktivt bydelskart over Bergen</h3>
+            <p class="card-sub">Hold over en bydel for nøkkeltall, eller klikk for å filtrere annonsene til den bydelen</p>
+          </div>
+          <div class="news-pills" role="group" aria-label="Kartvisning">
+            <button class="pill-btn active" type="button" data-map-metric="median_price">Median leie</button>
+            <button class="pill-btn" type="button" data-map-metric="median_price_per_sqm">kr/m²</button>
+            <button class="pill-btn" type="button" data-map-metric="count">Antall boliger</button>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="map-canvas" id="bergen-map-wrap">
+            <svg id="bergen-map-svg" viewBox="0 0 560 440" role="img" aria-label="Kart over Bergens 8 bydeler">
+              <!-- Byfjorden / vannbakgrunn -->
+              <rect x="0" y="0" width="560" height="440" rx="10" class="map-water" />
+              <!-- Åsane (Nord) -->
+              <path class="district-shape" data-district="Åsane" d="M 165,24 L 312,18 L 365,68 L 332,145 L 235,148 L 160,115 Z" />
+              <!-- Arna (Øst) -->
+              <path class="district-shape" data-district="Arna" d="M 365,68 L 520,86 L 538,205 L 435,248 L 348,225 L 332,145 Z" />
+              <!-- Bergenhus (Sentrum / Nord-vest) -->
+              <path class="district-shape" data-district="Bergenhus" d="M 185,138 L 288,144 L 335,186 L 288,224 L 208,215 L 176,178 Z" />
+              <!-- Laksevåg (Vest) -->
+              <path class="district-shape" data-district="Laksevåg" d="M 36,158 L 164,155 L 194,212 L 154,258 L 58,266 L 22,216 Z" />
+              <!-- Årstad (Sør for sentrum) -->
+              <path class="district-shape" data-district="Årstad" d="M 208,215 L 288,224 L 348,225 L 326,286 L 222,282 L 194,244 Z" />
+              <!-- Fyllingsdalen (Sør-vest indre) -->
+              <path class="district-shape" data-district="Fyllingsdalen" d="M 105,260 L 194,244 L 222,282 L 196,332 L 114,322 Z" />
+              <!-- Ytrebygda (Sør-vest / Flesland) -->
+              <path class="district-shape" data-district="Ytrebygda" d="M 46,315 L 114,322 L 196,332 L 222,408 L 96,416 L 34,368 Z" />
+              <!-- Fana (Sør-øst) -->
+              <path class="district-shape" data-district="Fana" d="M 222,282 L 326,286 L 435,248 L 494,344 L 418,418 L 222,408 L 196,332 Z" />
+
+              <!-- Bydelsnavn + dynamiske verdier -->
+              <g class="map-labels" pointer-events="none">
+                <text x="258" y="84" class="map-label-name">Åsane</text>
+                <text x="258" y="102" class="map-label-val" data-label-for="Åsane">–</text>
+
+                <text x="432" y="164" class="map-label-name">Arna</text>
+                <text x="432" y="182" class="map-label-val" data-label-for="Arna">–</text>
+
+                <text x="254" y="180" class="map-label-name">Bergenhus</text>
+                <text x="254" y="198" class="map-label-val" data-label-for="Bergenhus">–</text>
+
+                <text x="108" y="210" class="map-label-name">Laksevåg</text>
+                <text x="108" y="228" class="map-label-val" data-label-for="Laksevåg">–</text>
+
+                <text x="268" y="252" class="map-label-name">Årstad</text>
+                <text x="268" y="270" class="map-label-val" data-label-for="Årstad">–</text>
+
+                <text x="160" y="290" class="map-label-name">Fyllingsdalen</text>
+                <text x="160" y="308" class="map-label-val" data-label-for="Fyllingsdalen">–</text>
+
+                <text x="128" y="368" class="map-label-name">Ytrebygda</text>
+                <text x="128" y="386" class="map-label-val" data-label-for="Ytrebygda">–</text>
+
+                <text x="342" y="346" class="map-label-name">Fana</text>
+                <text x="342" y="364" class="map-label-val" data-label-for="Fana">–</text>
+              </g>
+            </svg>
+          </div>
+          <aside class="map-sidebar" id="map-detail-box">
+            <div class="kpi-label">Valgt bydel</div>
+            <h4 class="map-detail-title" id="map-detail-name">Alle bydeler i Bergen</h4>
+            <p class="card-sub" id="map-detail-hint">Pek på en bydel i kartet for detaljer, eller klikk for å se annonsene der.</p>
+            <div class="map-detail-stats" id="map-detail-stats"></div>
+            <div class="map-legend">
+              <span>Lavere</span>
+              <div class="map-legend-bar"></div>
+              <span>Høyere</span>
+            </div>
+          </aside>
+        </div>
+      </article>
 
       <div class="grid-two">
         <article class="panel-card">
@@ -132,6 +210,17 @@
             <tbody></tbody>
           </table>
         </div>
+      </article>
+
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3>Siste relevante nyhetssaker</h3>
+            <p class="card-sub">Leiemarked, boligpriser, kommunale boliger og boligkø i Bergen</p>
+          </div>
+          <button class="btn btn-ghost" id="btn-see-all-news" type="button">Se alle nyheter →</button>
+        </div>
+        <ul class="news-compact-list" id="overview-news-list"></ul>
       </article>
     </section>
 
@@ -217,6 +306,55 @@
           </table>
         </div>
       </article>
+
+      <div class="kpi-grid" id="dom-kpis"></div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Under markedspris (lavest kr/m² mot bydelsmedian)</h3>
+              <p class="card-sub">Hele boliger (&ge; 25 m²) som ligger minst 15 % under median kr/m² i sin bydel</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="table-undervalued">
+              <thead>
+                <tr>
+                  <th>Bolig</th>
+                  <th>Bydel</th>
+                  <th class="num">Pris</th>
+                  <th class="num">kr/m²</th>
+                  <th class="num">Under snitt</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Prisdropp (satt ned i pris)</h3>
+              <p class="card-sub">Aktive annonser der utleier har redusert månedsleien etter første observasjon</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="table-pricedrops">
+              <thead>
+                <tr>
+                  <th>Bolig</th>
+                  <th>Bydel</th>
+                  <th class="num">Ny pris</th>
+                  <th class="num">Endring</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
 
       <article class="panel-card" id="daily-trend-card">
         <div class="card-head">
@@ -311,15 +449,49 @@
           </table>
         </div>
       </article>
+
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3>Politiske saker og boligvedtak (Bergen kommune)</h3>
+            <p class="card-sub">Siste saker, sakskart og boligprosjekter fra byrådet, bystyret og Bergen kommune</p>
+          </div>
+        </div>
+        <ul class="news-compact-list" id="political-cases-list"></ul>
+      </article>
     </section>
 
-    <!-- FANE 4: OFFISIELL LEIEPRISUTVIKLING (SSB) -->
+    <!-- FANE 4: BYGGING, INNTEKT & SSB LEIEPRISER -->
     <section id="panel-official-rent" class="tab-panel" role="tabpanel">
       <div class="section-intro">
         <div>
-          <h2>Offisiell leieprisutvikling i Bergen (SSB Leiemarkedsundersøkelsen)</h2>
-          <p class="muted">Historisk utvikling fra 2012 til siste publiserte år fra SSB tabell 09895 (Bergen kommune) og 09897 (Bergenhus mot øvrige bydeler), satt opp mot dagens aktive annonser.</p>
+          <h2>Boligbygging, kjøpekraft og SSB leiepriser i Bergen</h2>
+          <p class="muted">Sammenstiller igangsatte og fullførte boliger (SSB 05940), befolkningsvekst (SSB 06913), medianinntekt etter skatt (SSB 06944) og Leiemarkedsundersøkelsen (SSB 09895 &amp; 09897).</p>
         </div>
+      </div>
+
+      <div class="kpi-grid" id="macro-kpis"></div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Boligbygging vs. folketilvekst i Bergen</h3>
+              <p class="card-sub">Igangsatte og fullførte boliger (SSB 05940) mot årlig folketilvekst (SSB 06913)</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-construction-pop"></canvas></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Leie-til-inntekt i Bergen (% av inntekt etter skatt)</h3>
+              <p class="card-sub">Årlig 1-roms og 2-roms leie som andel av median inntekt etter skatt (SSB 06944 &amp; 09895)</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-affordability"></canvas></div>
+        </article>
       </div>
 
       <div class="grid-two">
@@ -370,7 +542,7 @@
         <div class="card-head">
           <div>
             <h3>Datakilder og siste kjøringer</h3>
-            <p class="card-sub">Logg over siste innsamlinger fra Finn.no, Hybel.no og SSB</p>
+            <p class="card-sub">Logg over siste innsamlinger fra Finn.no, Hybel.no, SSB og RSS</p>
           </div>
         </div>
         <div class="table-scroll">
@@ -391,6 +563,36 @@
           </table>
         </div>
       </article>
+    </section>
+
+    <!-- FANE 5: NYHETER -->
+    <section id="panel-news" class="tab-panel" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Nyhetsfeed: Bolig og leiemarked i Bergen</h2>
+          <p class="muted">Relevante nyhetssaker om leiepriser, kommunale boliger, boligkø, bostøtte, politiske vedtak og boligbygging fra lokale og nasjonale medier (RSS).</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="news-pills" role="group" aria-label="Nyhetskategorier">
+          <button class="pill-btn active" type="button" data-news-cat="">Alle</button>
+          <button class="pill-btn" type="button" data-news-cat="leiemarked">Leiemarked</button>
+          <button class="pill-btn" type="button" data-news-cat="kommunal_bolig">Kommunal bolig &amp; kø</button>
+          <button class="pill-btn" type="button" data-news-cat="politikk">Politikk (Bergen kommune)</button>
+          <button class="pill-btn" type="button" data-news-cat="boligmarked">Boligmarked &amp; bygging</button>
+        </div>
+        <label class="field field-grow">
+          <span>Søk i nyheter</span>
+          <input type="search" id="f-news-search" placeholder="Søk på tittel, avis eller tema …" />
+        </label>
+      </div>
+
+      <div class="listings-meta">
+        <span id="news-count-label" class="muted">Laster nyhetssaker …</span>
+      </div>
+
+      <div class="news-grid" id="news-grid"></div>
     </section>
   </main>
 

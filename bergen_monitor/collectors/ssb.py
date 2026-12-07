@@ -275,6 +275,145 @@ def collect_ssb_bergen(delay_sec: float = 0.35) -> tuple[list[SSBObservation], d
     except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
         errors.append(f"SSB 09897: {exc}")
 
+    if delay_sec > 0:
+        time.sleep(delay_sec)
+
+    # 4. SSB 05940 — Boligbygging i Bergen (igangsatte og fullførte boliger, 2012–siste år)
+    try:
+        payload_05940 = {
+            "query": [
+                {"code": "Region", "selection": {"filter": "item", "values": ["4601", "1201"]}},
+                {"code": "Byggeareal", "selection": {"filter": "all", "values": ["*"]}},
+                {"code": "ContentsCode", "selection": {"filter": "item", "values": ["Igangsatte", "Fullforte"]}},
+                {"code": "Tid", "selection": {"filter": "top", "values": ["15"]}},
+            ],
+            "response": {"format": "json-stat2"},
+        }
+        data = _post_ssb_query("05940", payload_05940)
+        totals: dict[tuple[str, int], float] = {}
+        student_totals: dict[tuple[str, int], float] = {}
+        for row in parse_jsonstat2_flat(data):
+            yr = int(row["Tid"])
+            reg = row["Region"]
+            if (reg == "1201" and yr >= 2020) or (reg == "4601" and yr < 2020):
+                continue
+            mc = row["ContentsCode"]
+            val = float(row["value"])
+            totals[(mc, yr)] = totals.get((mc, yr), 0.0) + val
+            if row["Byggeareal"] == "152":
+                student_totals[(mc, yr)] = student_totals.get((mc, yr), 0.0) + val
+
+        for (mc, yr), val in sorted(totals.items()):
+            label = "Igangsatte boliger" if mc == "Igangsatte" else "Fullførte boliger"
+            observations.append(
+                SSBObservation(
+                    table_id="05940",
+                    category="boligbygging",
+                    metric_code=mc,
+                    metric_label=label,
+                    region_code="4601",
+                    region_label="Bergen",
+                    year=yr,
+                    value=val,
+                    unit="boliger",
+                )
+            )
+        for (mc, yr), val in sorted(student_totals.items()):
+            observations.append(
+                SSBObservation(
+                    table_id="05940",
+                    category="boligbygging",
+                    metric_code=f"Student_{mc}",
+                    metric_label=f"Studentboliger ({mc.lower()})",
+                    region_code="4601",
+                    region_label="Bergen",
+                    year=yr,
+                    value=val,
+                    unit="boliger",
+                )
+            )
+        tables_ok.append("05940")
+    except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
+        errors.append(f"SSB 05940: {exc}")
+
+    if delay_sec > 0:
+        time.sleep(delay_sec)
+
+    # 5. SSB 06913 — Befolkning, folketilvekst og nettoinnflytting i Bergen
+    try:
+        payload_06913 = {
+            "query": [
+                {"code": "Region", "selection": {"filter": "item", "values": ["4601", "1201"]}},
+                {
+                    "code": "ContentsCode",
+                    "selection": {"filter": "item", "values": ["Folkemengde", "Folketilvekst", "Nettoinnflytting"]},
+                },
+                {"code": "Tid", "selection": {"filter": "top", "values": ["16"]}},
+            ],
+            "response": {"format": "json-stat2"},
+        }
+        data = _post_ssb_query("06913", payload_06913)
+        for row in parse_jsonstat2_flat(data):
+            yr = int(row["Tid"])
+            reg = row["Region"]
+            if (reg == "1201" and yr >= 2020) or (reg == "4601" and yr < 2020):
+                continue
+            observations.append(
+                SSBObservation(
+                    table_id="06913",
+                    category="befolkning",
+                    metric_code=row["ContentsCode"],
+                    metric_label=row["ContentsCode_label"],
+                    region_code="4601",
+                    region_label="Bergen",
+                    year=yr,
+                    value=float(row["value"]),
+                    unit="personer",
+                )
+            )
+        tables_ok.append("06913")
+    except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
+        errors.append(f"SSB 06913: {exc}")
+
+    if delay_sec > 0:
+        time.sleep(delay_sec)
+
+    # 6. SSB 06944 — Median husholdningsinntekt etter skatt i Bergen (Alle og Aleneboende)
+    try:
+        payload_06944 = {
+            "query": [
+                {"code": "Region", "selection": {"filter": "item", "values": ["4601", "1201"]}},
+                {"code": "HusholdType", "selection": {"filter": "item", "values": ["0000", "0001"]}},
+                {"code": "ContentsCode", "selection": {"filter": "item", "values": ["InntSkatt"]}},
+                {"code": "Tid", "selection": {"filter": "top", "values": ["15"]}},
+            ],
+            "response": {"format": "json-stat2"},
+        }
+        data = _post_ssb_query("06944", payload_06944)
+        for row in parse_jsonstat2_flat(data):
+            yr = int(row["Tid"])
+            reg = row["Region"]
+            if (reg == "1201" and yr >= 2020) or (reg == "4601" and yr < 2020):
+                continue
+            htype = row["HusholdType"]
+            observations.append(
+                SSBObservation(
+                    table_id="06944",
+                    category="inntekt",
+                    metric_code=f"InntSkatt_{htype}",
+                    metric_label=f"Median inntekt etter skatt ({row['HusholdType_label']})",
+                    region_code="4601",
+                    region_label="Bergen",
+                    dimension_extra=row["HusholdType_label"],
+                    year=yr,
+                    value=float(row["value"]),
+                    unit="kr/år",
+                )
+            )
+        tables_ok.append("06944")
+    except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
+        errors.append(f"SSB 06944: {exc}")
+
     meta = {
         "source": "ssb",
         "tables_ok": tables_ok,

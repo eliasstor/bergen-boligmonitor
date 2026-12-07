@@ -6,7 +6,12 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .analytics import compute_current_market_metrics
-from .collectors import collect_finn_bergen, collect_hybel_bergen, collect_ssb_bergen
+from .collectors import (
+    collect_bergen_housing_news,
+    collect_finn_bergen,
+    collect_hybel_bergen,
+    collect_ssb_bergen,
+)
 from .config import MonitorConfig
 from .db import Database
 from .notifier import send_notifications
@@ -18,6 +23,7 @@ def run_collection(
     include_finn: bool = True,
     include_hybel: bool = True,
     include_ssb: bool = True,
+    include_news: bool = True,
     notify: bool = False,
 ) -> dict[str, Any]:
     """Henter ferske data, oppdaterer SQLite-databasen og lagrer dagens markedsbilde."""
@@ -27,6 +33,7 @@ def run_collection(
     finn_count = 0
     hybel_count = 0
     ssb_rows = 0
+    news_count = 0
     all_new: list[dict[str, Any]] = []
     all_price_changes: list[dict[str, Any]] = []
     total_removed = 0
@@ -77,6 +84,13 @@ def run_collection(
         if ssb_obs:
             ssb_rows = db.upsert_ssb_observations(ssb_obs)
 
+    if include_news:
+        news_articles, meta = collect_bergen_housing_news()
+        if meta["errors"]:
+            notes.extend([f"Nyheter: {e}" for e in meta["errors"]])
+        if news_articles:
+            news_count = db.upsert_news_items(news_articles)
+
     # Lagre dagens markedsstatistikk i market_daily_stats
     market = compute_current_market_metrics(db)
     today = datetime.now(timezone.utc).date().isoformat()
@@ -107,6 +121,7 @@ def run_collection(
         removed_listings=total_removed,
         price_changes=len(all_price_changes),
         ssb_rows=ssb_rows,
+        news_count=news_count,
         notes="; ".join(notes) if notes else None,
     )
 
@@ -123,6 +138,7 @@ def run_collection(
         "removed_listings": total_removed,
         "price_changes": len(all_price_changes),
         "ssb_rows": ssb_rows,
+        "news_count": news_count,
         "notes": notes,
         "notifications": notif_result,
         "market": market,

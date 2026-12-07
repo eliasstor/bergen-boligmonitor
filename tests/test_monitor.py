@@ -188,6 +188,61 @@ class TestBergenBoligmonitor(unittest.TestCase):
         self.assertFalse(matches_filter(too_expensive, flt))
         self.assertFalse(matches_filter(shared, flt))
 
+    def test_parse_rss_news_and_store(self) -> None:
+        from bergen_monitor.analytics import get_news_items
+        from bergen_monitor.collectors.news import parse_rss_xml
+
+        sample_rss = b"""<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel>
+          <item>
+            <title>Rekordh\xc3\xb8ye leiepriser i Bergen - Bergens Tidende</title>
+            <link>https://example.com/news/1</link>
+            <pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate>
+            <source url="https://www.bt.no">Bergens Tidende</source>
+          </item>
+          <item>
+            <title>Flere st\xc3\xa5r i boligk\xc3\xb8 for kommunal bolig i Bergen - NRK</title>
+            <link>https://example.com/news/2</link>
+            <pubDate>Sun, 06 Dec 2026 10:00:00 GMT</pubDate>
+            <source url="https://www.nrk.no">NRK</source>
+          </item>
+        </channel></rss>"""
+
+        articles = parse_rss_xml(sample_rss, default_publisher="Test", default_category="boligmarked")
+        self.assertEqual(len(articles), 2)
+        self.assertEqual(articles[0].title, "Rekordhøye leiepriser i Bergen")
+        self.assertEqual(articles[0].publisher, "Bergens Tidende")
+        self.assertEqual(articles[0].category, "leiemarked")
+        self.assertEqual(articles[1].category, "kommunal_bolig")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Database(Path(tmp) / "news.db")
+            self.assertEqual(db.upsert_news_items(articles), 2)
+            stored = get_news_items(db, category="kommunal_bolig")
+            self.assertEqual(len(stored), 1)
+            self.assertEqual(stored[0]["publisher"], "NRK")
+
+    def test_deals_and_weekly_digest(self) -> None:
+        from bergen_monitor.analytics import compute_deals_and_dom
+        from bergen_monitor.digest import generate_weekly_digest
+
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Database(Path(tmp) / "deals.db")
+            items = [
+                ScrapedListing("finn", "1", "https://example.com/1", "Bolig 1", "Sandviken", "Bergenhus", 18000, 45, 1, 2, "Leilighet", "Privat"),
+                ScrapedListing("finn", "2", "https://example.com/2", "Bolig 2", "Nordnes", "Bergenhus", 19000, 48, 1, 2, "Leilighet", "Privat"),
+                ScrapedListing("finn", "3", "https://example.com/3", "Bolig 3", "Sentrum", "Bergenhus", 20000, 50, 2, 3, "Leilighet", "Privat"),
+                ScrapedListing("finn", "4", "https://example.com/4", "Kupp i Sandviken", "Sandviken", "Bergenhus", 12000, 60, 2, 3, "Leilighet", "Privat"),
+            ]
+            db.upsert_listings_for_source("finn", items)
+            deals = compute_deals_and_dom(db)
+            self.assertGreaterEqual(len(deals["undervalued"]), 1)
+            self.assertEqual(deals["undervalued"][0]["title"], "Kupp i Sandviken")
+
+            digest = generate_weekly_digest(db)
+            self.assertIn("Bergen Boligmonitor – Ukerapport", digest["markdown"])
+            self.assertIn("Kupp i Sandviken", digest["markdown"])
+
 
 if __name__ == "__main__":
     unittest.main()

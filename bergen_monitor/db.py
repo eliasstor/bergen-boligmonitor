@@ -96,8 +96,22 @@ CREATE TABLE IF NOT EXISTS collection_runs (
     removed_listings INTEGER NOT NULL DEFAULT 0,
     price_changes INTEGER NOT NULL DEFAULT 0,
     ssb_rows INTEGER NOT NULL DEFAULT 0,
+    news_count INTEGER NOT NULL DEFAULT 0,
     notes TEXT
 );
+
+CREATE TABLE IF NOT EXISTS news_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    url TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    publisher TEXT NOT NULL,
+    category TEXT NOT NULL,                -- 'leiemarked' | 'kommunal_bolig' | 'boligmarked'
+    published_at TEXT,
+    summary TEXT,
+    fetched_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_news_published ON news_items(published_at DESC);
 """
 
 
@@ -150,6 +164,9 @@ class Database:
     def init_schema(self) -> None:
         with self.connect() as conn:
             conn.executescript(SCHEMA_SQL)
+            cols = {r["name"] for r in conn.execute("PRAGMA table_info(collection_runs)").fetchall()}
+            if "news_count" not in cols:
+                conn.execute("ALTER TABLE collection_runs ADD COLUMN news_count INTEGER NOT NULL DEFAULT 0")
 
     def start_run(self) -> int:
         now = datetime.now(timezone.utc).isoformat()
@@ -171,6 +188,7 @@ class Database:
         removed_listings: int = 0,
         price_changes: int = 0,
         ssb_rows: int = 0,
+        news_count: int = 0,
         notes: str | None = None,
     ) -> None:
         now = datetime.now(timezone.utc).isoformat()
@@ -180,7 +198,7 @@ class Database:
                 UPDATE collection_runs
                 SET finished_at = ?, status = ?, finn_count = ?, hybel_count = ?,
                     new_listings = ?, removed_listings = ?, price_changes = ?,
-                    ssb_rows = ?, notes = ?
+                    ssb_rows = ?, news_count = ?, notes = ?
                 WHERE id = ?
                 """,
                 (
@@ -192,6 +210,7 @@ class Database:
                     removed_listings,
                     price_changes,
                     ssb_rows,
+                    news_count,
                     notes,
                     run_id,
                 ),
@@ -463,3 +482,34 @@ class Database:
                     now_iso,
                 ),
             )
+
+    def upsert_news_items(self, articles: list[Any]) -> int:
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with self.connect() as conn:
+            conn.executemany(
+                """
+                INSERT INTO news_items (
+                    url, title, publisher, category, published_at, summary, fetched_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(url) DO UPDATE SET
+                    title = excluded.title,
+                    publisher = excluded.publisher,
+                    category = excluded.category,
+                    published_at = COALESCE(excluded.published_at, news_items.published_at),
+                    summary = COALESCE(excluded.summary, news_items.summary),
+                    fetched_at = excluded.fetched_at
+                """,
+                [
+                    (
+                        a.url,
+                        a.title,
+                        a.publisher,
+                        a.category,
+                        a.published_at,
+                        a.summary,
+                        now_iso,
+                    )
+                    for a in articles
+                ],
+            )
+        return len(articles)

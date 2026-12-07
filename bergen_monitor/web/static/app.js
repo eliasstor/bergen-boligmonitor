@@ -793,16 +793,397 @@ function renderOfficialRent(data) {
     .join("");
 }
 
+const NEWS_CATEGORY_META = {
+  leiemarked: { label: "Leiemarked", cls: "badge-cat-leiemarked" },
+  kommunal_bolig: { label: "Kommunal bolig & kø", cls: "badge-cat-kommunal" },
+  politikk: { label: "Politikk (Bergen)", cls: "badge-cat-politikk" },
+  boligmarked: { label: "Boligmarked", cls: "badge-cat-boligmarked" },
+};
+
+let ACTIVE_NEWS_CATEGORY = "";
+let ACTIVE_MAP_METRIC = "median_price";
+
+function lerpColor(t) {
+  const clamped = Math.max(0, Math.min(1, t));
+  // #d7e8ee (215, 232, 238) -> #1a5b75 (26, 91, 117)
+  const r = Math.round(215 + (26 - 215) * clamped);
+  const g = Math.round(232 + (91 - 232) * clamped);
+  const b = Math.round(238 + (117 - 238) * clamped);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function showMapDetail(districtName, row) {
+  const nameEl = document.getElementById("map-detail-name");
+  const hintEl = document.getElementById("map-detail-hint");
+  const statsEl = document.getElementById("map-detail-stats");
+  if (!nameEl || !statsEl) return;
+
+  if (!row) {
+    nameEl.textContent = districtName || "Alle bydeler i Bergen";
+    hintEl.textContent = "Ingen aktive annonser registrert for denne bydelen akkurat nå.";
+    statsEl.innerHTML = "";
+    return;
+  }
+
+  nameEl.textContent = row.district;
+  hintEl.textContent = "Klikk på bydelen i kartet for å åpne alle annonsene der.";
+  statsEl.innerHTML = `
+    <div class="map-stat-box"><span>Aktive boliger</span><strong>${fmtNum(row.count)}</strong></div>
+    <div class="map-stat-box"><span>Median leie</span><strong>${fmtKr(row.median_price)}</strong></div>
+    <div class="map-stat-box"><span>Median kr/m²</span><strong>${row.median_price_per_sqm ? `${fmtNum(row.median_price_per_sqm, 0)} kr` : "–"}</strong></div>
+    <div class="map-stat-box"><span>Snittareal</span><strong>${row.avg_sqm ? `${fmtNum(row.avg_sqm, 0)} m²` : "–"}</strong></div>
+  `;
+}
+
+function renderBergenMap(data) {
+  const svg = document.getElementById("bergen-map-svg");
+  if (!svg) return;
+  const rows = (data.market?.by_district || []).filter((d) => !d.district.includes("uspesifisert"));
+  const byName = new Map(rows.map((r) => [r.district, r]));
+  const vals = rows.map((r) => Number(r[ACTIVE_MAP_METRIC])).filter((v) => Number.isFinite(v) && v > 0);
+  const minV = vals.length ? Math.min(...vals) : 0;
+  const maxV = vals.length ? Math.max(...vals) : 1;
+
+  svg.querySelectorAll(".district-shape").forEach((shape) => {
+    const dist = shape.dataset.district;
+    const row = byName.get(dist);
+    const val = row ? Number(row[ACTIVE_MAP_METRIC]) : null;
+    const t = val && maxV > minV ? (val - minV) / (maxV - minV) : 0.25;
+    shape.style.fill = val ? lerpColor(t) : "#e5ece9";
+
+    const labelEl = svg.querySelector(`[data-label-for="${dist}"]`);
+    if (labelEl) {
+      if (!val) {
+        labelEl.textContent = "–";
+      } else if (ACTIVE_MAP_METRIC === "median_price") {
+        labelEl.textContent = `${fmtNum(Math.round(val / 100) / 10, 1)}k`;
+      } else if (ACTIVE_MAP_METRIC === "median_price_per_sqm") {
+        labelEl.textContent = `${fmtNum(val, 0)} kr/m²`;
+      } else {
+        labelEl.textContent = `${fmtNum(val)} stk`;
+      }
+      labelEl.style.fill = t > 0.62 ? "#ffffff" : "#13232e";
+    }
+    const nameLabel = labelEl?.previousElementSibling;
+    if (nameLabel) {
+      nameLabel.style.fill = t > 0.62 ? "#ffffff" : "#13232e";
+    }
+  });
+
+  // Vis Bergenhus eller største bydel som standard i sideboksen
+  const defaultRow = byName.get("Bergenhus") || rows[0] || null;
+  if (defaultRow) {
+    showMapDetail(defaultRow.district, defaultRow);
+  }
+}
+
+function renderDealsAndDom(data) {
+  const deals = data.deals || { days_on_market: {}, price_drops: [], undervalued: [] };
+  const dom = deals.days_on_market || {};
+
+  const domEl = document.getElementById("dom-kpis");
+  if (domEl) {
+    domEl.innerHTML = [
+      {
+        label: "Snitt liggetid (aktive)",
+        value: `${fmtNum(dom.avg_active_days ?? 0, 1)} d`,
+        sub: `Median ${fmtNum(dom.median_active_days ?? 0, 1)} dager (vokser for hver dag overvåking kjører)`,
+      },
+      {
+        label: "Snitt liggetid (utleid/fjernet)",
+        value: dom.avg_removed_days !== null && dom.avg_removed_days !== undefined ? `${fmtNum(dom.avg_removed_days, 1)} d` : "–",
+        sub: dom.removed_count ? `Basert på ${fmtNum(dom.removed_count)} fjernede annonser` : "Bygges opp etter dag 2+",
+      },
+      {
+        label: "Prisdropp registrert",
+        value: fmtNum((deals.price_drops || []).length),
+        sub: "Aktive boliger satt ned i månedsleie",
+      },
+      {
+        label: "Under bydelsmedian (≥15 %)",
+        value: fmtNum((deals.undervalued || []).length),
+        sub: "Hele boliger med lavest kr/m² i sin bydel",
+      },
+    ]
+      .map(kpiCardHtml)
+      .join("");
+  }
+
+  const uvBody = document.querySelector("#table-undervalued tbody");
+  if (uvBody) {
+    const list = deals.undervalued || [];
+    uvBody.innerHTML = list.length
+      ? list
+          .slice(0, 10)
+          .map(
+            (u) => `
+          <tr>
+            <td>
+              <a class="listing-title-link" href="${escapeHtml(u.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.title)}</a>
+              <div class="listing-addr">${u.sqm ? `${fmtNum(u.sqm)} m²` : ""}${u.bedrooms ? ` · ${u.bedrooms} sov` : ""}</div>
+            </td>
+            <td>${escapeHtml(u.district)}</td>
+            <td class="num"><strong>${fmtKr(u.price_nok)}</strong></td>
+            <td class="num">${fmtNum(u.price_per_sqm, 0)} kr</td>
+            <td class="num"><span class="badge badge-ok">−${fmtNum(u.discount_pct, 0)} %</span></td>
+          </tr>`
+          )
+          .join("")
+      : '<tr><td colspan="5" class="muted" style="text-align:center;padding:18px;">Ingen boliger ligger mer enn 15 % under bydelsmedianen nå.</td></tr>';
+  }
+
+  const pdBody = document.querySelector("#table-pricedrops tbody");
+  if (pdBody) {
+    const drops = deals.price_drops || [];
+    pdBody.innerHTML = drops.length
+      ? drops
+          .slice(0, 10)
+          .map(
+            (p) => `
+          <tr>
+            <td>
+              <a class="listing-title-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a>
+            </td>
+            <td>${escapeHtml(p.district)}</td>
+            <td class="num"><strong>${fmtKr(p.price_nok)}</strong></td>
+            <td class="num"><span class="badge badge-drop">${fmtKr(p.price_change_nok)}</span></td>
+          </tr>`
+          )
+          .join("")
+      : '<tr><td colspan="4" class="muted" style="text-align:center;padding:18px;">Ingen prisnedsettelser registrert ennå (spores automatisk fra dag til dag).</td></tr>';
+  }
+}
+
+function renderPoliticalCases(data) {
+  const list = document.getElementById("political-cases-list");
+  if (!list) return;
+  const items = (data.political_cases || []).slice(0, 12);
+  if (!items.length) {
+    list.innerHTML = '<li class="muted" style="padding:12px 0;">Ingen politiske saker hentet ennå.</li>';
+    return;
+  }
+  list.innerHTML = items
+    .map(
+      (n) => `
+      <li class="news-compact-item">
+        <div>
+          <span class="badge badge-cat-politikk" style="margin-right:6px;">Bergen kommune</span>
+          <a class="listing-title-link" href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>
+        </div>
+        <span class="num" style="font-size:12px;color:var(--ink-muted);">${escapeHtml(fmtDateShort(n.published_at))}</span>
+      </li>`
+    )
+    .join("");
+}
+
+function renderMacroAndAffordability(data) {
+  const kpi = data.ssb.latest_kpis || {};
+  const bb = data.ssb.boligbygging || { years: [] };
+  const aff = data.ssb.affordability || { years: [], student_monthly_grant_nok: 15169 };
+  const m = data.market || {};
+
+  const lastAffIdx = (aff.rent_2roms_pct_alene || []).length - 1;
+  const latestRentPct = lastAffIdx >= 0 ? aff.rent_2roms_pct_alene[lastAffIdx] : null;
+  const latestAffYear = lastAffIdx >= 0 ? aff.years[lastAffIdx] : null;
+  const studentShare =
+    m.median_price_shared && aff.student_monthly_grant_nok
+      ? Math.round((m.median_price_shared / aff.student_monthly_grant_nok) * 100)
+      : null;
+
+  const macroEl = document.getElementById("macro-kpis");
+  if (macroEl) {
+    macroEl.innerHTML = [
+      {
+        label: "Fullførte boliger",
+        value: kpi.fullforte_boliger ? fmtNum(kpi.fullforte_boliger.value) : "–",
+        delta: kpi.fullforte_boliger?.delta,
+        deltaGoodWhenDown: false,
+        sub: kpi.fullforte_boliger ? `boliger i ${kpi.fullforte_boliger.year} (SSB 05940)` : "",
+      },
+      {
+        label: "Igangsatte boliger",
+        value: kpi.igangsatte_boliger ? fmtNum(kpi.igangsatte_boliger.value) : "–",
+        delta: kpi.igangsatte_boliger?.delta,
+        deltaGoodWhenDown: false,
+        sub: kpi.igangsatte_boliger ? `tillatelser i ${kpi.igangsatte_boliger.year} (SSB 05940)` : "",
+      },
+      {
+        label: "Folketilvekst (Bergen)",
+        value: kpi.folketilvekst ? fmtNum(kpi.folketilvekst.value) : "–",
+        delta: kpi.folketilvekst?.delta,
+        deltaGoodWhenDown: true,
+        sub: kpi.folkemengde ? `Totalt ${fmtNum(kpi.folkemengde.value)} innb. (${kpi.folkemengde.year})` : "",
+      },
+      {
+        label: "Leie-til-inntekt (alene)",
+        value: latestRentPct !== null ? `${fmtNum(latestRentPct, 1)} %` : "–",
+        sub: latestAffYear ? `2-roms av median etter skatt (${latestAffYear})` : "",
+      },
+      {
+        label: "Student-indikator",
+        value: studentShare !== null ? `${studentShare} %` : "–",
+        sub: `Kollektiv (${fmtKr(m.median_price_shared)}) av ~${fmtKr(aff.student_monthly_grant_nok)} studiestøtte`,
+      },
+    ]
+      .map(kpiCardHtml)
+      .join("");
+  }
+
+  // Chart: Boligbygging vs. folketilvekst
+  makeChart("chart-construction-pop", {
+    type: "bar",
+    data: {
+      labels: bb.years || [],
+      datasets: [
+        {
+          label: "Igangsatte boliger",
+          data: bb.igangsatte || [],
+          backgroundColor: PALETTE.fjord,
+          borderRadius: 4,
+        },
+        {
+          label: "Fullførte boliger",
+          data: bb.fullforte || [],
+          backgroundColor: PALETTE.spruce,
+          borderRadius: 4,
+        },
+        {
+          type: "line",
+          label: "Folketilvekst (personer)",
+          data: bb.folketilvekst || [],
+          borderColor: PALETTE.terracotta,
+          borderWidth: 2.4,
+          tension: 0.25,
+        },
+      ],
+    },
+    options: baseChartOptions(),
+  });
+
+  // Chart: Leie-til-inntekt %
+  makeChart("chart-affordability", {
+    type: "line",
+    data: {
+      labels: aff.years || [],
+      datasets: [
+        {
+          label: "2-roms av medianinntekt (aleneboende)",
+          data: aff.rent_2roms_pct_alene || [],
+          borderColor: PALETTE.terracotta,
+          backgroundColor: PALETTE.terracottaLight,
+          fill: true,
+          tension: 0.25,
+          borderWidth: 2.4,
+        },
+        {
+          label: "1-roms av medianinntekt (aleneboende)",
+          data: aff.rent_1roms_pct_alene || [],
+          borderColor: PALETTE.fjord,
+          tension: 0.25,
+          borderWidth: 2.2,
+        },
+        {
+          label: "2-roms av medianinntekt (alle husholdninger)",
+          data: aff.rent_2roms_pct_alle || [],
+          borderColor: PALETTE.spruce,
+          borderDash: [4, 4],
+          tension: 0.25,
+          borderWidth: 2,
+        },
+      ],
+    },
+    options: baseChartOptions((v) => `${v}%`),
+  });
+}
+
+function renderOverviewNews(news) {
+  const list = document.getElementById("overview-news-list");
+  if (!list) return;
+  const top = (news || []).slice(0, 6);
+  if (!top.length) {
+    list.innerHTML = '<li class="muted" style="padding:12px 0;">Ingen nyhetssaker hentet ennå.</li>';
+    return;
+  }
+  list.innerHTML = top
+    .map((n) => {
+      const meta = NEWS_CATEGORY_META[n.category] || { label: "Nyheter", cls: "badge-cat-boligmarked" };
+      return `
+        <li class="news-compact-item">
+          <div>
+            <span class="badge ${meta.cls}" style="margin-right:6px;">${escapeHtml(meta.label)}</span>
+            <a class="listing-title-link" href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>
+            <span class="listing-addr"> · ${escapeHtml(n.publisher)}</span>
+          </div>
+          <span class="num" style="font-size:12px;color:var(--ink-muted);">${escapeHtml(fmtDateShort(n.published_at))}</span>
+        </li>
+      `;
+    })
+    .join("");
+}
+
+function renderNewsFeed() {
+  if (!APP_DATA) return;
+  const grid = document.getElementById("news-grid");
+  if (!grid) return;
+  const search = (document.getElementById("f-news-search")?.value || "").trim().toLowerCase();
+  const items = (APP_DATA.news || []).filter((n) => {
+    if (ACTIVE_NEWS_CATEGORY && n.category !== ACTIVE_NEWS_CATEGORY) return false;
+    if (search) {
+      const hay = `${n.title || ""} ${n.publisher || ""} ${n.summary || ""}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  const countEl = document.getElementById("news-count-label");
+  if (countEl) {
+    countEl.textContent = `Viser ${fmtNum(items.length)} av ${fmtNum((APP_DATA.news || []).length)} relevante nyhetssaker`;
+  }
+
+  if (!items.length) {
+    grid.innerHTML = '<p class="muted">Ingen nyhetssaker passer filteret.</p>';
+    return;
+  }
+
+  grid.innerHTML = items
+    .map((n) => {
+      const meta = NEWS_CATEGORY_META[n.category] || { label: "Nyheter", cls: "badge-cat-boligmarked" };
+      return `
+        <article class="news-card">
+          <div class="news-meta">
+            <span class="badge ${meta.cls}">${escapeHtml(meta.label)}</span>
+            <span>${escapeHtml(fmtDateShort(n.published_at))}</span>
+          </div>
+          <h3 class="news-title">
+            <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>
+          </h3>
+          ${n.summary ? `<p class="news-summary">${escapeHtml(n.summary)}</p>` : ""}
+          <div class="news-meta" style="margin-top:auto;padding-top:4px;">
+            <strong>${escapeHtml(n.publisher)}</strong>
+            <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--fjord);text-decoration:none;font-weight:600;">Les sak ↗</a>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
 function renderAll(data) {
   APP_DATA = data;
   document.getElementById("last-updated-label").textContent =
     `Sist oppdatert ${fmtDateShort(data.generated_at)} · ${fmtNum(data.market.active_listings)} aktive annonser`;
   renderOverview(data);
+  renderBergenMap(data);
+  renderOverviewNews(data.news || []);
   populateDistrictFilter(data.listings || []);
   renderListingsTable();
+  renderDealsAndDom(data);
   renderDailyHistory(data.daily_history || []);
   renderMunicipal(data);
+  renderPoliticalCases(data);
+  renderMacroAndAffordability(data);
   renderOfficialRent(data);
+  renderNewsFeed();
 }
 
 function downloadBlob(filename, content, mimeType) {
@@ -924,6 +1305,56 @@ function initInteractions() {
   document.getElementById("btn-export-csv").addEventListener("click", exportCsvClient);
   document.getElementById("btn-export-json").addEventListener("click", exportJsonClient);
   document.getElementById("btn-refresh").addEventListener("click", triggerRefresh);
+
+  // Nyhetsfeed-filtre
+  document.querySelectorAll("[data-news-cat]").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      ACTIVE_NEWS_CATEGORY = pill.dataset.newsCat || "";
+      document.querySelectorAll("[data-news-cat]").forEach((p) => p.classList.toggle("active", p === pill));
+      renderNewsFeed();
+    });
+  });
+
+  const newsSearch = document.getElementById("f-news-search");
+  if (newsSearch) {
+    newsSearch.addEventListener("input", renderNewsFeed);
+  }
+
+  const seeAllBtn = document.getElementById("btn-see-all-news");
+  if (seeAllBtn) {
+    seeAllBtn.addEventListener("click", () => {
+      document.getElementById("tab-news")?.click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Interaktivt bydelskart: metrikknapper + hover + klikk-for-å-filtrere
+  document.querySelectorAll("[data-map-metric]").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      ACTIVE_MAP_METRIC = pill.dataset.mapMetric || "median_price";
+      document.querySelectorAll("[data-map-metric]").forEach((p) => p.classList.toggle("active", p === pill));
+      if (APP_DATA) renderBergenMap(APP_DATA);
+    });
+  });
+
+  document.querySelectorAll("#bergen-map-svg .district-shape").forEach((shape) => {
+    shape.addEventListener("mouseenter", () => {
+      if (!APP_DATA) return;
+      const dist = shape.dataset.district;
+      const row = (APP_DATA.market?.by_district || []).find((d) => d.district === dist) || null;
+      showMapDetail(dist, row);
+    });
+    shape.addEventListener("click", () => {
+      const dist = shape.dataset.district;
+      const sel = document.getElementById("f-district");
+      if (sel) {
+        sel.value = dist;
+        renderListingsTable();
+      }
+      document.getElementById("tab-listings")?.click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

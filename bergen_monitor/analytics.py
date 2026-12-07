@@ -324,6 +324,63 @@ def get_ssb_structured(db: Database) -> dict[str, Any]:
                 if r["table_id"] == "09895" and r["metric_code"] == "Husleie" and r["dimension_extra"] == "2 rom"
             }
         ),
+        "igangsatte_boliger": latest_point(series_by_code("Igangsatte", "05940")),
+        "fullforte_boliger": latest_point(series_by_code("Fullforte", "05940")),
+        "folkemengde": latest_point(series_by_code("Folkemengde", "06913")),
+        "folketilvekst": latest_point(series_by_code("Folketilvekst", "06913")),
+        "nettoinnflytting": latest_point(series_by_code("Nettoinnflytting", "06913")),
+        "median_inntekt_alene": latest_point(series_by_code("InntSkatt_0001", "06944")),
+        "median_inntekt_alle": latest_point(series_by_code("InntSkatt_0000", "06944")),
+    }
+
+    # Boligbygging vs. befolkningsvekst (2012–siste år)
+    build_years = sorted(
+        {int(r["year"]) for r in rows if r["table_id"] in ("05940", "06913") and int(r["year"]) >= 2012}
+    )
+    boligbygging = {
+        "years": build_years,
+        "igangsatte": align(build_years, "Igangsatte", "05940"),
+        "fullforte": align(build_years, "Fullforte", "05940"),
+        "studentboliger_fullfort": align(build_years, "Student_Fullforte", "05940"),
+        "folkemengde": align(build_years, "Folkemengde", "06913"),
+        "folketilvekst": align(build_years, "Folketilvekst", "06913"),
+        "nettoinnflytting": align(build_years, "Nettoinnflytting", "06913"),
+    }
+
+    # Leie-til-inntekt (årlig leie for 2-roms / median inntekt etter skatt i Bergen)
+    inntekt_alene = series_by_code("InntSkatt_0001", "06944")
+    inntekt_alle = series_by_code("InntSkatt_0000", "06944")
+    leie_2roms = {
+        int(r["year"]): float(r["value"])
+        for r in rows
+        if r["table_id"] == "09895" and r["metric_code"] == "Husleie" and r["dimension_extra"] == "2 rom"
+    }
+    leie_1roms = {
+        int(r["year"]): float(r["value"])
+        for r in rows
+        if r["table_id"] == "09895" and r["metric_code"] == "Husleie" and r["dimension_extra"] == "1 rom"
+    }
+    aff_years = sorted(set(inntekt_alene.keys()) & set(leie_2roms.keys()))
+    affordability = {
+        "years": aff_years,
+        "median_inntekt_alene": [inntekt_alene.get(y) for y in aff_years],
+        "median_inntekt_alle": [inntekt_alle.get(y) for y in aff_years],
+        "rent_2roms_pct_alene": [
+            round((leie_2roms[y] * 12 / inntekt_alene[y]) * 100, 1) if inntekt_alene.get(y) else None
+            for y in aff_years
+        ],
+        "rent_1roms_pct_alene": [
+            round((leie_1roms[y] * 12 / inntekt_alene[y]) * 100, 1)
+            if (inntekt_alene.get(y) and leie_1roms.get(y))
+            else None
+            for y in aff_years
+        ],
+        "rent_2roms_pct_alle": [
+            round((leie_2roms[y] * 12 / inntekt_alle[y]) * 100, 1) if inntekt_alle.get(y) else None
+            for y in aff_years
+        ],
+        # Referansetall: Lånekassen basisstøtte 2025/2026 (~15 169 kr/mnd fordelt over 11 mnd)
+        "student_monthly_grant_nok": 15169,
     }
 
     return {
@@ -370,6 +427,109 @@ def get_ssb_structured(db: Database) -> dict[str, Any]:
             "zone_comparison": zone_comparison,
             "zone_trend_2roms": zone_trend_2roms,
         },
+        "boligbygging": boligbygging,
+        "affordability": affordability,
+    }
+
+
+def compute_deals_and_dom(db: Database) -> dict[str, Any]:
+    """Beregner liggetid (Days on Market), prisdropp og boliger langt under bydelens kr/m²-median."""
+    now = datetime.now(timezone.utc)
+    with db.connect() as conn:
+        all_rows = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT id, source, url, title, address, district, price_nok, sqm,
+                       price_per_sqm, bedrooms, property_type, is_shared,
+                       first_seen_at, last_seen_at, is_active, price_change_nok, initial_price_nok
+                FROM listings
+                """
+            ).fetchall()
+        ]
+
+    active_days: list[float] = []
+    removed_days: list[float] = []
+    active_whole: list[dict[str, Any]] = []
+    price_drops: list[dict[str, Any]] = []
+
+    for r in all_rows:
+        try:
+            fs = datetime.fromisoformat(r["first_seen_at"])
+            ls = datetime.fromisoformat(r["last_seen_at"])
+            if fs.tzinfo is None:
+                fs = fs.replace(tzinfo=timezone.utc)
+            if ls.tzinfo is None:
+                ls = ls.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            continue
+
+        if r["is_active"]:
+            days = max(0.0, (now - fs).total_seconds() / 86400.0)
+            active_days.append(days)
+            if not r["is_shared"]:
+                active_whole.append({**r, "days_listed": round(days, 1)})
+            if (r["price_change_nok"] or 0) < 0:
+                price_drops.append({**r, "days_listed": round(days, 1)})
+        else:
+            days = max(0.0, (ls - fs).total_seconds() / 86400.0)
+            removed_days.append(days)
+
+    price_drops.sort(key=lambda x: x["price_change_nok"])
+
+    # Beregn bydelsmedian kr/m² for hele boliger (minst 20 m²)
+    by_dist_ppsqm: dict[str, list[float]] = {}
+    all_ppsqm: list[float] = []
+    for r in active_whole:
+        if r["price_per_sqm"] and (r["sqm"] or 0) >= 20:
+            by_dist_ppsqm.setdefault(r["district"], []).append(float(r["price_per_sqm"]))
+            all_ppsqm.append(float(r["price_per_sqm"]))
+
+    global_med_ppsqm = _safe_median(all_ppsqm) or 320.0
+    dist_medians = {
+        d: (_safe_median(vals) if len(vals) >= 4 else global_med_ppsqm)
+        for d, vals in by_dist_ppsqm.items()
+    }
+
+    undervalued: list[dict[str, Any]] = []
+    for r in active_whole:
+        ppsqm = r["price_per_sqm"]
+        sqm = r["sqm"] or 0
+        price = r["price_nok"] or 0
+        if not ppsqm or sqm < 25 or price < 6000:
+            continue
+        ref = dist_medians.get(r["district"], global_med_ppsqm) or global_med_ppsqm
+        if ppsqm < ref * 0.85:
+            discount_pct = round((1.0 - (ppsqm / ref)) * 100.0, 1)
+            undervalued.append(
+                {
+                    "id": r["id"],
+                    "source": r["source"],
+                    "url": r["url"],
+                    "title": r["title"],
+                    "address": r["address"],
+                    "district": r["district"],
+                    "price_nok": r["price_nok"],
+                    "sqm": r["sqm"],
+                    "price_per_sqm": r["price_per_sqm"],
+                    "district_median_ppsqm": round(ref, 1),
+                    "discount_pct": discount_pct,
+                    "bedrooms": r["bedrooms"],
+                    "days_listed": r["days_listed"],
+                }
+            )
+    undervalued.sort(key=lambda x: (-x["discount_pct"], x["price_per_sqm"]))
+
+    return {
+        "days_on_market": {
+            "avg_active_days": round(_safe_mean(active_days), 1) if active_days else 0.0,
+            "median_active_days": round(_safe_median(active_days), 1) if active_days else 0.0,
+            "avg_removed_days": round(_safe_mean(removed_days), 1) if removed_days else None,
+            "median_removed_days": round(_safe_median(removed_days), 1) if removed_days else None,
+            "removed_count": len(removed_days),
+        },
+        "price_drops": price_drops[:20],
+        "undervalued": undervalued[:15],
     }
 
 
@@ -444,12 +604,41 @@ def query_listings(
         return [dict(r) for r in conn.execute(sql, params).fetchall()]
 
 
+def get_news_items(
+    db: Database,
+    *,
+    category: str | None = None,
+    search: str | None = None,
+    limit: int = 80,
+) -> list[dict[str, Any]]:
+    clauses: list[str] = []
+    params: list[Any] = []
+    if category:
+        clauses.append("category = ?")
+        params.append(category)
+    if search:
+        like = f"%{search.strip()}%"
+        clauses.append("(title LIKE ? OR publisher LIKE ? OR summary LIKE ?)")
+        params.extend([like, like, like])
+    where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    sql = f"""
+        SELECT id, url, title, publisher, category, published_at, summary, fetched_at
+        FROM news_items
+        {where_sql}
+        ORDER BY COALESCE(published_at, fetched_at) DESC, id DESC
+        LIMIT ?
+    """
+    params.append(limit)
+    with db.connect() as conn:
+        return [dict(r) for r in conn.execute(sql, params).fetchall()]
+
+
 def get_recent_runs(db: Database, limit: int = 10) -> list[dict[str, Any]]:
     with db.connect() as conn:
         rows = conn.execute(
             """
             SELECT id, started_at, finished_at, status, finn_count, hybel_count,
-                   new_listings, removed_listings, price_changes, ssb_rows, notes
+                   new_listings, removed_listings, price_changes, ssb_rows, news_count, notes
             FROM collection_runs
             ORDER BY id DESC
             LIMIT ?
@@ -461,11 +650,15 @@ def get_recent_runs(db: Database, limit: int = 10) -> list[dict[str, Any]]:
 
 def build_dashboard_payload(db: Database) -> dict[str, Any]:
     """Samler hele datagrunnlaget for dashboardet (brukes av både API og statisk HTML)."""
+    all_news = get_news_items(db, limit=120)
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "market": compute_current_market_metrics(db),
         "daily_history": get_daily_history(db),
+        "deals": compute_deals_and_dom(db),
         "ssb": get_ssb_structured(db),
         "listings": query_listings(db, active_only=True, limit=600),
+        "news": all_news,
+        "political_cases": [n for n in all_news if n.get("category") == "politikk"][:25],
         "runs": get_recent_runs(db, limit=10),
     }

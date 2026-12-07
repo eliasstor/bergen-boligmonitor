@@ -10,7 +10,7 @@ from fastapi import FastAPI, Query
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
-from ..analytics import build_dashboard_payload, query_listings
+from ..analytics import build_dashboard_payload, get_news_items, query_listings
 from ..config import MonitorConfig
 from ..db import Database
 from ..exporter import listings_to_csv_string
@@ -68,6 +68,15 @@ def create_app(config: MonitorConfig | None = None) -> FastAPI:
             limit=limit,
         )
         return {"count": len(items), "listings": items}
+
+    @app.get("/api/news")
+    def api_news(
+        category: str | None = Query(default=None),
+        search: str | None = Query(default=None),
+        limit: int = Query(default=80, le=200),
+    ) -> dict[str, Any]:
+        items = get_news_items(db, category=category or None, search=search or None, limit=limit)
+        return {"count": len(items), "news": items}
 
     @app.post("/api/collect")
     def api_collect(

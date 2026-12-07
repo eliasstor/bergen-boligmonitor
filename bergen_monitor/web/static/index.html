@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bergen Boligmonitor — Leiemarked, boligkø og kommunale boligtjenester</title>
+  <meta name="description" content="Overvåking av Bergens leiemarked (Finn.no og Hybel.no) kombinert med offentlige SSB-tall for kommunal boligkø, tildelinger, midlertidige botilbud og bostøtte." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">BB</div>
+        <div>
+          <h1 class="brand-title">Bergen Boligmonitor</h1>
+          <p class="brand-sub" id="last-updated-label">Laster datagrunnlag …</p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Hovednavigasjon">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview" id="tab-overview">Oversikt</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="listings" id="tab-listings">Annonser &amp; marked</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="municipal" id="tab-municipal">Boligkø &amp; kommune</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="official-rent" id="tab-official-rent">SSB leiepriser</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-secondary" id="btn-export-csv" type="button" title="Last ned aktive annonser som CSV">CSV</button>
+        <button class="btn btn-secondary" id="btn-export-json" type="button" title="Last ned hele datasettet som JSON">JSON</button>
+        <button class="btn btn-primary" id="btn-refresh" type="button">Oppdater nå</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- FANE 1: OVERSIKT -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Status i Bergens leiemarked og kommunale boligtjenester</h2>
+          <p class="muted">Kombinerer løpende leieannonser fra Finn.no og Hybel.no med offisielle tall fra Statistisk sentralbyrå (KOSTRA og Leiemarkedsundersøkelsen) for Bergen kommune.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="overview-kpis"></div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Median månedsleie per bydel</h3>
+              <p class="card-sub">Hele utleieboliger (ekskl. bofellesskap) blant aktive annonser</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-district-price"></canvas></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Prisfordeling i leiemarkedet nå</h3>
+              <p class="card-sub">Antall aktive annonser fordelt på prisklasse (kr/mnd)</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-price-dist"></canvas></div>
+        </article>
+      </div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Prisnivå per boligsegment</h3>
+              <p class="card-sub">Aktive annonser fordelt på størrelse og boform</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="table-segments">
+              <thead>
+                <tr>
+                  <th>Segment</th>
+                  <th class="num">Antall</th>
+                  <th class="num">Median leie</th>
+                  <th class="num">Snitt leie</th>
+                  <th class="num">Snitt areal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Kommunal boligkø vs. tildelinger (Bergen)</h3>
+              <p class="card-sub">SSB KOSTRA-tabeller 13142, 12012 og 13140 (2015–siste år)</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-overview-kostra"></canvas></div>
+        </article>
+      </div>
+
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3>Bydelsoversikt i Bergen</h3>
+            <p class="card-sub">Antall aktive utleieboliger, medianleie og kvadratmeterpris per bydel</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-districts">
+            <thead>
+              <tr>
+                <th>Bydel</th>
+                <th class="num">Totalt</th>
+                <th class="num">Hele boliger</th>
+                <th class="num">Kollektiv</th>
+                <th class="num">Median leie</th>
+                <th class="num">Snitt leie</th>
+                <th class="num">Median kr/m²</th>
+                <th class="num">Snitt m²</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- FANE 2: ANNONSER & MARKED -->
+    <section id="panel-listings" class="tab-panel" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Aktive leieannonser i Bergen</h2>
+          <p class="muted">Filtrer på bydel, pris, soverom, kilde eller kun nye annonser. Klikk på en annonse for å åpne originalen.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <label class="field field-grow">
+          <span>Søk (tittel, gate, utleier)</span>
+          <input type="search" id="f-search" placeholder="F.eks. Sandviken, balkong, 3-roms …" />
+        </label>
+        <label class="field">
+          <span>Bydel</span>
+          <select id="f-district">
+            <option value="">Alle bydeler</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Kilde</span>
+          <select id="f-source">
+            <option value="">Alle kilder</option>
+            <option value="finn">Finn.no</option>
+            <option value="hybel">Hybel.no</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Maks pris (kr)</span>
+          <input type="number" id="f-max-price" placeholder="F.eks. 18000" step="500" min="0" />
+        </label>
+        <label class="field">
+          <span>Min. soverom</span>
+          <select id="f-min-bed">
+            <option value="">Alle</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Sortering</span>
+          <select id="f-sort">
+            <option value="newest">Nyeste først</option>
+            <option value="price_asc">Lavest pris</option>
+            <option value="price_desc">Høyest pris</option>
+            <option value="ppsqm_asc">Lavest kr/m²</option>
+            <option value="sqm_desc">Størst areal</option>
+          </select>
+        </label>
+        <div class="field-checks">
+          <label class="check-label"><input type="checkbox" id="f-exclude-shared" /> Skjul bofellesskap</label>
+          <label class="check-label"><input type="checkbox" id="f-only-new" /> Kun nye (24 t)</label>
+        </div>
+      </div>
+
+      <div class="listings-meta">
+        <span id="listings-count-label" class="muted">Viser 0 annonser</span>
+        <button class="btn btn-ghost" id="btn-reset-filters" type="button">Nullstill filter</button>
+      </div>
+
+      <article class="panel-card">
+        <div class="table-scroll">
+          <table class="data-table listings-table" id="table-listings">
+            <thead>
+              <tr>
+                <th>Annonse</th>
+                <th>Bydel</th>
+                <th>Type</th>
+                <th class="num">Pris/mnd</th>
+                <th class="num">Areal</th>
+                <th class="num">kr/m²</th>
+                <th>Kilde</th>
+                <th>Først sett</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel-card" id="daily-trend-card">
+        <div class="card-head">
+          <div>
+            <h3>Daglig markedsutvikling over tid</h3>
+            <p class="card-sub">Bygges opp automatisk for hver dag overvåkingen kjører (antall aktive boliger og medianpris)</p>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-sm"><canvas id="chart-daily-history"></canvas></div>
+      </article>
+    </section>
+
+    <!-- FANE 3: BOLIGKØ & KOMMUNALE TJENESTER -->
+    <section id="panel-municipal" class="tab-panel" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Boligkø og kommunale boligtjenester i Bergen</h2>
+          <p class="muted">Offentlig KOSTRA-statistikk fra Statistisk sentralbyrå for Bergen kommune (kommunenummer 4601, sammenkoblet med 1201 for 2015–2019). Oppdateres direkte mot SSBs åpne API.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="municipal-kpis"></div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Venteliste på kommunal bolig (boligkø)</h3>
+              <p class="card-sub">Nye husstander på venteliste per 31.12 etter målgruppe · SSB tabell 13142</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-queue-breakdown"></canvas></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Søknader, avslag og tildelinger</h3>
+              <p class="card-sub">Antall søknader, tildelte boliger og avslagsprosent · SSB tabell 12012 &amp; 13140</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-apps-alloc"></canvas></div>
+        </article>
+      </div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Midlertidige botilbud og natthjem</h3>
+              <p class="card-sub">Husstander i midlertidige botilbud (totalt, over 3 mnd, med barn og unge) · SSB tabell 12015</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-temp-housing"></canvas></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Kommunale boliger &amp; statlig bostøtte (Husbanken)</h3>
+              <p class="card-sub">Kommunalt disponerte boliger (tabell 12008) og husstander med bostøtte (tabell 13277)</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-stock-husbanken"></canvas></div>
+        </article>
+      </div>
+
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3>Årstabell: Kommunale boligtjenester i Bergen (2015–siste år)</h3>
+            <p class="card-sub">Kilde: Statistisk sentralbyrå (KOSTRA-tabellene 13142, 12012, 13140, 12008, 12015 og 13277)</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-kostra-years">
+            <thead>
+              <tr>
+                <th>År</th>
+                <th class="num">Venteliste (nye)</th>
+                <th class="num">Søknader</th>
+                <th class="num">Avslag %</th>
+                <th class="num">Tildelinger</th>
+                <th class="num">Komm. boliger</th>
+                <th class="num">Midl. botilbud</th>
+                <th class="num">Midl. &gt;3 mnd</th>
+                <th class="num">Bostøtte (husst.)</th>
+                <th class="num">Startlån (boliger)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- FANE 4: OFFISIELL LEIEPRISUTVIKLING (SSB) -->
+    <section id="panel-official-rent" class="tab-panel" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Offisiell leieprisutvikling i Bergen (SSB Leiemarkedsundersøkelsen)</h2>
+          <p class="muted">Historisk utvikling fra 2012 til siste publiserte år fra SSB tabell 09895 (Bergen kommune) og 09897 (Bergenhus mot øvrige bydeler), satt opp mot dagens aktive annonser.</p>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Gjennomsnittlig månedlig leie i Bergen (kr)</h3>
+              <p class="card-sub">Etter antall rom · SSB tabell 09895</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-lmu-rooms"></canvas></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <div>
+              <h3>Bergenhus vs. øvrige bydeler (2-roms 50 m²)</h3>
+              <p class="card-sub">Predikert månedlig leie over tid · SSB tabell 09897</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-lmu-zones"></canvas></div>
+        </article>
+      </div>
+
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3 id="zone-comp-title">Prisforskjell: Bergenhus vs. øvrige bydeler</h3>
+            <p class="card-sub">Predikert månedlig leie etter boligstørrelse · SSB tabell 09897</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-zone-comp">
+            <thead>
+              <tr>
+                <th>Boligstørrelse</th>
+                <th class="num">Bergen – Bergenhus</th>
+                <th class="num">Bergen – øvrige bydeler</th>
+                <th class="num">Sentrumspremie</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel-card">
+        <div class="card-head">
+          <div>
+            <h3>Datakilder og siste kjøringer</h3>
+            <p class="card-sub">Logg over siste innsamlinger fra Finn.no, Hybel.no og SSB</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-runs">
+            <thead>
+              <tr>
+                <th>Tidspunkt</th>
+                <th>Status</th>
+                <th class="num">Finn.no</th>
+                <th class="num">Hybel.no</th>
+                <th class="num">Nye</th>
+                <th class="num">Fjernet</th>
+                <th class="num">SSB-rader</th>
+                <th>Merknad</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Bergen Boligmonitor · Datakilder: Finn.no, Hybel.no og Statistisk sentralbyrå (CC BY 4.0)</span>
+      <span id="footer-mode-note"></span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

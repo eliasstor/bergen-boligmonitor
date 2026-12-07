@@ -1,0 +1,4 @@
+# Datainnsamling (collect), eksport (export) og varsling bruker kun Python-standardbiblioteket.
+# Pakkene under trengs kun for å kjøre det lokale web-dashboardet (python3 run.py serve).
+fastapi>=0.115.0
+uvicorn>=0.30.0

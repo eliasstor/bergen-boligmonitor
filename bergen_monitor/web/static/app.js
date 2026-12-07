@@ -1,0 +1,932 @@
+/* Bergen Boligmonitor — interaktivt dashboard (støtter både FastAPI og statisk HTML-rapport) */
+
+const PALETTE = {
+  fjord: "#1a5b75",
+  fjordLight: "rgba(26, 91, 117, 0.16)",
+  terracotta: "#c25934",
+  terracottaLight: "rgba(194, 89, 52, 0.18)",
+  spruce: "#236e52",
+  spruceLight: "rgba(35, 110, 82, 0.16)",
+  ochre: "#b88225",
+  slate: "#5c707c",
+  plum: "#6d4c6b",
+  grid: "#e6ebe5",
+};
+
+let APP_DATA = null;
+const CHARTS = {};
+
+function fmtNum(val, decimals = 0) {
+  if (val === null || val === undefined || Number.isNaN(val)) return "–";
+  return Number(val).toLocaleString("nb-NO", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
+
+function fmtKr(val) {
+  if (val === null || val === undefined || Number.isNaN(val)) return "–";
+  return `${fmtNum(Math.round(val))} kr`;
+}
+
+function fmtDateShort(iso) {
+  if (!iso) return "–";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
+  return d.toLocaleString("nb-NO", {
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function showBanner(msg, isError = false) {
+  const el = document.getElementById("status-banner");
+  el.textContent = msg;
+  el.classList.toggle("error", isError);
+  el.classList.remove("hidden");
+}
+
+function hideBanner() {
+  document.getElementById("status-banner").classList.add("hidden");
+}
+
+function makeChart(canvasId, config) {
+  if (typeof Chart === "undefined") {
+    const el = document.getElementById(canvasId);
+    if (el && el.parentElement) {
+      el.parentElement.innerHTML =
+        '<p class="muted" style="padding:24px 0;">Chart.js kunne ikke lastes (offline). Tabellene under viser alle tall.</p>';
+    }
+    return;
+  }
+  if (CHARTS[canvasId]) {
+    CHARTS[canvasId].destroy();
+  }
+  const ctx = document.getElementById(canvasId);
+  if (!ctx) return;
+  CHARTS[canvasId] = new Chart(ctx, config);
+}
+
+function baseChartOptions(yCallback) {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: {
+      legend: {
+        position: "bottom",
+        labels: {
+          usePointStyle: true,
+          boxWidth: 8,
+          padding: 16,
+          font: { family: "Plus Jakarta Sans, sans-serif", size: 12 },
+          color: "#4d606c",
+        },
+      },
+      tooltip: {
+        backgroundColor: "#13232e",
+        titleFont: { family: "Plus Jakarta Sans, sans-serif", size: 12.5, weight: "600" },
+        bodyFont: { family: "JetBrains Mono, monospace", size: 12 },
+        padding: 10,
+        cornerRadius: 8,
+      },
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { color: "#6c7d87", font: { size: 11.5 } },
+      },
+      y: {
+        grid: { color: PALETTE.grid },
+        ticks: {
+          color: "#6c7d87",
+          font: { family: "JetBrains Mono, monospace", size: 11 },
+          callback: yCallback || ((v) => fmtNum(v)),
+        },
+      },
+    },
+  };
+}
+
+function kpiCardHtml({ label, value, sub, delta, deltaGoodWhenDown = false }) {
+  let deltaHtml = "";
+  if (delta !== null && delta !== undefined) {
+    const sign = delta > 0 ? "+" : "";
+    let cls = "neutral";
+    if (delta > 0) cls = deltaGoodWhenDown ? "up" : "down";
+    if (delta < 0) cls = deltaGoodWhenDown ? "down" : "up";
+    deltaHtml = `<span class="kpi-delta ${cls}">${sign}${fmtNum(delta, Number.isInteger(delta) ? 0 : 1)}</span>`;
+  }
+  return `
+    <div class="kpi-card">
+      <div class="kpi-label">${escapeHtml(label)}</div>
+      <div class="kpi-value">${escapeHtml(value)}</div>
+      <div class="kpi-sub">${deltaHtml}${escapeHtml(sub || "")}</div>
+    </div>
+  `;
+}
+
+function renderOverview(data) {
+  const m = data.market;
+  const ssb = data.ssb.latest_kpis;
+
+  const kpis = [
+    {
+      label: "Aktive leieboliger",
+      value: fmtNum(m.active_listings),
+      sub: `Finn: ${fmtNum(m.by_source.finn?.count || 0)} · Hybel: ${fmtNum(m.by_source.hybel?.count || 0)}`,
+    },
+    {
+      label: "Median leie (hele boliger)",
+      value: fmtKr(m.median_price_whole),
+      sub: `Snitt ${fmtKr(m.avg_price_whole)} · ${fmtNum(m.whole_listings)} boliger`,
+    },
+    {
+      label: "Median leie per m²",
+      value: m.median_price_per_sqm ? `${fmtNum(m.median_price_per_sqm, 0)} kr/m²` : "–",
+      sub: m.avg_sqm_whole ? `Snittareal ${fmtNum(m.avg_sqm_whole, 0)} m²` : "Ingen arealdata",
+    },
+    {
+      label: "Kommunal boligkø (nye)",
+      value: ssb.venteliste_nye ? fmtNum(ssb.venteliste_nye.value) : "–",
+      delta: ssb.venteliste_nye?.delta,
+      deltaGoodWhenDown: true,
+      sub: ssb.venteliste_nye ? `per 31.12.${ssb.venteliste_nye.year} (SSB 13142)` : "SSB ikke hentet",
+    },
+    {
+      label: "Kommunale utleieboliger",
+      value: ssb.kommunale_boliger_totalt ? fmtNum(ssb.kommunale_boliger_totalt.value) : "–",
+      delta: ssb.kommunale_boliger_totalt?.delta,
+      deltaGoodWhenDown: false,
+      sub: ssb.kommunale_boliger_per_1000
+        ? `${fmtNum(ssb.kommunale_boliger_per_1000.value, 1)} per 1 000 innb. (${ssb.kommunale_boliger_totalt.year})`
+        : "",
+    },
+    {
+      label: "Midlertidige botilbud",
+      value: ssb.midlertidig_botilbud ? fmtNum(ssb.midlertidig_botilbud.value) : "–",
+      delta: ssb.midlertidig_botilbud?.delta,
+      deltaGoodWhenDown: true,
+      sub: ssb.midlertidig_over_3mnd
+        ? `herav ${fmtNum(ssb.midlertidig_over_3mnd.value)} over 3 mnd (${ssb.midlertidig_botilbud.year})`
+        : "",
+    },
+  ];
+  document.getElementById("overview-kpis").innerHTML = kpis.map(kpiCardHtml).join("");
+
+  // Chart 1: Bydelspriser
+  const districtsForChart = m.by_district
+    .filter((d) => d.median_price && d.count >= 2)
+    .sort((a, b) => (b.median_price || 0) - (a.median_price || 0));
+
+  makeChart("chart-district-price", {
+    type: "bar",
+    data: {
+      labels: districtsForChart.map((d) => `${d.district} (${d.count})`),
+      datasets: [
+        {
+          label: "Median månedsleie (kr)",
+          data: districtsForChart.map((d) => d.median_price),
+          backgroundColor: PALETTE.fjord,
+          borderRadius: 6,
+          barThickness: 20,
+        },
+      ],
+    },
+    options: {
+      ...baseChartOptions((v) => `${fmtNum(v)} kr`),
+      indexAxis: "y",
+      plugins: { ...baseChartOptions().plugins, legend: { display: false } },
+      scales: {
+        x: {
+          grid: { color: PALETTE.grid },
+          ticks: {
+            color: "#6c7d87",
+            font: { family: "JetBrains Mono, monospace", size: 11 },
+            callback: (v) => `${fmtNum(v)}`,
+          },
+        },
+        y: { grid: { display: false }, ticks: { color: "#13232e", font: { size: 12, weight: "500" } } },
+      },
+    },
+  });
+
+  // Chart 2: Prisdistribusjon
+  makeChart("chart-price-dist", {
+    type: "bar",
+    data: {
+      labels: m.price_histogram.map((b) => b.label),
+      datasets: [
+        {
+          label: "Hele boliger",
+          data: m.price_histogram.map((b) => b.whole_count),
+          backgroundColor: PALETTE.fjord,
+          borderRadius: 4,
+        },
+        {
+          label: "Rom / bofellesskap",
+          data: m.price_histogram.map((b) => b.shared_count),
+          backgroundColor: PALETTE.ochre,
+          borderRadius: 4,
+        },
+      ],
+    },
+    options: {
+      ...baseChartOptions(),
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { color: "#6c7d87", font: { size: 11 } } },
+        y: { stacked: true, grid: { color: PALETTE.grid }, ticks: { color: "#6c7d87", precision: 0 } },
+      },
+    },
+  });
+
+  // Chart 3: KOSTRA oversikt
+  const k = data.ssb.kostra;
+  makeChart("chart-overview-kostra", {
+    type: "line",
+    data: {
+      labels: k.years,
+      datasets: [
+        {
+          label: "Søknader om kommunal bolig",
+          data: k.soknader_totalt,
+          borderColor: PALETTE.fjord,
+          backgroundColor: PALETTE.fjordLight,
+          tension: 0.25,
+          fill: false,
+          borderWidth: 2.2,
+        },
+        {
+          label: "Tildelte boliger",
+          data: k.tildelinger_totalt,
+          borderColor: PALETTE.spruce,
+          tension: 0.25,
+          borderWidth: 2.2,
+        },
+        {
+          label: "Nye på venteliste (boligkø)",
+          data: k.venteliste_nye,
+          borderColor: PALETTE.terracotta,
+          backgroundColor: PALETTE.terracottaLight,
+          tension: 0.25,
+          borderWidth: 2.4,
+        },
+      ],
+    },
+    options: baseChartOptions(),
+  });
+
+  // Segmenttabell
+  const segBody = document.querySelector("#table-segments tbody");
+  segBody.innerHTML = m.by_segment
+    .map(
+      (s) => `
+      <tr>
+        <td><strong>${escapeHtml(s.segment)}</strong></td>
+        <td class="num">${fmtNum(s.count)}</td>
+        <td class="num">${fmtKr(s.median_price)}</td>
+        <td class="num">${fmtKr(s.avg_price)}</td>
+        <td class="num">${s.avg_sqm ? `${fmtNum(s.avg_sqm, 0)} m²` : "–"}</td>
+      </tr>`
+    )
+    .join("");
+
+  // Bydelstabell
+  const distBody = document.querySelector("#table-districts tbody");
+  distBody.innerHTML = m.by_district
+    .map(
+      (d) => `
+      <tr>
+        <td><strong>${escapeHtml(d.district)}</strong></td>
+        <td class="num">${fmtNum(d.count)}</td>
+        <td class="num">${fmtNum(d.whole_count)}</td>
+        <td class="num">${fmtNum(d.shared_count)}</td>
+        <td class="num">${fmtKr(d.median_price)}</td>
+        <td class="num">${fmtKr(d.avg_price)}</td>
+        <td class="num">${d.median_price_per_sqm ? `${fmtNum(d.median_price_per_sqm, 0)} kr` : "–"}</td>
+        <td class="num">${d.avg_sqm ? `${fmtNum(d.avg_sqm, 0)} m²` : "–"}</td>
+      </tr>`
+    )
+    .join("");
+}
+
+function populateDistrictFilter(listings) {
+  const select = document.getElementById("f-district");
+  const current = select.value;
+  const districts = [...new Set(listings.map((l) => l.district).filter(Boolean))].sort((a, b) =>
+    a.localeCompare(b, "nb")
+  );
+  select.innerHTML =
+    '<option value="">Alle bydeler</option>' +
+    districts.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+  select.value = current;
+}
+
+function renderListingsTable() {
+  if (!APP_DATA) return;
+  const search = document.getElementById("f-search").value.trim().toLowerCase();
+  const district = document.getElementById("f-district").value;
+  const source = document.getElementById("f-source").value;
+  const maxPrice = Number(document.getElementById("f-max-price").value) || null;
+  const minBed = document.getElementById("f-min-bed").value !== "" ? Number(document.getElementById("f-min-bed").value) : null;
+  const excludeShared = document.getElementById("f-exclude-shared").checked;
+  const onlyNew = document.getElementById("f-only-new").checked;
+  const sort = document.getElementById("f-sort").value;
+
+  const cutoff24h = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+
+  let items = APP_DATA.listings.filter((l) => {
+    if (district && l.district !== district) return false;
+    if (source && l.source !== source) return false;
+    if (maxPrice && (!l.price_nok || l.price_nok > maxPrice)) return false;
+    if (minBed !== null && (l.bedrooms === null || l.bedrooms === undefined || l.bedrooms < minBed)) return false;
+    if (excludeShared && l.is_shared) return false;
+    if (onlyNew && (l.first_seen_at || "") < cutoff24h) return false;
+    if (search) {
+      const hay = `${l.title || ""} ${l.address || ""} ${l.district || ""} ${l.landlord || ""}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  items = [...items].sort((a, b) => {
+    if (sort === "price_asc") return (a.price_nok ?? 1e9) - (b.price_nok ?? 1e9);
+    if (sort === "price_desc") return (b.price_nok ?? -1) - (a.price_nok ?? -1);
+    if (sort === "ppsqm_asc") return (a.price_per_sqm ?? 1e9) - (b.price_per_sqm ?? 1e9);
+    if (sort === "sqm_desc") return (b.sqm ?? -1) - (a.sqm ?? -1);
+    return String(b.first_seen_at || "").localeCompare(String(a.first_seen_at || ""));
+  });
+
+  document.getElementById("listings-count-label").textContent = `Viser ${fmtNum(items.length)} av ${fmtNum(APP_DATA.listings.length)} aktive annonser`;
+
+  const tbody = document.querySelector("#table-listings tbody");
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="8" class="muted" style="text-align:center;padding:28px;">Ingen annonser passer filtrene dine.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = items
+    .slice(0, 250)
+    .map((l) => {
+      const isNew = (l.first_seen_at || "") >= cutoff24h;
+      const drop = l.price_change_nok && l.price_change_nok < 0;
+      const srcBadge =
+        l.source === "finn"
+          ? '<span class="badge badge-finn">Finn.no</span>'
+          : '<span class="badge badge-hybel">Hybel.no</span>';
+      const typeMeta = [l.property_type, l.bedrooms !== null && l.bedrooms !== undefined ? `${l.bedrooms} sov` : null]
+        .filter(Boolean)
+        .join(" · ");
+      return `
+        <tr>
+          <td>
+            <a class="listing-title-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.title)}</a>
+            ${isNew ? '<span class="badge badge-new">Ny</span>' : ""}
+            ${drop ? `<span class="badge badge-drop">${fmtKr(l.price_change_nok)}</span>` : ""}
+            <div class="listing-addr">${escapeHtml(l.address || "Bergen")}${l.landlord ? ` · ${escapeHtml(l.landlord)}` : ""}</div>
+          </td>
+          <td>${escapeHtml(l.district)}</td>
+          <td>${escapeHtml(typeMeta || "–")}</td>
+          <td class="num"><strong>${fmtKr(l.price_nok)}</strong></td>
+          <td class="num">${l.sqm ? `${fmtNum(l.sqm)} m²` : "–"}</td>
+          <td class="num">${l.price_per_sqm ? `${fmtNum(l.price_per_sqm, 0)} kr` : "–"}</td>
+          <td>${srcBadge}</td>
+          <td class="num">${escapeHtml(fmtDateShort(l.first_seen_at))}</td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+function renderDailyHistory(history) {
+  makeChart("chart-daily-history", {
+    type: "line",
+    data: {
+      labels: history.map((h) => h.stat_date),
+      datasets: [
+        {
+          label: "Median månedsleie (kr)",
+          data: history.map((h) => h.median_price),
+          borderColor: PALETTE.fjord,
+          backgroundColor: PALETTE.fjordLight,
+          yAxisID: "y",
+          tension: 0.25,
+          borderWidth: 2.2,
+        },
+        {
+          label: "Aktive annonser",
+          data: history.map((h) => h.active_listings),
+          borderColor: PALETTE.spruce,
+          yAxisID: "y1",
+          tension: 0.25,
+          borderWidth: 2,
+          borderDash: [4, 4],
+        },
+      ],
+    },
+    options: {
+      ...baseChartOptions((v) => `${fmtNum(v)} kr`),
+      scales: {
+        x: { grid: { display: false }, ticks: { color: "#6c7d87" } },
+        y: {
+          position: "left",
+          grid: { color: PALETTE.grid },
+          ticks: { color: PALETTE.fjord, callback: (v) => `${fmtNum(v)} kr` },
+        },
+        y1: {
+          position: "right",
+          grid: { display: false },
+          ticks: { color: PALETTE.spruce, precision: 0 },
+        },
+      },
+    },
+  });
+}
+
+function renderMunicipal(data) {
+  const kpi = data.ssb.latest_kpis;
+  const k = data.ssb.kostra;
+  const h = data.ssb.husbanken;
+
+  const cards = [
+    {
+      label: "Venteliste (nye i kø)",
+      value: kpi.venteliste_nye ? fmtNum(kpi.venteliste_nye.value) : "–",
+      delta: kpi.venteliste_nye?.delta,
+      deltaGoodWhenDown: true,
+      sub: kpi.venteliste_nye ? `husstander i ${kpi.venteliste_nye.year} (SSB 13142)` : "",
+    },
+    {
+      label: "Søknader kommunal bolig",
+      value: kpi.soknader_totalt ? fmtNum(kpi.soknader_totalt.value) : "–",
+      delta: kpi.soknader_totalt?.delta,
+      deltaGoodWhenDown: true,
+      sub: kpi.avslagsprosent ? `Avslagsandel: ${fmtNum(kpi.avslagsprosent.value, 1)} %` : "",
+    },
+    {
+      label: "Tildelte boliger",
+      value: kpi.tildelinger ? fmtNum(kpi.tildelinger.value) : "–",
+      delta: kpi.tildelinger?.delta,
+      deltaGoodWhenDown: false,
+      sub: kpi.tildelinger ? `husstander tildelt i ${kpi.tildelinger.year} (SSB 13140)` : "",
+    },
+    {
+      label: "Kommunale boliger i alt",
+      value: kpi.kommunale_boliger_totalt ? fmtNum(kpi.kommunale_boliger_totalt.value) : "–",
+      delta: kpi.kommunale_boliger_totalt?.delta,
+      deltaGoodWhenDown: false,
+      sub: kpi.kommunale_boliger_per_1000
+        ? `${fmtNum(kpi.kommunale_boliger_per_1000.value, 1)} per 1 000 innb.`
+        : "",
+    },
+    {
+      label: "Midlertidig botilbud",
+      value: kpi.midlertidig_botilbud ? fmtNum(kpi.midlertidig_botilbud.value) : "–",
+      delta: kpi.midlertidig_botilbud?.delta,
+      deltaGoodWhenDown: true,
+      sub: kpi.midlertidig_med_barn
+        ? `${fmtNum(kpi.midlertidig_med_barn.value)} med barn · ${fmtNum(kpi.midlertidig_over_3mnd?.value)} >3 mnd`
+        : "",
+    },
+    {
+      label: "Statlig bostøtte (Husbanken)",
+      value: kpi.bostotte_husstander ? fmtNum(kpi.bostotte_husstander.value) : "–",
+      delta: kpi.bostotte_husstander?.delta,
+      deltaGoodWhenDown: true,
+      sub: kpi.bostotte_kr_mnd
+        ? `Snitt ${fmtKr(kpi.bostotte_kr_mnd.value)}/mnd (${kpi.bostotte_husstander.year})`
+        : "",
+    },
+  ];
+  document.getElementById("municipal-kpis").innerHTML = cards.map(kpiCardHtml).join("");
+
+  // Venteliste fordelt på målgruppe
+  makeChart("chart-queue-breakdown", {
+    type: "bar",
+    data: {
+      labels: k.years,
+      datasets: [
+        {
+          label: "Psykiske lidelser / rus",
+          data: k.venteliste_psy_rus,
+          backgroundColor: PALETTE.terracotta,
+          borderRadius: 3,
+        },
+        {
+          label: "Andre problemer",
+          data: k.venteliste_andre,
+          backgroundColor: PALETTE.fjord,
+          borderRadius: 3,
+        },
+        {
+          label: "Flyktninger",
+          data: k.venteliste_flyktninger,
+          backgroundColor: PALETTE.ochre,
+          borderRadius: 3,
+        },
+        {
+          label: "Behov for tilrettelagt bolig",
+          data: k.venteliste_tilrettelagt,
+          backgroundColor: PALETTE.spruce,
+          borderRadius: 3,
+        },
+        {
+          type: "line",
+          label: "Nye husstander på venteliste totalt",
+          data: k.venteliste_nye,
+          borderColor: "#13232e",
+          borderWidth: 2.2,
+          tension: 0.2,
+          pointRadius: 3,
+        },
+      ],
+    },
+    options: {
+      ...baseChartOptions(),
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { color: "#6c7d87" } },
+        y: { stacked: true, grid: { color: PALETTE.grid }, ticks: { color: "#6c7d87" } },
+      },
+    },
+  });
+
+  // Søknader, tildelinger og avslagsprosent
+  makeChart("chart-apps-alloc", {
+    type: "bar",
+    data: {
+      labels: k.years,
+      datasets: [
+        {
+          label: "Søknader i alt",
+          data: k.soknader_totalt,
+          backgroundColor: PALETTE.fjord,
+          borderRadius: 4,
+          yAxisID: "y",
+        },
+        {
+          label: "Tildelte boliger",
+          data: k.tildelinger_totalt,
+          backgroundColor: PALETTE.spruce,
+          borderRadius: 4,
+          yAxisID: "y",
+        },
+        {
+          type: "line",
+          label: "Avslagsprosent (%)",
+          data: k.avslag_prosent,
+          borderColor: PALETTE.terracotta,
+          borderWidth: 2.3,
+          tension: 0.25,
+          yAxisID: "y1",
+        },
+      ],
+    },
+    options: {
+      ...baseChartOptions(),
+      scales: {
+        x: { grid: { display: false }, ticks: { color: "#6c7d87" } },
+        y: { position: "left", grid: { color: PALETTE.grid }, ticks: { color: "#6c7d87" } },
+        y1: {
+          position: "right",
+          grid: { display: false },
+          min: 0,
+          max: 100,
+          ticks: { color: PALETTE.terracotta, callback: (v) => `${v}%` },
+        },
+      },
+    },
+  });
+
+  // Midlertidige botilbud
+  makeChart("chart-temp-housing", {
+    type: "line",
+    data: {
+      labels: k.years,
+      datasets: [
+        {
+          label: "Midlertidige botilbud i alt",
+          data: k.midlertidig_totalt,
+          borderColor: PALETTE.terracotta,
+          backgroundColor: PALETTE.terracottaLight,
+          fill: true,
+          tension: 0.25,
+          borderWidth: 2.4,
+        },
+        {
+          label: "Opphold over 3 måneder",
+          data: k.midlertidig_over_3mnd,
+          borderColor: PALETTE.fjord,
+          tension: 0.25,
+          borderWidth: 2,
+        },
+        {
+          label: "Husstander med unge",
+          data: k.midlertidig_unge,
+          borderColor: PALETTE.ochre,
+          tension: 0.25,
+          borderWidth: 2,
+        },
+        {
+          label: "Husstander med barn",
+          data: k.midlertidig_barn,
+          borderColor: PALETTE.plum,
+          tension: 0.25,
+          borderWidth: 2,
+        },
+      ],
+    },
+    options: baseChartOptions(),
+  });
+
+  // Kommunal boligmasse & Husbanken bostøtte
+  const bostotteMap = new Map(h.years.map((y, idx) => [y, h.bostotte_husstander[idx]]));
+  const startlanMap = new Map(h.years.map((y, idx) => [y, h.startlan_boliger[idx]]));
+
+  makeChart("chart-stock-husbanken", {
+    type: "line",
+    data: {
+      labels: k.years,
+      datasets: [
+        {
+          label: "Kommunalt disponerte boliger",
+          data: k.kommunale_boliger_totalt,
+          borderColor: PALETTE.fjord,
+          tension: 0.2,
+          borderWidth: 2.3,
+        },
+        {
+          label: "Herav kommunalt eide",
+          data: k.kommunale_boliger_eide,
+          borderColor: PALETTE.slate,
+          borderDash: [4, 4],
+          tension: 0.2,
+          borderWidth: 1.8,
+        },
+        {
+          label: "Husstander med statlig bostøtte",
+          data: k.years.map((y) => bostotteMap.get(y) ?? null),
+          borderColor: PALETTE.ochre,
+          tension: 0.2,
+          borderWidth: 2.3,
+        },
+      ],
+    },
+    options: baseChartOptions(),
+  });
+
+  // Årstabell KOSTRA
+  const tbody = document.querySelector("#table-kostra-years tbody");
+  tbody.innerHTML = [...k.years]
+    .reverse()
+    .map((yr) => {
+      const i = k.years.indexOf(yr);
+      return `
+        <tr>
+          <td><strong>${yr}</strong></td>
+          <td class="num">${fmtNum(k.venteliste_nye[i])}</td>
+          <td class="num">${fmtNum(k.soknader_totalt[i])}</td>
+          <td class="num">${k.avslag_prosent[i] !== null ? `${fmtNum(k.avslag_prosent[i], 1)} %` : "–"}</td>
+          <td class="num">${fmtNum(k.tildelinger_totalt[i])}</td>
+          <td class="num">${fmtNum(k.kommunale_boliger_totalt[i])}</td>
+          <td class="num">${fmtNum(k.midlertidig_totalt[i])}</td>
+          <td class="num">${fmtNum(k.midlertidig_over_3mnd[i])}</td>
+          <td class="num">${fmtNum(bostotteMap.get(yr))}</td>
+          <td class="num">${fmtNum(startlanMap.get(yr))}</td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+function renderOfficialRent(data) {
+  const lmu = data.ssb.leiemarkedsundersokelsen;
+  const colors = [PALETTE.spruce, PALETTE.fjord, PALETTE.ochre, PALETTE.terracotta, PALETTE.plum];
+
+  const roomDatasets = Object.entries(lmu.monthly_by_rooms || {}).map(([roomLabel, vals], idx) => ({
+    label: roomLabel,
+    data: vals,
+    borderColor: colors[idx % colors.length],
+    tension: 0.25,
+    borderWidth: 2.2,
+  }));
+
+  makeChart("chart-lmu-rooms", {
+    type: "line",
+    data: {
+      labels: lmu.years || [],
+      datasets: roomDatasets,
+    },
+    options: baseChartOptions((v) => `${fmtNum(v)} kr`),
+  });
+
+  const zt = lmu.zone_trend_2roms || { years: [], bergenhus_2roms_50: [], ovrige_2roms_50: [] };
+  makeChart("chart-lmu-zones", {
+    type: "line",
+    data: {
+      labels: zt.years,
+      datasets: [
+        {
+          label: "Bergen – Bergenhus (2-roms 50 m²)",
+          data: zt.bergenhus_2roms_50,
+          borderColor: PALETTE.terracotta,
+          backgroundColor: PALETTE.terracottaLight,
+          tension: 0.25,
+          borderWidth: 2.4,
+        },
+        {
+          label: "Bergen – øvrige bydeler (2-roms 50 m²)",
+          data: zt.ovrige_2roms_50,
+          borderColor: PALETTE.fjord,
+          backgroundColor: PALETTE.fjordLight,
+          tension: 0.25,
+          borderWidth: 2.4,
+        },
+      ],
+    },
+    options: baseChartOptions((v) => `${fmtNum(v)} kr`),
+  });
+
+  if (lmu.zone_latest_year) {
+    document.getElementById("zone-comp-title").textContent =
+      `Prisforskjell (${lmu.zone_latest_year}): Bergenhus vs. øvrige bydeler`;
+  }
+
+  const zBody = document.querySelector("#table-zone-comp tbody");
+  zBody.innerHTML = (lmu.zone_comparison || [])
+    .map(
+      (z) => `
+      <tr>
+        <td><strong>${escapeHtml(z.size_label)}</strong></td>
+        <td class="num">${fmtKr(z.bergenhus)}</td>
+        <td class="num">${fmtKr(z.ovrige_bydeler)}</td>
+        <td class="num">${z.diff_nok !== null ? `+${fmtKr(z.diff_nok)}` : "–"}</td>
+      </tr>`
+    )
+    .join("");
+
+  // Kjøringslogg
+  const runBody = document.querySelector("#table-runs tbody");
+  runBody.innerHTML = (data.runs || [])
+    .map(
+      (r) => `
+      <tr>
+        <td>${escapeHtml(fmtDateShort(r.started_at))}</td>
+        <td><span class="badge ${r.status === "ok" ? "badge-ok" : "badge-warn"}">${escapeHtml(r.status)}</span></td>
+        <td class="num">${fmtNum(r.finn_count)}</td>
+        <td class="num">${fmtNum(r.hybel_count)}</td>
+        <td class="num">${fmtNum(r.new_listings)}</td>
+        <td class="num">${fmtNum(r.removed_listings)}</td>
+        <td class="num">${fmtNum(r.ssb_rows)}</td>
+        <td>${escapeHtml(r.notes || "OK")}</td>
+      </tr>`
+    )
+    .join("");
+}
+
+function renderAll(data) {
+  APP_DATA = data;
+  document.getElementById("last-updated-label").textContent =
+    `Sist oppdatert ${fmtDateShort(data.generated_at)} · ${fmtNum(data.market.active_listings)} aktive annonser`;
+  renderOverview(data);
+  populateDistrictFilter(data.listings || []);
+  renderListingsTable();
+  renderDailyHistory(data.daily_history || []);
+  renderMunicipal(data);
+  renderOfficialRent(data);
+}
+
+function downloadBlob(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function exportCsvClient() {
+  if (!window.__STATIC_MODE__) {
+    window.location.href = "/api/export/csv";
+    return;
+  }
+  const cols = [
+    "source", "external_id", "title", "address", "district",
+    "price_nok", "sqm", "price_per_sqm", "bedrooms", "property_type",
+    "landlord", "first_seen_at", "url",
+  ];
+  const esc = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const lines = [cols.join(",")];
+  for (const row of APP_DATA.listings || []) {
+    lines.push(cols.map((c) => esc(row[c])).join(","));
+  }
+  downloadBlob("bergen_leiemarked.csv", "\ufeff" + lines.join("\n"), "text/csv;charset=utf-8");
+}
+
+function exportJsonClient() {
+  if (!window.__STATIC_MODE__) {
+    window.location.href = "/api/export/json";
+    return;
+  }
+  downloadBlob("bergen_boligmonitor.json", JSON.stringify(APP_DATA, null, 2), "application/json");
+}
+
+async function loadData() {
+  if (window.__INITIAL_DATA__) {
+    renderAll(window.__INITIAL_DATA__);
+    document.getElementById("btn-refresh").style.display = "none";
+    document.getElementById("footer-mode-note").textContent = "Frittstående HTML-rapport (øyeblikksbilde)";
+    return;
+  }
+
+  document.getElementById("footer-mode-note").textContent = "Direkte koblet til lokal SQLite-database";
+  try {
+    const res = await fetch("/api/dashboard");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    renderAll(data);
+    hideBanner();
+  } catch (err) {
+    showBanner(`Kunne ikke laste data fra serveren: ${err.message}`, true);
+  }
+}
+
+async function triggerRefresh() {
+  const btn = document.getElementById("btn-refresh");
+  btn.disabled = true;
+  btn.textContent = "Henter data …";
+  showBanner("Henter ferske leieannonser fra Finn.no og Hybel.no samt SSB-tall for Bergen …");
+  try {
+    const res = await fetch("/api/collect", { method: "POST" });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+    showBanner(
+      `Oppdatering fullført: ${fmtNum(body.finn_count)} fra Finn.no, ${fmtNum(body.hybel_count)} fra Hybel.no, ${fmtNum(body.new_listings)} nye annonser og ${fmtNum(body.ssb_rows)} SSB-observasjoner.`
+    );
+    await loadData();
+  } catch (err) {
+    showBanner(`Feil under oppdatering: ${err.message}`, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Oppdater nå";
+  }
+}
+
+function initInteractions() {
+  // Faner
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-selected", String(b === btn));
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === `panel-${target}`);
+      });
+    });
+  });
+
+  // Filtre
+  ["f-search", "f-district", "f-source", "f-max-price", "f-min-bed", "f-sort", "f-exclude-shared", "f-only-new"].forEach(
+    (id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener(el.type === "search" || el.type === "number" ? "input" : "change", renderListingsTable);
+      }
+    }
+  );
+
+  document.getElementById("btn-reset-filters").addEventListener("click", () => {
+    document.getElementById("f-search").value = "";
+    document.getElementById("f-district").value = "";
+    document.getElementById("f-source").value = "";
+    document.getElementById("f-max-price").value = "";
+    document.getElementById("f-min-bed").value = "";
+    document.getElementById("f-sort").value = "newest";
+    document.getElementById("f-exclude-shared").checked = false;
+    document.getElementById("f-only-new").checked = false;
+    renderListingsTable();
+  });
+
+  document.getElementById("btn-export-csv").addEventListener("click", exportCsvClient);
+  document.getElementById("btn-export-json").addEventListener("click", exportJsonClient);
+  document.getElementById("btn-refresh").addEventListener("click", triggerRefresh);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initInteractions();
+  loadData();
+});

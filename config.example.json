@@ -1,0 +1,28 @@
+{
+  "db_path": "data/bergen_boligmonitor.db",
+  "finn_max_pages": 8,
+  "hybel_max_pages": 5,
+  "request_delay_sec": 0.8,
+  "alert_filters": [
+    {
+      "name": "2-roms sentralt under 17 000 kr",
+      "max_price": 17000,
+      "min_bedrooms": 1,
+      "min_sqm": 35,
+      "districts": ["Bergenhus", "Årstad", "Laksevåg"],
+      "exclude_shared": true,
+      "keywords": []
+    }
+  ],
+  "notifications": {
+    "discord_webhook_url": null,
+    "telegram_bot_token": null,
+    "telegram_chat_id": null,
+    "smtp_host": null,
+    "smtp_port": 587,
+    "smtp_user": null,
+    "smtp_password": null,
+    "email_from": null,
+    "email_to": null
+  }
+}

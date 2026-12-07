@@ -1,0 +1,76 @@
+name: Daglig overvåking og publisering – Bergen Boligmonitor
+
+on:
+  schedule:
+    # Kjører hver dag kl. 06:30 UTC (07:30 norsk vintertid / 08:30 sommertid)
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent kildekode
+        uses: actions/checkout@v4
+
+      - name: Sett opp Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kjør daglig innsamling og bygg nettside
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          python3 run.py collect --notify --export-dir reports
+          python3 run.py summary
+          mkdir -p site
+          cp reports/dashboard.html site/index.html
+          cp reports/bergen_leiemarked.csv site/bergen_leiemarked.csv
+          cp reports/bergen_boligmonitor.json site/bergen_boligmonitor.json
+
+      - name: Lagre oppdatert database og rapporter i repo
+        run: |
+          git config user.name "bergen-boligmonitor[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/bergen_boligmonitor.db reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "Daglig oppdatering Bergen Boligmonitor ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Konfigurer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Last opp nettside til GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: monitor
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publiser nettside på GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

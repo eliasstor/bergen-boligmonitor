@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-10T23:17:23.898712+00:00",
+  "generated_at": "2026-12-11T23:48:37.666630+00:00",
   "market": {
     "active_listings": 452,
-    "whole_listings": 291,
-    "shared_listings": 161,
-    "new_last_24h": 43,
-    "price_drops_count": 18,
-    "median_price_all": 14900,
+    "whole_listings": 292,
+    "shared_listings": 160,
+    "new_last_24h": 10,
+    "price_drops_count": 19,
+    "median_price_all": 14697,
     "median_price_whole": 17500,
-    "avg_price_whole": 17933,
+    "avg_price_whole": 17854,
     "median_price_shared": 7500,
     "median_price_per_sqm": 350.0,
-    "avg_sqm_whole": 54.3,
+    "avg_sqm_whole": 54.0,
     "by_source": {
       "finn": {
         "count": 392,
@@ -21,27 +21,27 @@
       "hybel": {
         "count": 60,
         "median_price": 9000,
-        "avg_price": 12884
+        "avg_price": 12636
       }
     },
     "by_district": [
       {
         "district": "Bergen (uspesifisert)",
-        "count": 181,
+        "count": 180,
         "whole_count": 86,
-        "shared_count": 95,
-        "median_price": 17250,
-        "avg_price": 17171,
-        "median_price_per_sqm": 368.4,
-        "avg_sqm": 49.1
+        "shared_count": 94,
+        "median_price": 17000,
+        "avg_price": 16964,
+        "median_price_per_sqm": 374.1,
+        "avg_sqm": 48.2
       },
       {
         "district": "Bergenhus",
-        "count": 108,
+        "count": 109,
         "whole_count": 70,
-        "shared_count": 38,
+        "shared_count": 39,
         "median_price": 17400,
-        "avg_price": 18477,
+        "avg_price": 18471,
         "median_price_per_sqm": 387.9,
         "avg_sqm": 50.7
       },
@@ -57,9 +57,9 @@
       },
       {
         "district": "Laksevåg",
-        "count": 33,
+        "count": 32,
         "whole_count": 28,
-        "shared_count": 5,
+        "shared_count": 4,
         "median_price": 16386,
         "avg_price": 16990,
         "median_price_per_sqm": 307.7,
@@ -87,13 +87,13 @@
       },
       {
         "district": "Åsane",
-        "count": 13,
-        "whole_count": 13,
+        "count": 14,
+        "whole_count": 14,
         "shared_count": 0,
-        "median_price": 16000,
-        "avg_price": 18636,
-        "median_price_per_sqm": 280.6,
-        "avg_sqm": 73.8
+        "median_price": 15000,
+        "avg_price": 18203,
+        "median_price_per_sqm": 275.0,
+        "avg_sqm": 72.1
       },
       {
         "district": "Arna",
@@ -119,32 +119,32 @@
     "price_histogram": [
       {
         "label": "< 8 000",
-        "whole_count": 12,
-        "shared_count": 95
+        "whole_count": 13,
+        "shared_count": 97
       },
       {
         "label": "8–11 999",
         "whole_count": 18,
-        "shared_count": 65
+        "shared_count": 62
       },
       {
         "label": "12–14 999",
-        "whole_count": 36,
+        "whole_count": 37,
         "shared_count": 0
       },
       {
         "label": "15–17 999",
-        "whole_count": 88,
+        "whole_count": 89,
         "shared_count": 1
       },
       {
         "label": "18–20 999",
-        "whole_count": 60,
+        "whole_count": 59,
         "shared_count": 0
       },
       {
         "label": "21–24 999",
-        "whole_count": 44,
+        "whole_count": 43,
         "shared_count": 0
       },
       {
@@ -161,38 +161,38 @@
     "by_segment": [
       {
         "segment": "Kollektiv / rom",
-        "count": 161,
+        "count": 160,
         "median_price": 7500,
-        "avg_price": 7625,
-        "avg_sqm": 36.9
+        "avg_price": 7612,
+        "avg_sqm": 36.4
       },
       {
         "segment": "1 soverom",
         "count": 134,
         "median_price": 16000,
-        "avg_price": 15607,
-        "avg_sqm": 42.9
+        "avg_price": 15600,
+        "avg_sqm": 42.7
       },
       {
         "segment": "2 soverom",
         "count": 94,
         "median_price": 20000,
-        "avg_price": 19840,
+        "avg_price": 19787,
         "avg_sqm": 62.0
       },
       {
         "segment": "3 soverom",
-        "count": 30,
+        "count": 29,
         "median_price": 25000,
-        "avg_price": 23968,
-        "avg_sqm": 81.3
+        "avg_price": 24140,
+        "avg_sqm": 81.8
       },
       {
         "segment": "4+ soverom",
-        "count": 10,
-        "median_price": 26500,
-        "avg_price": 26650,
-        "avg_sqm": 108.9
+        "count": 11,
+        "median_price": 25000,
+        "avg_price": 25409,
+        "avg_sqm": 103.5
       }
     ]
   },
@@ -240,15 +240,26 @@
       "median_price_per_sqm": 350.0,
       "avg_sqm": 54.3,
       "shared_count": 161
+    },
+    {
+      "stat_date": "2026-12-11",
+      "active_listings": 452,
+      "new_listings": 10,
+      "removed_listings": 10,
+      "median_price": 17500,
+      "avg_price": 17854,
+      "median_price_per_sqm": 350.0,
+      "avg_sqm": 54.0,
+      "shared_count": 160
     }
   ],
   "deals": {
     "days_on_market": {
-      "avg_active_days": 2.8,
-      "median_active_days": 3.6,
-      "avg_removed_days": 1.0,
-      "median_removed_days": 0.1,
-      "removed_count": 170
+      "avg_active_days": 3.7,
+      "median_active_days": 4.6,
+      "avg_removed_days": 1.1,
+      "median_removed_days": 1.1,
+      "removed_count": 180
     },
     "price_drops": [
       {
@@ -269,7 +280,7 @@
         "is_active": 1,
         "price_change_nok": -17000,
         "initial_price_nok": 25000,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 129,
@@ -289,7 +300,7 @@
         "is_active": 1,
         "price_change_nok": -2100,
         "initial_price_nok": 22000,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 323,
@@ -309,7 +320,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 16000,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 268,
@@ -329,7 +340,7 @@
         "is_active": 1,
         "price_change_nok": -1500,
         "initial_price_nok": 17500,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 309,
@@ -349,7 +360,7 @@
         "is_active": 1,
         "price_change_nok": -1050,
         "initial_price_nok": 15747,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 150,
@@ -369,7 +380,7 @@
         "is_active": 1,
         "price_change_nok": -1000,
         "initial_price_nok": 19900,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 164,
@@ -389,7 +400,7 @@
         "is_active": 1,
         "price_change_nok": -1000,
         "initial_price_nok": 21000,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 188,
@@ -409,7 +420,7 @@
         "is_active": 1,
         "price_change_nok": -1000,
         "initial_price_nok": 23000,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 225,
@@ -429,7 +440,7 @@
         "is_active": 1,
         "price_change_nok": -1000,
         "initial_price_nok": 18000,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 244,
@@ -449,7 +460,7 @@
         "is_active": 1,
         "price_change_nok": -1000,
         "initial_price_nok": 15900,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 246,
@@ -469,7 +480,7 @@
         "is_active": 1,
         "price_change_nok": -1000,
         "initial_price_nok": 7500,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 509,
@@ -489,7 +500,7 @@
         "is_active": 1,
         "price_change_nok": -1000,
         "initial_price_nok": 9500,
-        "days_listed": 2.2
+        "days_listed": 3.2
       },
       {
         "id": 139,
@@ -509,7 +520,27 @@
         "is_active": 1,
         "price_change_nok": -996,
         "initial_price_nok": 20995,
-        "days_listed": 3.6
+        "days_listed": 4.6
+      },
+      {
+        "id": 63,
+        "source": "hybel",
+        "url": "https://hybel.no/bolig/386209/rom-i-leilighet-wolffs-gate-2a-bergen/",
+        "title": "Rom i leilighet - 90m 2",
+        "address": "Wolffs Gate 2A, Bergen",
+        "district": "Bergen (uspesifisert)",
+        "price_nok": 7200,
+        "sqm": 90,
+        "price_per_sqm": 80.0,
+        "bedrooms": null,
+        "property_type": "Rom i bofellesskap",
+        "is_shared": 1,
+        "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
+        "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+        "is_active": 1,
+        "price_change_nok": -700,
+        "initial_price_nok": 7900,
+        "days_listed": 4.6
       },
       {
         "id": 118,
@@ -529,27 +560,27 @@
         "is_active": 1,
         "price_change_nok": -500,
         "initial_price_nok": 22500,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
-        "id": 63,
+        "id": 51,
         "source": "hybel",
-        "url": "https://hybel.no/bolig/386209/rom-i-leilighet-wolffs-gate-2a-bergen/",
-        "title": "Rom i leilighet - 90m 2",
-        "address": "Wolffs Gate 2A, Bergen",
-        "district": "Bergen (uspesifisert)",
-        "price_nok": 7500,
-        "sqm": 90,
-        "price_per_sqm": 83.3,
-        "bedrooms": null,
-        "property_type": "Rom i bofellesskap",
-        "is_shared": 1,
+        "url": "https://hybel.no/bolig/384692/leilighet-2-roms-helleveien-265-bergen/",
+        "title": "Leilighet, 2 roms - 45m 2",
+        "address": "Helleveien 265, Bergen",
+        "district": "Bergenhus",
+        "price_nok": 18500,
+        "sqm": 45,
+        "price_per_sqm": 411.1,
+        "bedrooms": 1,
+        "property_type": "Leilighet",
+        "is_shared": 0,
         "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-        "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+        "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
         "is_active": 1,
         "price_change_nok": -400,
-        "initial_price_nok": 7900,
-        "days_listed": 3.6
+        "initial_price_nok": 18900,
+        "days_listed": 4.6
       },
       {
         "id": 116,
@@ -569,7 +600,7 @@
         "is_active": 1,
         "price_change_nok": -400,
         "initial_price_nok": 7900,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 127,
@@ -589,7 +620,7 @@
         "is_active": 1,
         "price_change_nok": -325,
         "initial_price_nok": 7775,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 47,
@@ -609,7 +640,7 @@
         "is_active": 1,
         "price_change_nok": -200,
         "initial_price_nok": 5900,
-        "days_listed": 3.6
+        "days_listed": 4.6
       }
     ],
     "undervalued": [
@@ -623,10 +654,10 @@
         "price_nok": 6298,
         "sqm": 85,
         "price_per_sqm": 74.1,
-        "district_median_ppsqm": 348.9,
+        "district_median_ppsqm": 350.0,
         "discount_pct": 78.8,
         "bedrooms": null,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 591,
@@ -641,7 +672,22 @@
         "district_median_ppsqm": 381.0,
         "discount_pct": 75.0,
         "bedrooms": null,
-        "days_listed": 0.0
+        "days_listed": 1.0
+      },
+      {
+        "id": 509,
+        "source": "finn",
+        "url": "https://www.finn.no/realestate/lettings/ad.html?finnkode=481178537",
+        "title": "Utleie av bolig i Bergen",
+        "address": "Daniel Hansens gate 6, Bergen",
+        "district": "Bergen (uspesifisert)",
+        "price_nok": 8500,
+        "sqm": 82,
+        "price_per_sqm": 103.7,
+        "district_median_ppsqm": 350.0,
+        "discount_pct": 70.4,
+        "bedrooms": 1,
+        "days_listed": 3.2
       },
       {
         "id": 130,
@@ -656,22 +702,22 @@
         "district_median_ppsqm": 381.0,
         "discount_pct": 70.4,
         "bedrooms": 3,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
-        "id": 509,
+        "id": 607,
         "source": "finn",
-        "url": "https://www.finn.no/realestate/lettings/ad.html?finnkode=481178537",
-        "title": "Utleie av bolig i Bergen",
-        "address": "Daniel Hansens gate 6, Bergen",
+        "url": "https://www.finn.no/realestate/lettings/ad.html?finnkode=482644206",
+        "title": "Moderne leilighet med to soverom og egen inngang – pusset opp i august 2026",
+        "address": "Storetveitvegen 32, Bergen",
         "district": "Bergen (uspesifisert)",
-        "price_nok": 8500,
-        "sqm": 82,
-        "price_per_sqm": 103.7,
-        "district_median_ppsqm": 348.9,
-        "discount_pct": 70.3,
-        "bedrooms": 1,
-        "days_listed": 2.2
+        "price_nok": 8000,
+        "sqm": 47,
+        "price_per_sqm": 170.2,
+        "district_median_ppsqm": 350.0,
+        "discount_pct": 51.4,
+        "bedrooms": 2,
+        "days_listed": 1.0
       },
       {
         "id": 324,
@@ -686,22 +732,7 @@
         "district_median_ppsqm": 381.0,
         "discount_pct": 51.4,
         "bedrooms": 6,
-        "days_listed": 3.6
-      },
-      {
-        "id": 607,
-        "source": "finn",
-        "url": "https://www.finn.no/realestate/lettings/ad.html?finnkode=482644206",
-        "title": "Moderne leilighet med to soverom og egen inngang – pusset opp i august 2026",
-        "address": "Storetveitvegen 32, Bergen",
-        "district": "Bergen (uspesifisert)",
-        "price_nok": 8000,
-        "sqm": 47,
-        "price_per_sqm": 170.2,
-        "district_median_ppsqm": 348.9,
-        "discount_pct": 51.2,
-        "bedrooms": 2,
-        "days_listed": 0.0
+        "days_listed": 4.6
       },
       {
         "id": 148,
@@ -716,7 +747,7 @@
         "district_median_ppsqm": 307.7,
         "discount_pct": 50.5,
         "bedrooms": 2,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 326,
@@ -731,7 +762,7 @@
         "district_median_ppsqm": 343.3,
         "discount_pct": 46.6,
         "bedrooms": 4,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 340,
@@ -746,7 +777,7 @@
         "district_median_ppsqm": 341.4,
         "discount_pct": 45.4,
         "bedrooms": 3,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 124,
@@ -761,7 +792,7 @@
         "district_median_ppsqm": 343.3,
         "discount_pct": 43.1,
         "bedrooms": 4,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 241,
@@ -776,7 +807,7 @@
         "district_median_ppsqm": 291.6,
         "discount_pct": 42.8,
         "bedrooms": 1,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 293,
@@ -791,22 +822,7 @@
         "district_median_ppsqm": 363.6,
         "discount_pct": 42.7,
         "bedrooms": 3,
-        "days_listed": 3.6
-      },
-      {
-        "id": 156,
-        "source": "finn",
-        "url": "https://www.finn.no/realestate/lettings/ad.html?finnkode=191741951",
-        "title": "Moderne 4 roms leilighet i øverste etg og flott utsikt mot sjø.",
-        "address": "GAMLE STEINSTØVEGEN, Hordvik",
-        "district": "Åsane",
-        "price_nok": 15000,
-        "sqm": 90,
-        "price_per_sqm": 166.7,
-        "district_median_ppsqm": 280.6,
-        "discount_pct": 40.6,
-        "bedrooms": 3,
-        "days_listed": 3.6
+        "days_listed": 4.6
       },
       {
         "id": 568,
@@ -821,7 +837,22 @@
         "district_median_ppsqm": 291.6,
         "discount_pct": 40.5,
         "bedrooms": 5,
-        "days_listed": 1.1
+        "days_listed": 2.1
+      },
+      {
+        "id": 156,
+        "source": "finn",
+        "url": "https://www.finn.no/realestate/lettings/ad.html?finnkode=191741951",
+        "title": "Moderne 4 roms leilighet i øverste etg og flott utsikt mot sjø.",
+        "address": "GAMLE STEINSTØVEGEN, Hordvik",
+        "district": "Åsane",
+        "price_nok": 15000,
+        "sqm": 90,
+        "price_per_sqm": 166.7,
+        "district_median_ppsqm": 275.0,
+        "discount_pct": 39.4,
+        "bedrooms": 3,
+        "days_listed": 4.6
       },
       {
         "id": 239,
@@ -836,7 +867,7 @@
         "district_median_ppsqm": 381.0,
         "discount_pct": 38.6,
         "bedrooms": 1,
-        "days_listed": 3.6
+        "days_listed": 4.6
       }
     ]
   },
@@ -2132,6 +2163,236 @@
   },
   "listings": [
     {
+      "id": 632,
+      "source": "hybel",
+      "external_id": "349311",
+      "url": "https://hybel.no/bolig/349311/rom-i-bofellesskap-fosswinckels-gate-69-bergen/",
+      "title": "2 rom i bofellesskap - 12m 2",
+      "address": "Fosswinckels Gate 69, Bergen",
+      "district": "Bergenhus",
+      "price_nok": 7000,
+      "sqm": 12,
+      "price_per_sqm": 583.3,
+      "bedrooms": null,
+      "rooms": null,
+      "property_type": "Rom i bofellesskap",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/03/0f06c64d44194afb8e06cc931c46315d.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 1,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 7000
+    },
+    {
+      "id": 631,
+      "source": "hybel",
+      "external_id": "174837",
+      "url": "https://hybel.no/bolig/174837/rom-i-bofellesskap-konsul-bors-gate-35-bergen/",
+      "title": "Rom i bofellesskap - 15m 2",
+      "address": "Konsul Børs' Gate 35, Bergen",
+      "district": "Bergen (uspesifisert)",
+      "price_nok": 8995,
+      "sqm": 15,
+      "price_per_sqm": 599.7,
+      "bedrooms": null,
+      "rooms": null,
+      "property_type": "Rom i bofellesskap",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2017/05/14/0ab73d492b7142d989b7ac8594c1313f.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 1,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 8995
+    },
+    {
+      "id": 630,
+      "source": "hybel",
+      "external_id": "339472",
+      "url": "https://hybel.no/bolig/339472/leilighet-2-roms-ovre-korskirkeallmenningen-3-bergen/",
+      "title": "Leilighet, 2 roms - 37m 2",
+      "address": "Øvre Korskirkeallmenningen 3, Bergen",
+      "district": "Bergen (uspesifisert)",
+      "price_nok": 18000,
+      "sqm": 37,
+      "price_per_sqm": 486.5,
+      "bedrooms": 1,
+      "rooms": 2,
+      "property_type": "Leilighet",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2025/09/11/e0ba60a53519477fb600ce8b4fbccfdb.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 0,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 18000
+    },
+    {
+      "id": 629,
+      "source": "hybel",
+      "external_id": "366418",
+      "url": "https://hybel.no/bolig/366418/leilighet-3-roms-jens-rolfsens-gate-8-bergen/",
+      "title": "Leilighet, 3 roms - 50m 2",
+      "address": "Jens Rolfsens Gate 8, Bergen",
+      "district": "Bergen (uspesifisert)",
+      "price_nok": 17000,
+      "sqm": 50,
+      "price_per_sqm": 340.0,
+      "bedrooms": 2,
+      "rooms": 3,
+      "property_type": "Leilighet",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/01/13/1341f00dd84749cb9c2156ee243227b5.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 0,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 17000
+    },
+    {
+      "id": 628,
+      "source": "hybel",
+      "external_id": "382989",
+      "url": "https://hybel.no/bolig/382989/rom-i-bofellesskap-ladegardsveiten-7-bergen/",
+      "title": "2 rom i bofellesskap - 8m 2",
+      "address": "Ladegårdsveiten 7, Bergen",
+      "district": "Bergen (uspesifisert)",
+      "price_nok": 6500,
+      "sqm": 8,
+      "price_per_sqm": 812.5,
+      "bedrooms": null,
+      "rooms": null,
+      "property_type": "Rom i bofellesskap",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/10/03/268c40ed79d34d828ca39ba6542298de.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 1,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 6500
+    },
+    {
+      "id": 627,
+      "source": "hybel",
+      "external_id": "387109",
+      "url": "https://hybel.no/bolig/387109/hybel-5-roms-eikaslia-2-nyborg/",
+      "title": "Hybel, 5 roms - 50m 2",
+      "address": "Eikåslia 2, Nyborg",
+      "district": "Åsane",
+      "price_nok": 13000,
+      "sqm": 50,
+      "price_per_sqm": 260.0,
+      "bedrooms": 4,
+      "rooms": 5,
+      "property_type": "Hybel",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/11/7a3316d044e9432d8cfff4faeafcc70d.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 0,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 13000
+    },
+    {
+      "id": 626,
+      "source": "hybel",
+      "external_id": "387075",
+      "url": "https://hybel.no/bolig/387075/rom-i-bofellesskap-agnes-mowinckels-gate-6-bergen/",
+      "title": "Rom i bofellesskap - 8m 2",
+      "address": "Agnes Mowinckels Gate 6, Bergen",
+      "district": "Bergen (uspesifisert)",
+      "price_nok": 6800,
+      "sqm": 8,
+      "price_per_sqm": 850.0,
+      "bedrooms": null,
+      "rooms": null,
+      "property_type": "Rom i bofellesskap",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/10/842adc201ebf478597c188cdc6806a5b.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 1,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 6800
+    },
+    {
+      "id": 625,
+      "source": "hybel",
+      "external_id": "386527",
+      "url": "https://hybel.no/bolig/386527/rom-i-bofellesskap-valkendorfsgaten-2a-bergen/",
+      "title": "Rom i bofellesskap - 15m 2",
+      "address": "Valkendorfsgaten 2A, Bergen",
+      "district": "Bergen (uspesifisert)",
+      "price_nok": 7674,
+      "sqm": 15,
+      "price_per_sqm": 511.6,
+      "bedrooms": null,
+      "rooms": null,
+      "property_type": "Rom i bofellesskap",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/01/6c3e55e7aff9474790d30e70b0c505e0.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 1,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 7674
+    },
+    {
+      "id": 624,
+      "source": "hybel",
+      "external_id": "385530",
+      "url": "https://hybel.no/bolig/385530/rom-i-leilighet-stromgaten-28-bergen/",
+      "title": "Rom i leilighet - 9m 2",
+      "address": "Strømgaten 28, Bergen",
+      "district": "Bergen (uspesifisert)",
+      "price_nok": 7500,
+      "sqm": 9,
+      "price_per_sqm": 833.3,
+      "bedrooms": null,
+      "rooms": null,
+      "property_type": "Rom i bofellesskap",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/14/d4a7cf1fd8bc4e7db2c163c84cdb7b60.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 1,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 7500
+    },
+    {
+      "id": 623,
+      "source": "hybel",
+      "external_id": "387127",
+      "url": "https://hybel.no/bolig/387127/hybel-1-roms-mollendalsveien-52-bergen/",
+      "title": "Hybel, 1 roms - 17m 2",
+      "address": "Møllendalsveien 52, Bergen",
+      "district": "Bergen (uspesifisert)",
+      "price_nok": 6595,
+      "sqm": 17,
+      "price_per_sqm": 387.9,
+      "bedrooms": null,
+      "rooms": 1,
+      "property_type": "Hybel",
+      "landlord": "Hybel.no",
+      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/11/0a552b3535344154be8127cddb62cb0d.jpg.900x600_q95_crop_upscale.jpg",
+      "is_shared": 0,
+      "first_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
+      "is_active": 1,
+      "price_change_nok": 0,
+      "initial_price_nok": 6595
+    },
+    {
       "id": 622,
       "source": "hybel",
       "external_id": "215121",
@@ -2149,7 +2410,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/06/d415228e49cf4a0abedeebd7a77d9cfd.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 8000
@@ -2172,7 +2433,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/10/444d3087e8a14ecfaead0943e4183e26.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 15500
@@ -2195,7 +2456,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/10/5f1d7db6fdc94d15a89b7dfd110ce2ba.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 17900
@@ -2218,7 +2479,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/04/7e3d2c5d8e9640a49faf1606b224165d.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 14000
@@ -2241,7 +2502,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/09/08/efb8db4f5fc24829a72e6816f05fbdc8.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 5500
@@ -2264,7 +2525,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/10/1f09da6a03694193a510510837546791.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 7500
@@ -2287,7 +2548,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/10/27/ce06c87a58fb44e28de707fea7cfdb93.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 9500
@@ -2310,7 +2571,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/06/cb08837386b04cefa18bb8a8851108c4.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 25000
@@ -2333,7 +2594,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/10/27/2621bc2ff22f49878902e426549bc16f.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 8000
@@ -2356,7 +2617,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2025/08/27/233226922f0d412d96d4674066d63273.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 19000
@@ -2379,7 +2640,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/09/23/8df2c786115c44ebaf57212a6f57cf7e.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 7600
@@ -3138,7 +3399,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/02/f7fafc1d83964160b377e06191f9c649.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-09T21:28:39.110549+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 19000
@@ -3161,7 +3422,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/09/18/58ccf94fc4fa43ee94aa981bddf16c81.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-09T21:28:39.110549+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 8600
@@ -3184,7 +3445,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/09/d40b6140bff8464290f8994feae3f443.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-09T21:28:39.110549+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 23900
@@ -3207,7 +3468,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/05/291b387a036a4493aa8594f4ad63f967.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-09T21:28:39.110549+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 8625
@@ -3230,7 +3491,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2025/04/27/d200cc345987459ca9f90e84796db848.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-09T21:28:39.110549+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 17500
@@ -3253,7 +3514,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2025/06/10/b6e6303b91f84bf9a555975dbef3ab92.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-09T21:28:39.110549+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 25900
@@ -4035,7 +4296,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/08/28/3815d1fe608d4463ac082e9c8eb8e0ee.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 8500
@@ -4058,7 +4319,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/08/14/b6e607e755a346e49504f0ef108dcbc6.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 7800
@@ -4081,7 +4342,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/07/688cf26c8e564cb2bd322a6f204147c8.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 9000
@@ -4104,7 +4365,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/11/ebd7a782066b40fdb911ad25a3026e26.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 15000
@@ -4127,7 +4388,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/10/23/2687e9363f9147daa88d8b4e42d7c7bd.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 11550
@@ -4150,7 +4411,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2025/07/20/c1ab7ee1ae0645099a450d5f141d0ce8.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 6900
@@ -4173,7 +4434,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/10/03/8e06d800e62d493985751ca3ba8c4c5e.png.900x600_q95_crop_upscale.png",
       "is_shared": 1,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 9000
@@ -4196,7 +4457,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/08/8519f6bab99242e0977d50f6814419c8.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 19500
@@ -4219,7 +4480,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/07/b542d7c0488b4b7ebffa99445e2a8fc9.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 6000
@@ -4242,7 +4503,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2025/12/13/859685aa553047b1ac5d5309af183f86.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 16000
@@ -4265,7 +4526,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/09/14/c45bcc4874cf4d9b9f8dc429705d7713.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 8500
@@ -4288,7 +4549,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/08/19e7abf3fc3e4c82b1f84d82eb62eb16.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 24000
@@ -4311,7 +4572,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/08/a49c4fbf83fa4c4bba1f202f914b2908.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 6350
@@ -4334,7 +4595,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/080/246080_201506221443000000.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-08T18:53:59.722955+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 13900
@@ -5737,7 +5998,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/03/7b601e2d09aa4fe493a95b55c84beb66.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-07T09:46:52.885661+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 20000
@@ -10872,236 +11133,6 @@
       "initial_price_nok": 6375
     },
     {
-      "id": 78,
-      "source": "hybel",
-      "external_id": "386699",
-      "url": "https://hybel.no/bolig/386699/leilighet-4-roms-selvikveien-65-ovre-ervik/",
-      "title": "Leilighet, 4 roms - 66m 2",
-      "address": "Selvikveien 65, Øvre Ervik",
-      "district": "Bergen (uspesifisert)",
-      "price_nok": 19000,
-      "sqm": 66,
-      "price_per_sqm": 287.9,
-      "bedrooms": 3,
-      "rooms": 4,
-      "property_type": "Leilighet",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/03/df3e37319d66486e9c8b952530adcb39.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 0,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 19000
-    },
-    {
-      "id": 77,
-      "source": "hybel",
-      "external_id": "315489",
-      "url": "https://hybel.no/bolig/315489/rom-i-leilighet-frydenboveien-34-laksevag/",
-      "title": "Rom i leilighet - 9m 2",
-      "address": "Frydenbøveien 34, Laksevåg",
-      "district": "Laksevåg",
-      "price_nok": 9000,
-      "sqm": 9,
-      "price_per_sqm": 1000.0,
-      "bedrooms": null,
-      "rooms": null,
-      "property_type": "Rom i bofellesskap",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2023/11/20/c16fbd677aa0412287269aebbf7f31a0.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 1,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 9000
-    },
-    {
-      "id": 76,
-      "source": "hybel",
-      "external_id": "382978",
-      "url": "https://hybel.no/bolig/382978/rom-i-bofellesskap-dokken-10-bergen/",
-      "title": "2 rom i bofellesskap - 13m 2",
-      "address": "Dokken 10, Bergen",
-      "district": "Bergen (uspesifisert)",
-      "price_nok": 8000,
-      "sqm": 13,
-      "price_per_sqm": 615.4,
-      "bedrooms": null,
-      "rooms": null,
-      "property_type": "Rom i bofellesskap",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/10/03/339a3eb44ea5406ca5eb072cc5a19a82.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 1,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 8000
-    },
-    {
-      "id": 75,
-      "source": "hybel",
-      "external_id": "350563",
-      "url": "https://hybel.no/bolig/350563/rom-i-leilighet-ernst-sars-vei-18-bergen/",
-      "title": "3 rom i leilighet - 70m 2",
-      "address": "Ernst Sars' Vei 18, Bergen",
-      "district": "Bergen (uspesifisert)",
-      "price_nok": 9000,
-      "sqm": 70,
-      "price_per_sqm": 128.6,
-      "bedrooms": null,
-      "rooms": null,
-      "property_type": "Rom i bofellesskap",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2025/05/06/4f0a8b740c6a4b2eaf27a9f4f3b761a0.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 1,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 9000
-    },
-    {
-      "id": 74,
-      "source": "hybel",
-      "external_id": "384708",
-      "url": "https://hybel.no/bolig/384708/rom-i-leilighet-fjosangerveien-32b-bergen/",
-      "title": "6 rom i leilighet - 12m 2",
-      "address": "Fjøsangerveien 32B, Bergen",
-      "district": "Bergen (uspesifisert)",
-      "price_nok": 8000,
-      "sqm": 12,
-      "price_per_sqm": 666.7,
-      "bedrooms": null,
-      "rooms": null,
-      "property_type": "Rom i bofellesskap",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/02/29a327d1050d44059a4ad08d3f512409.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 1,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 8000
-    },
-    {
-      "id": 73,
-      "source": "hybel",
-      "external_id": "384518",
-      "url": "https://hybel.no/bolig/384518/rom-i-leilighet-wiers-jenssens-vei-7b-bergen/",
-      "title": "Rom i leilighet - 12m 2",
-      "address": "Wiers-Jenssens Vei 7B, Bergen",
-      "district": "Bergen (uspesifisert)",
-      "price_nok": 7500,
-      "sqm": 12,
-      "price_per_sqm": 625.0,
-      "bedrooms": null,
-      "rooms": null,
-      "property_type": "Rom i bofellesskap",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/10/29/c6e7ad3379fc4064a02972eb26a9ef5f.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 1,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 7500
-    },
-    {
-      "id": 72,
-      "source": "hybel",
-      "external_id": "386724",
-      "url": "https://hybel.no/bolig/386724/leilighet-2-roms-breiviken-1-bergen/",
-      "title": "Leilighet, 2 roms - 60m 2",
-      "address": "Breiviken 1, Bergen",
-      "district": "Bergen (uspesifisert)",
-      "price_nok": 18500,
-      "sqm": 60,
-      "price_per_sqm": 308.3,
-      "bedrooms": 1,
-      "rooms": 2,
-      "property_type": "Leilighet",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/04/7870eb1c776946ba929f1aa1ab19a1fb.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 0,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 18500
-    },
-    {
-      "id": 71,
-      "source": "hybel",
-      "external_id": "167280",
-      "url": "https://hybel.no/bolig/167280/rom-i-leilighet-falsens-vei-76-bergen/",
-      "title": "Rom i leilighet - 60m 2",
-      "address": "Falsens Vei 76, Bergen",
-      "district": "Bergen (uspesifisert)",
-      "price_nok": 7300,
-      "sqm": 60,
-      "price_per_sqm": 121.7,
-      "bedrooms": null,
-      "rooms": null,
-      "property_type": "Rom i bofellesskap",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/04/23/fee44ac82a314e6aa18333260701cb38.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 1,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 7300
-    },
-    {
-      "id": 70,
-      "source": "hybel",
-      "external_id": "384869",
-      "url": "https://hybel.no/bolig/384869/rom-i-bofellesskap-edvard-griegs-vei-27f-bergen/",
-      "title": "3 rom i bofellesskap - 10m 2",
-      "address": "Edvard Griegs Vei 27F, Bergen",
-      "district": "Bergen (uspesifisert)",
-      "price_nok": 5000,
-      "sqm": 10,
-      "price_per_sqm": 500.0,
-      "bedrooms": null,
-      "rooms": null,
-      "property_type": "Rom i bofellesskap",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/04/19817e2745294160a7af81b527132c9c.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 1,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 5000
-    },
-    {
-      "id": 69,
-      "source": "hybel",
-      "external_id": "67041",
-      "url": "https://hybel.no/bolig/67041/leilighet-3-roms-tartargaten-13-bergen/",
-      "title": "Leilighet, 3 roms - 56m 2",
-      "address": "Tartargaten 13, BERGEN",
-      "district": "Bergen (uspesifisert)",
-      "price_nok": 21900,
-      "sqm": 56,
-      "price_per_sqm": 391.1,
-      "bedrooms": 2,
-      "rooms": 3,
-      "property_type": "Leilighet",
-      "landlord": "Hybel.no",
-      "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2018/10/07/25e7e6f7530c4456a5eb0f20571002e1.jpg.900x600_q95_crop_upscale.jpg",
-      "is_shared": 0,
-      "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
-      "is_active": 1,
-      "price_change_nok": 0,
-      "initial_price_nok": 21900
-    },
-    {
       "id": 68,
       "source": "hybel",
       "external_id": "386735",
@@ -11119,7 +11150,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/04/b49e04f86efd4c21a5e0ee83c35825f2.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 8200
@@ -11142,7 +11173,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/04/248bf26082cf46beb8c6834725921f55.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 25000
@@ -11165,7 +11196,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/03/1cbd0f4ddd4b4667a5b3fd809c5700d1.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 26000
@@ -11188,7 +11219,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/10/16/480c34db0dd6424b947bd13fd7583381.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 7300
@@ -11211,7 +11242,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/07/29/743ea3162b314f8daf1a48125e485216.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 6500
@@ -11224,9 +11255,9 @@
       "title": "Rom i leilighet - 90m 2",
       "address": "Wolffs Gate 2A, Bergen",
       "district": "Bergen (uspesifisert)",
-      "price_nok": 7500,
+      "price_nok": 7200,
       "sqm": 90,
-      "price_per_sqm": 83.3,
+      "price_per_sqm": 80.0,
       "bedrooms": null,
       "rooms": null,
       "property_type": "Rom i bofellesskap",
@@ -11234,9 +11265,9 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/25/535b194a5878441d805ae51f345b493f.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
-      "price_change_nok": -400,
+      "price_change_nok": -700,
       "initial_price_nok": 7900
     },
     {
@@ -11257,7 +11288,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/01/0ab118bdf2fe46d698e7ca583d33ee08.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 9000
@@ -11280,7 +11311,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2019/09/18/448065e2e73d49228378fb68b75cc05b.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 7000
@@ -11303,7 +11334,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/06/ffb772f056ca475892f05f70dd8961d5.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 12500
@@ -11326,7 +11357,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2025/07/08/e7ecb1919ec3484d9c3f18a5e0c2ad28.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 19500
@@ -11349,7 +11380,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2025/07/21/de04b9680b974126997f34cd81b29197.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 5500
@@ -11372,7 +11403,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/06/f0f9b7b3803e4f62b9555b3575d12474.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 6888
@@ -11395,7 +11426,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/06/b0a428a0e79e4337a883c9c3d36ffc79.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 10000
@@ -11418,7 +11449,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/09/020cfd017ade4dddbf8870d1b411ccc9.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 22500
@@ -11441,7 +11472,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/06/e61c2e8cf93b4f878e306be3e3d24bee.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 6000
@@ -11464,7 +11495,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/12/06/f8ec1abfbf8a4f66b3b47e0a5a2bab9e.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 32000
@@ -11487,7 +11518,7 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2016/07/19/3a183bfc7a6c4cdaa86dbb510aa7d3e4.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 1,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
       "price_change_nok": 0,
       "initial_price_nok": 6500
@@ -11500,9 +11531,9 @@
       "title": "Leilighet, 2 roms - 45m 2",
       "address": "Helleveien 265, Bergen",
       "district": "Bergenhus",
-      "price_nok": 18900,
+      "price_nok": 18500,
       "sqm": 45,
-      "price_per_sqm": 420.0,
+      "price_per_sqm": 411.1,
       "bedrooms": 1,
       "rooms": 2,
       "property_type": "Leilighet",
@@ -11510,9 +11541,9 @@
       "image_url": "https://hybel-production-thumbnails.s3.amazonaws.com/ad_pictures/2026/11/02/89c98b37e1294b49b92b6656992d1864.jpg.900x600_q95_crop_upscale.jpg",
       "is_shared": 0,
       "first_seen_at": "2026-12-07T08:51:53.447838+00:00",
-      "last_seen_at": "2026-12-10T23:17:00.106016+00:00",
+      "last_seen_at": "2026-12-11T23:48:12.464744+00:00",
       "is_active": 1,
-      "price_change_nok": 0,
+      "price_change_nok": -400,
       "initial_price_nok": 18900
     },
     {
@@ -12530,6 +12561,26 @@
   ],
   "news": [
     {
+      "id": 741,
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMU9hazJ2NlFhcFhsQ3lqbTZOMElpbzRkSTdmT0Myc2JyeXRiVXowZDgyemFYMEhhakF6MUtycUsydmFrZmFnVXIwY2U5Mm5oNkJybXFiQ1Y2OEQ2SF94VFdlZUNXOHhQTnVVb25nREFuaUFNM3BqX0dlbU5TTXRtd0FVNW1sYlpTWFN1X3h4WEEteTBHWTl2anlfcUhJUDN2QnNhTE45WmJraXR4X19sYmZWdWtTOE1iUlRicDhfQlREQy1h?oc=5",
+      "title": "Byrådet gir juletilskudd til Huset Bergen og Gatehospitalet",
+      "publisher": "Bergen kommune",
+      "category": "politikk",
+      "published_at": "2026-12-11T15:49:15+00:00",
+      "summary": null,
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
+    },
+    {
+      "id": 742,
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSS1ZMWEFjdmxOb1lBcDNra3M1YTB2ZkNqRjJMUTJtbjVWQjY4VUtUX0hWS0J3akJnLXJUV2UxNUFBVS1RRnBRbmgwdFBsRkduTElzTlNmeHM4cUo1ckpxcA?oc=5",
+      "title": "Søk i politiske saker",
+      "publisher": "Bergen kommune",
+      "category": "politikk",
+      "published_at": "2026-12-10T14:52:33+00:00",
+      "summary": null,
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
+    },
+    {
       "id": 631,
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPM1QyZzdaVllma0FvUkVwY200a3h2NVllaXJDMVlyQ0FmVG4tTENXNUFEcXhQTU1VQjFkZk9vU0ZUSUYzRTFPaDZ2QXpJV29jbFNNN0VKa1hSeHNCYlAwcGdnZGhLM2FQQ3RoZHlfTk1qVjFLM0ZPbjhvUzgtY2N3S3FLMVpjelRpYWdpcW04NA?oc=5",
       "title": "Møter og sakskart politiske utvalg",
@@ -12537,7 +12588,7 @@
       "category": "politikk",
       "published_at": "2026-12-09T16:52:47+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 521,
@@ -12547,7 +12598,7 @@
       "category": "politikk",
       "published_at": "2026-12-09T16:40:30+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 523,
@@ -12557,7 +12608,7 @@
       "category": "politikk",
       "published_at": "2026-12-09T14:45:50+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 524,
@@ -12585,9 +12636,9 @@
       "title": "Les sakene til bystyret 16. og 17. desember",
       "publisher": "Bergen kommune",
       "category": "politikk",
-      "published_at": "2026-12-08T11:59:22+00:00",
+      "published_at": "2026-12-08T18:20:58+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 527,
@@ -12610,6 +12661,16 @@
       "fetched_at": "2026-12-09T21:29:03.576976+00:00"
     },
     {
+      "id": 747,
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxONk5iMEkyVHRCaXhoRlJCQ3Q5Y3BGNGNDZWpCNW41ZEFaQVdhcG9UUlFDTGFoU2RyWnJjY19uNTNUcjc4blh2M2E2SW9jSFBQN3kzMldjLUZwU0dnQU9XZlFUM3RPb2pfU3ktVkh5MFdER2VSbDNtZ0lwVjhITEVuelhtWHFtZGhIU216UFI0SW12SXU3QUdXeEFhN3NTRHctblRQanFtSDB2MXV2alUydHB1R0RMcllkSmNBUUVQSlYwYnc?oc=5",
+      "title": "Sara leide leilighet fra utleieselskap.",
+      "publisher": "Bergens Tidende",
+      "category": "leiemarked",
+      "published_at": "2026-12-07T12:37:19+00:00",
+      "summary": null,
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
+    },
+    {
       "id": 413,
       "url": "https://www.bt.no/husoghjem/boligmarkedet/i/KL34yX/leide-leilighet-fra-bo-coliving-i-bergen-saa-vokste-planter-opp-fra-gulvet?utm_medium=rss",
       "title": "Leide leilighet fra utleieselskap. Så vokste planter opp fra gulvet.",
@@ -12627,7 +12688,7 @@
       "category": "politikk",
       "published_at": "2026-12-07T02:20:33+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 82,
@@ -12647,7 +12708,7 @@
       "category": "politikk",
       "published_at": "2026-12-05T09:17:29+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 84,
@@ -12742,12 +12803,12 @@
     {
       "id": 1,
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZzRkTG1rc3hRajBmbzBpbmJtcVdlZHBueWN6eFA3NVFsVDNLekRnM2VTbldYVFlwcWZwb1VLY2NueHl5UGttNmVrZ1JCRWtQbk9FaXMwejBOOEExTi1TUm5pSlppd1lxeC1rMi1YNDJyc3d0WE5qMzBBanl0RF9vZDVYcm5NWjJRTTJOWGJpQ1RHS1hCTXNQRnd6RXM3Zw?oc=5",
-      "title": "Lei av boligkrav: – Trenger ikke alltid Rolls-Royce-løsninger",
+      "title": "Lei av boligkrav: –⁠ Trenger ikke alltid Rolls-Royce-løsninger",
       "publisher": "Bergens Tidende",
       "category": "boligmarked",
       "published_at": "2026-12-04T04:09:41+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 94,
@@ -12777,7 +12838,7 @@
       "category": "politikk",
       "published_at": "2026-12-03T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 97,
@@ -12807,7 +12868,7 @@
       "category": "politikk",
       "published_at": "2026-11-26T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 101,
@@ -12817,7 +12878,7 @@
       "category": "politikk",
       "published_at": "2026-11-25T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 3,
@@ -12827,7 +12888,17 @@
       "category": "boligmarked",
       "published_at": "2026-11-25T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
+    },
+    {
+      "id": 755,
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbjlYdTFCM3FkQlo1NlFmMW44T3lpWTdmUG14cFlZR2duM0NnZ1dpZ3UwRVNhNEdlUWNiZ2Y0OVVDajNWbU4yOHRGalB3Mm5fZnZjRHZZY0gwWnpEald6TDBKN1Nra2stX05Zdi1fN1NMYmZpUUlKRlhJclhtM05iNExXb1BFSEIwd3VyWGFuVTBDcTg5WjR3SG1oM00tSkViRGxsZG90ZGtQbXl1OW01Z0ZiYmRneWc?oc=5",
+      "title": "Etter ni års planlegging får 200 boliger tommel opp av byrådet",
+      "publisher": "Estate Nyheter",
+      "category": "boligmarked",
+      "published_at": "2026-11-23T08:00:00+00:00",
+      "summary": null,
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 102,
@@ -12837,7 +12908,7 @@
       "category": "politikk",
       "published_at": "2026-11-20T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 104,
@@ -12857,7 +12928,7 @@
       "category": "boligmarked",
       "published_at": "2026-11-18T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 5,
@@ -12867,7 +12938,7 @@
       "category": "boligmarked",
       "published_at": "2026-11-13T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 106,
@@ -12887,7 +12958,7 @@
       "category": "politikk",
       "published_at": "2026-11-12T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 6,
@@ -12897,7 +12968,7 @@
       "category": "boligmarked",
       "published_at": "2026-11-11T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 7,
@@ -12907,7 +12978,7 @@
       "category": "boligmarked",
       "published_at": "2026-11-10T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 109,
@@ -12927,7 +12998,7 @@
       "category": "leiemarked",
       "published_at": "2026-10-30T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 440,
@@ -12937,7 +13008,7 @@
       "category": "leiemarked",
       "published_at": "2026-10-29T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 111,
@@ -12947,7 +13018,7 @@
       "category": "politikk",
       "published_at": "2026-10-28T16:10:15+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 112,
@@ -12967,7 +13038,7 @@
       "category": "boligmarked",
       "published_at": "2026-10-16T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-09T21:29:03.576976+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 114,
@@ -12997,7 +13068,7 @@
       "category": "leiemarked",
       "published_at": "2026-10-05T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 11,
@@ -13017,7 +13088,7 @@
       "category": "leiemarked",
       "published_at": "2026-10-05T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 448,
@@ -13027,7 +13098,7 @@
       "category": "leiemarked",
       "published_at": "2026-10-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 13,
@@ -13037,7 +13108,7 @@
       "category": "leiemarked",
       "published_at": "2026-10-02T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 661,
@@ -13047,7 +13118,7 @@
       "category": "politikk",
       "published_at": "2026-10-01T14:57:40+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 120,
@@ -13067,7 +13138,7 @@
       "category": "politikk",
       "published_at": "2026-09-25T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 342,
@@ -13077,7 +13148,7 @@
       "category": "politikk",
       "published_at": "2026-09-22T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 14,
@@ -13087,7 +13158,7 @@
       "category": "leiemarked",
       "published_at": "2026-09-21T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 15,
@@ -13097,7 +13168,7 @@
       "category": "leiemarked",
       "published_at": "2026-09-17T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 16,
@@ -13107,7 +13178,7 @@
       "category": "leiemarked",
       "published_at": "2026-09-02T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 17,
@@ -13117,7 +13188,7 @@
       "category": "leiemarked",
       "published_at": "2026-08-31T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 20,
@@ -13127,7 +13198,7 @@
       "category": "kommunal_bolig",
       "published_at": "2026-08-19T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 19,
@@ -13137,7 +13208,7 @@
       "category": "kommunal_bolig",
       "published_at": "2026-08-19T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 18,
@@ -13147,7 +13218,7 @@
       "category": "kommunal_bolig",
       "published_at": "2026-08-19T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 21,
@@ -13157,7 +13228,17 @@
       "category": "leiemarked",
       "published_at": "2026-08-16T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
+    },
+    {
+      "id": 781,
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPWm1sRkxVQjFQeW9PeENaM1ByaWVPSl92Y3NWT3VxTHRjamdQbDFwMW95cUZGemxVZFRiWVVfZXVJdVZudy0ta2NITDJlMGlBYUJyR0pETW84bWM1NDVVancyZXNIWTRpWjMxeks0UXJfc1ZYSW9oUkxKVG5PZ2U0X1NERE9qel8zSmtucDNpT2lmNGJwYWQwMHhReGFvYTVqSlRBSjBpODJDR2M0eEd3S3RRaGJEaDU1SVl3dDZKR0VVMTNIandkcEZjS0RVVEgybzRhazhJaw?oc=5",
+      "title": "Brødre investerer tungt i leiegårder: – Vi planlegger 50 år frem i tid",
+      "publisher": "Nettavisen",
+      "category": "leiemarked",
+      "published_at": "2026-08-15T07:00:00+00:00",
+      "summary": null,
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 568,
@@ -13167,7 +13248,7 @@
       "category": "kommunal_bolig",
       "published_at": "2026-08-15T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 22,
@@ -13177,7 +13258,7 @@
       "category": "kommunal_bolig",
       "published_at": "2026-08-15T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 23,
@@ -13187,7 +13268,7 @@
       "category": "leiemarked",
       "published_at": "2026-08-14T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 24,
@@ -13207,7 +13288,7 @@
       "category": "leiemarked",
       "published_at": "2026-08-10T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 26,
@@ -13217,7 +13298,7 @@
       "category": "leiemarked",
       "published_at": "2026-08-09T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 27,
@@ -13227,7 +13308,7 @@
       "category": "leiemarked",
       "published_at": "2026-08-07T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 29,
@@ -13237,7 +13318,7 @@
       "category": "leiemarked",
       "published_at": "2026-08-05T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 28,
@@ -13247,7 +13328,7 @@
       "category": "leiemarked",
       "published_at": "2026-08-05T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 31,
@@ -13257,7 +13338,7 @@
       "category": "leiemarked",
       "published_at": "2026-08-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 30,
@@ -13267,7 +13348,7 @@
       "category": "leiemarked",
       "published_at": "2026-08-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 32,
@@ -13277,7 +13358,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-31T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 35,
@@ -13287,7 +13368,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-30T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 34,
@@ -13297,7 +13378,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-30T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 33,
@@ -13307,7 +13388,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-30T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 36,
@@ -13327,7 +13408,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-25T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 37,
@@ -13337,7 +13418,7 @@
       "category": "kommunal_bolig",
       "published_at": "2026-07-25T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 39,
@@ -13347,7 +13428,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-24T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 40,
@@ -13357,7 +13438,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-16T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 41,
@@ -13367,7 +13448,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-15T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 42,
@@ -13377,7 +13458,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-09T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 47,
@@ -13387,7 +13468,7 @@
       "category": "boligmarked",
       "published_at": "2026-07-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 46,
@@ -13397,7 +13478,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 45,
@@ -13407,7 +13488,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 44,
@@ -13417,7 +13498,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 43,
@@ -13427,7 +13508,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 49,
@@ -13437,7 +13518,7 @@
       "category": "boligmarked",
       "published_at": "2026-07-02T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 48,
@@ -13447,7 +13528,7 @@
       "category": "leiemarked",
       "published_at": "2026-07-02T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 158,
@@ -13457,7 +13538,7 @@
       "category": "politikk",
       "published_at": "2026-06-25T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 702,
@@ -13467,7 +13548,7 @@
       "category": "politikk",
       "published_at": "2026-06-19T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 50,
@@ -13477,7 +13558,7 @@
       "category": "leiemarked",
       "published_at": "2026-06-18T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 51,
@@ -13487,7 +13568,7 @@
       "category": "leiemarked",
       "published_at": "2026-06-15T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 53,
@@ -13497,7 +13578,7 @@
       "category": "boligmarked",
       "published_at": "2026-06-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 52,
@@ -13507,7 +13588,7 @@
       "category": "boligmarked",
       "published_at": "2026-06-03T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 54,
@@ -13517,7 +13598,7 @@
       "category": "leiemarked",
       "published_at": "2026-06-01T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 55,
@@ -13527,7 +13608,7 @@
       "category": "boligmarked",
       "published_at": "2026-05-21T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 56,
@@ -13537,7 +13618,7 @@
       "category": "leiemarked",
       "published_at": "2026-05-08T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 57,
@@ -13547,7 +13628,7 @@
       "category": "boligmarked",
       "published_at": "2026-05-06T12:09:34+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 167,
@@ -13567,7 +13648,7 @@
       "category": "boligmarked",
       "published_at": "2026-04-14T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 60,
@@ -13577,7 +13658,7 @@
       "category": "leiemarked",
       "published_at": "2026-04-11T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 59,
@@ -13587,7 +13668,7 @@
       "category": "leiemarked",
       "published_at": "2026-04-11T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 65,
@@ -13597,7 +13678,7 @@
       "category": "leiemarked",
       "published_at": "2026-04-10T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 64,
@@ -13607,7 +13688,7 @@
       "category": "leiemarked",
       "published_at": "2026-04-10T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 63,
@@ -13617,7 +13698,7 @@
       "category": "leiemarked",
       "published_at": "2026-04-10T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 62,
@@ -13637,7 +13718,7 @@
       "category": "leiemarked",
       "published_at": "2026-04-10T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 66,
@@ -13647,7 +13728,7 @@
       "category": "boligmarked",
       "published_at": "2026-04-08T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-08T18:54:26.041108+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 67,
@@ -13667,7 +13748,7 @@
       "category": "boligmarked",
       "published_at": "2026-04-04T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 69,
@@ -13677,60 +13758,30 @@
       "category": "leiemarked",
       "published_at": "2026-04-02T07:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
-    },
-    {
-      "id": 70,
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWFE0Mno0a1dzenl4SnJkUklXdERpMXNCd0tTdFdQT3lPaU5BV3JPWFQ4ZVNTQ2hzVGpiQnRJdmtzYURpbmpYMk5FUE52RnVYZ2I4ek9tRmF6dGhQX0FneWxCRDMwQWJocXNoSWhXb19RSzl6cDFNbWd2QUtjM3o1Tmc4OExod0k?oc=5",
-      "title": "Ny boligprisrekord i Bergen",
-      "publisher": "Finansavisen",
-      "category": "boligmarked",
-      "published_at": "2026-03-26T07:00:00+00:00",
-      "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
-    },
-    {
-      "id": 71,
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQX01fRlByanMzTDJpS2ZBX2ZmcXpaNV9qemptbHY1VERjeEoyWnFnOGhFLXdmVHRhYWZjMTlLaHJiWUxJS1o2YXhWWmhFZVVUMXBUZUczSGpZSEhyTklrVVdVeU1VQ3NnSFE3MDAwZ2RqRWVJelI1OXBwYU40WkhIcXpMUnNleFV4ZWxRNEp4ZTQ?oc=5",
-      "title": "Gir Bergen grønt lys for å slå ned på Airbnb: – Hvis de ønsker det, så kan de",
-      "publisher": "Bergens Tidende",
-      "category": "leiemarked",
-      "published_at": "2026-03-24T07:00:00+00:00",
-      "summary": null,
-      "fetched_at": "2026-12-09T21:29:03.576976+00:00"
-    },
-    {
-      "id": 72,
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxORWNYRkc0OTM0di1nUTluN0RPRWlPVHVaNk5wWnFvaWZVVGgwcTZReUJURmJjeG4wMzFKR24wM2RHR2o3SlpxSzNFYTZUWkk2Z2gyZkhlQnAwOXcxYldYb2czSTNzNlBZVmtyUjhVWDkxdC03aGJFenBXVHJJWS1mc3lsR3h2TU05N0JwN2lPQ3ZxMVB2THBXb2Fwb2diT0hPMHFsZEZCbHhJWm1DX3E5YkxVdDBzYThjcFBPUEkxd25aX2JEVWpj?oc=5",
-      "title": "I disse Oslo-områdene bør du kjøpe bolig",
-      "publisher": "Nettavisen",
-      "category": "boligmarked",
-      "published_at": "2026-03-17T07:00:00+00:00",
-      "summary": null,
-      "fetched_at": "2026-12-08T18:54:26.041108+00:00"
-    },
-    {
-      "id": 73,
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTHFmMl9RTzhEMGhYTy12MlhlUDVjNTJkYUxUMWh3dFVnN3RJczg0LVEzcUlKbU45bnhrN3hfeUR5ajNDWUN1M2RkbzZuWnpqWkYxUVRoY05jWW1WRUxyODhTdnBjZUtleXpIWWVKbHpJOGNrMkJCT0k0TE9HNXUxNndxVExIWnBnQzg4c2ItVFgySnZ3Zm4yRTdmNld4c2tzWWNjVTZQRmZCeEl5WDFsNnFyNEpMV2hRT2hzdkhlME9aTkZVWDhiOA?oc=5",
-      "title": "Avtale verdt 212 millioner kroner: LAB Entreprenør rehabiliterer studentboliger i Bergen",
-      "publisher": "Tungt",
-      "category": "leiemarked",
-      "published_at": "2026-03-16T07:00:00+00:00",
-      "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
-    },
-    {
-      "id": 517,
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQOUhqNmlRV0VOMzFZdVFfNmU5aXVnMWotQjhnRWo0MDM5SzF6U0hfMW5FaThQTTdfMUQyZHNQUUN6TThlNV9BamFnOGhQV1JmZE9lVHpIYmZoR2s4cGpSN2JDcGtWR2hxS1pxTldyODF2ckpxbmFSd3B1MkpyYVRBR0xHM3RMV3gtTlZMU2NMeFFESExYVVF3bG5B?oc=5",
-      "title": "Skal rehabilitere studentboliger i Bergen",
-      "publisher": "Finansavisen",
-      "category": "leiemarked",
-      "published_at": "2026-03-12T07:00:00+00:00",
-      "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     }
   ],
   "political_cases": [
+    {
+      "id": 741,
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMU9hazJ2NlFhcFhsQ3lqbTZOMElpbzRkSTdmT0Myc2JyeXRiVXowZDgyemFYMEhhakF6MUtycUsydmFrZmFnVXIwY2U5Mm5oNkJybXFiQ1Y2OEQ2SF94VFdlZUNXOHhQTnVVb25nREFuaUFNM3BqX0dlbU5TTXRtd0FVNW1sYlpTWFN1X3h4WEEteTBHWTl2anlfcUhJUDN2QnNhTE45WmJraXR4X19sYmZWdWtTOE1iUlRicDhfQlREQy1h?oc=5",
+      "title": "Byrådet gir juletilskudd til Huset Bergen og Gatehospitalet",
+      "publisher": "Bergen kommune",
+      "category": "politikk",
+      "published_at": "2026-12-11T15:49:15+00:00",
+      "summary": null,
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
+    },
+    {
+      "id": 742,
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSS1ZMWEFjdmxOb1lBcDNra3M1YTB2ZkNqRjJMUTJtbjVWQjY4VUtUX0hWS0J3akJnLXJUV2UxNUFBVS1RRnBRbmgwdFBsRkduTElzTlNmeHM4cUo1ckpxcA?oc=5",
+      "title": "Søk i politiske saker",
+      "publisher": "Bergen kommune",
+      "category": "politikk",
+      "published_at": "2026-12-10T14:52:33+00:00",
+      "summary": null,
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
+    },
     {
       "id": 631,
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPM1QyZzdaVllma0FvUkVwY200a3h2NVllaXJDMVlyQ0FmVG4tTENXNUFEcXhQTU1VQjFkZk9vU0ZUSUYzRTFPaDZ2QXpJV29jbFNNN0VKa1hSeHNCYlAwcGdnZGhLM2FQQ3RoZHlfTk1qVjFLM0ZPbjhvUzgtY2N3S3FLMVpjelRpYWdpcW04NA?oc=5",
@@ -13739,7 +13790,7 @@
       "category": "politikk",
       "published_at": "2026-12-09T16:52:47+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 521,
@@ -13749,7 +13800,7 @@
       "category": "politikk",
       "published_at": "2026-12-09T16:40:30+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 523,
@@ -13759,7 +13810,7 @@
       "category": "politikk",
       "published_at": "2026-12-09T14:45:50+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 524,
@@ -13777,9 +13828,9 @@
       "title": "Les sakene til bystyret 16. og 17. desember",
       "publisher": "Bergen kommune",
       "category": "politikk",
-      "published_at": "2026-12-08T11:59:22+00:00",
+      "published_at": "2026-12-08T18:20:58+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 527,
@@ -13809,7 +13860,7 @@
       "category": "politikk",
       "published_at": "2026-12-07T02:20:33+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 82,
@@ -13829,7 +13880,7 @@
       "category": "politikk",
       "published_at": "2026-12-05T09:17:29+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 84,
@@ -13949,7 +14000,7 @@
       "category": "politikk",
       "published_at": "2026-12-03T08:00:00+00:00",
       "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
+      "fetched_at": "2026-12-11T23:48:37.615608+00:00"
     },
     {
       "id": 97,
@@ -13960,29 +14011,23 @@
       "published_at": "2026-12-03T08:00:00+00:00",
       "summary": null,
       "fetched_at": "2026-12-07T11:45:05.362832+00:00"
-    },
-    {
-      "id": 98,
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNGRvSEF2Vm1XSTlCVC1Bd3ZzbDY5bGhPWTNFeGZfNDVqa1Fpb3h1REI4NV9keFprS0lCdTY3bUl0eUI1YWxadW5oNDlFTnVQd1M4cEdmSlhna2pCSmRjNjI0TFpWVmxPS21mTWFIcnkzZjRzN2NfSFh6d09XVk5QODVnMk1YbHRYbW9XeUhB?oc=5",
-      "title": "Klagesak. Åsane, gnr. 216 bnr. 401, Furubotn 47. Klage på rammetillatelse for tilbygg, garasje og kai",
-      "publisher": "Bergen kommune",
-      "category": "politikk",
-      "published_at": "2026-12-03T07:34:34+00:00",
-      "summary": null,
-      "fetched_at": "2026-12-08T18:54:26.041108+00:00"
-    },
-    {
-      "id": 99,
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTEZvVlg1NkphUFRHUUFPOUpHT0lkQU5XMmFnT3hpeExOakdYbHRnVERuV0lpcm5vcS1kVVBFQTVvYk5zSVVBVXF4UWVQOWQzTGExaTdFeGRTNnpxNU9fOXpybUpXVW4zNUdCdkJJTTdRQ0xNZXZWbzQxNEd2LXFyMFhHVzZCVmZFOUZzdjJ4cXNMVU1LQmdnbHJrcng3ZTE0YUVONF9R?oc=5",
-      "title": "Les sakene fra byrådet 26. november 2026",
-      "publisher": "Bergen kommune",
-      "category": "politikk",
-      "published_at": "2026-11-26T08:00:00+00:00",
-      "summary": null,
-      "fetched_at": "2026-12-10T23:17:23.872680+00:00"
     }
   ],
   "runs": [
+    {
+      "id": 10,
+      "started_at": "2026-12-11T23:48:02.777637+00:00",
+      "finished_at": "2026-12-11T23:48:37.621514+00:00",
+      "status": "partial",
+      "finn_count": 0,
+      "hybel_count": 60,
+      "new_listings": 10,
+      "removed_listings": 10,
+      "price_changes": 2,
+      "ssb_rows": 882,
+      "news_count": 110,
+      "notes": "Finn: Side 1: HTTP Error 403: Forbidden; Finn: ingen annonser hentet"
+    },
     {
       "id": 9,
       "started_at": "2026-12-10T23:16:39.911705+00:00",

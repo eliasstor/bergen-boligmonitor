@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T15:14:02.393122+00:00",
+  "generated_at": "2027-01-01T18:00:45.794742+00:00",
   "market": {
     "active_listings": 458,
     "whole_listings": 282,
@@ -475,8 +475,8 @@
   ],
   "deals": {
     "days_on_market": {
-      "avg_active_days": 11.5,
-      "median_active_days": 11.0,
+      "avg_active_days": 11.6,
+      "median_active_days": 11.1,
       "avg_removed_days": 8.3,
       "median_removed_days": 6.5,
       "removed_count": 702
@@ -500,7 +500,7 @@
         "is_active": 1,
         "price_change_nok": -13500,
         "initial_price_nok": 20000,
-        "days_listed": 9.0
+        "days_listed": 9.2
       },
       {
         "id": 682,
@@ -520,7 +520,7 @@
         "is_active": 1,
         "price_change_nok": -6000,
         "initial_price_nok": 24000,
-        "days_listed": 18.7
+        "days_listed": 18.8
       },
       {
         "id": 772,
@@ -540,7 +540,7 @@
         "is_active": 1,
         "price_change_nok": -5000,
         "initial_price_nok": 22000,
-        "days_listed": 16.5
+        "days_listed": 16.6
       },
       {
         "id": 175,
@@ -560,7 +560,7 @@
         "is_active": 1,
         "price_change_nok": -4250,
         "initial_price_nok": 8500,
-        "days_listed": 25.3
+        "days_listed": 25.4
       },
       {
         "id": 1055,
@@ -580,7 +580,7 @@
         "is_active": 1,
         "price_change_nok": -4199,
         "initial_price_nok": 24145,
-        "days_listed": 3.9
+        "days_listed": 4.0
       },
       {
         "id": 672,
@@ -600,7 +600,7 @@
         "is_active": 1,
         "price_change_nok": -3500,
         "initial_price_nok": 25000,
-        "days_listed": 18.7
+        "days_listed": 18.8
       },
       {
         "id": 85,
@@ -620,7 +620,7 @@
         "is_active": 1,
         "price_change_nok": -2500,
         "initial_price_nok": 10500,
-        "days_listed": 25.3
+        "days_listed": 25.4
       },
       {
         "id": 7,
@@ -640,7 +640,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 7000,
-        "days_listed": 25.3
+        "days_listed": 25.4
       },
       {
         "id": 301,
@@ -660,7 +660,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 18000,
-        "days_listed": 25.3
+        "days_listed": 25.4
       },
       {
         "id": 560,
@@ -680,7 +680,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 18000,
-        "days_listed": 22.7
+        "days_listed": 22.9
       },
       {
         "id": 698,
@@ -700,7 +700,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 18000,
-        "days_listed": 18.7
+        "days_listed": 18.8
       },
       {
         "id": 716,
@@ -720,7 +720,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 20500,
-        "days_listed": 17.5
+        "days_listed": 17.7
       },
       {
         "id": 835,
@@ -740,7 +740,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 23000,
-        "days_listed": 14.1
+        "days_listed": 14.2
       },
       {
         "id": 879,
@@ -760,7 +760,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 17900,
-        "days_listed": 12.1
+        "days_listed": 12.2
       },
       {
         "id": 966,
@@ -780,7 +780,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 34000,
-        "days_listed": 9.0
+        "days_listed": 9.2
       },
       {
         "id": 985,
@@ -800,7 +800,7 @@
         "is_active": 1,
         "price_change_nok": -2000,
         "initial_price_nok": 21900,
-        "days_listed": 7.0
+        "days_listed": 7.2
       },
       {
         "id": 855,
@@ -820,7 +820,7 @@
         "is_active": 1,
         "price_change_nok": -1974,
         "initial_price_nok": 11421,
-        "days_listed": 13.1
+        "days_listed": 13.2
       },
       {
         "id": 955,
@@ -840,7 +840,7 @@
         "is_active": 1,
         "price_change_nok": -1575,
         "initial_price_nok": 15222,
-        "days_listed": 9.0
+        "days_listed": 9.2
       },
       {
         "id": 733,
@@ -860,7 +860,7 @@
         "is_active": 1,
         "price_change_nok": -1500,
         "initial_price_nok": 19500,
-        "days_listed": 17.5
+        "days_listed": 17.7
       },
       {
         "id": 738,
@@ -880,7 +880,7 @@
         "is_active": 1,
         "price_change_nok": -1260,
         "initial_price_nok": 8608,
-        "days_listed": 17.5
+        "days_listed": 17.7
       }
     ],
     "undervalued": [
@@ -897,7 +897,7 @@
         "district_median_ppsqm": 408.2,
         "discount_pct": 76.7,
         "bedrooms": null,
-        "days_listed": 21.7
+        "days_listed": 21.8
       },
       {
         "id": 1071,
@@ -912,7 +912,7 @@
         "district_median_ppsqm": 383.1,
         "discount_pct": 74.8,
         "bedrooms": 3,
-        "days_listed": 3.0
+        "days_listed": 3.1
       },
       {
         "id": 959,
@@ -927,7 +927,7 @@
         "district_median_ppsqm": 283.1,
         "discount_pct": 71.3,
         "bedrooms": 2,
-        "days_listed": 9.0
+        "days_listed": 9.2
       },
       {
         "id": 717,
@@ -942,7 +942,7 @@
         "district_median_ppsqm": 383.1,
         "discount_pct": 56.5,
         "bedrooms": 4,
-        "days_listed": 17.5
+        "days_listed": 17.7
       },
       {
         "id": 1016,
@@ -957,7 +957,7 @@
         "district_median_ppsqm": 383.1,
         "discount_pct": 56.5,
         "bedrooms": 2,
-        "days_listed": 5.1
+        "days_listed": 5.2
       },
       {
         "id": 1107,
@@ -972,7 +972,7 @@
         "district_median_ppsqm": 383.1,
         "discount_pct": 55.6,
         "bedrooms": 1,
-        "days_listed": 2.0
+        "days_listed": 2.1
       },
       {
         "id": 607,
@@ -987,7 +987,7 @@
         "district_median_ppsqm": 383.1,
         "discount_pct": 55.6,
         "bedrooms": 2,
-        "days_listed": 21.7
+        "days_listed": 21.8
       },
       {
         "id": 658,
@@ -1002,7 +1002,7 @@
         "district_median_ppsqm": 408.2,
         "discount_pct": 53.3,
         "bedrooms": null,
-        "days_listed": 18.7
+        "days_listed": 18.8
       },
       {
         "id": 690,
@@ -1017,7 +1017,7 @@
         "district_median_ppsqm": 286.3,
         "discount_pct": 50.0,
         "bedrooms": 4,
-        "days_listed": 18.7
+        "days_listed": 18.8
       },
       {
         "id": 882,
@@ -1032,7 +1032,7 @@
         "district_median_ppsqm": 383.1,
         "discount_pct": 48.3,
         "bedrooms": 2,
-        "days_listed": 12.1
+        "days_listed": 12.2
       },
       {
         "id": 1103,
@@ -1047,7 +1047,7 @@
         "district_median_ppsqm": 383.1,
         "discount_pct": 47.8,
         "bedrooms": 2,
-        "days_listed": 2.0
+        "days_listed": 2.1
       },
       {
         "id": 1110,
@@ -1062,7 +1062,7 @@
         "district_median_ppsqm": 383.1,
         "discount_pct": 47.8,
         "bedrooms": 3,
-        "days_listed": 2.0
+        "days_listed": 2.1
       },
       {
         "id": 955,
@@ -1077,7 +1077,7 @@
         "district_median_ppsqm": 408.2,
         "discount_pct": 46.1,
         "bedrooms": null,
-        "days_listed": 9.0
+        "days_listed": 9.2
       },
       {
         "id": 1139,
@@ -1092,7 +1092,7 @@
         "district_median_ppsqm": 351.4,
         "discount_pct": 45.3,
         "bedrooms": 4,
-        "days_listed": 1.0
+        "days_listed": 1.1
       },
       {
         "id": 969,
@@ -1107,7 +1107,7 @@
         "district_median_ppsqm": 383.1,
         "discount_pct": 43.9,
         "bedrooms": 3,
-        "days_listed": 9.0
+        "days_listed": 9.2
       }
     ]
   },

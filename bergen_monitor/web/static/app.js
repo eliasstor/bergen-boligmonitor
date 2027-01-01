@@ -1642,6 +1642,7 @@ function initInteractions() {
       document.querySelectorAll(".tab-panel").forEach((p) => {
         p.classList.toggle("active", p.id === `panel-${target}`);
       });
+      btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     });
   });
 
